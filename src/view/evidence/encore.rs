@@ -102,9 +102,6 @@ impl Table for EvidenceEncore {
 
 columns!(EvidenceEncoreCol {
     Id                      => "id"                                 : Str,
-    Score                   => "score"                              : F64,
-    LogFoldChange           => "phenotypicConsequenceLogFoldChange" : F64,
-    GeneticInteractionScore => "geneticInteractionScore"            : F64,
     ValidationLabAssessment => "validationLabAssessmentRank"        : F64,
     DiseaseName             => "diseaseName"                        : Str,
     DiseaseFromSource       => "diseaseFromSource"                  : Str,
@@ -167,24 +164,19 @@ impl QueryParams {
 
 // ---- sort ----
 
-/// Fields available for sorting.
+/// Fields available for sorting: the sortable columns of the PPP ENCORE table.
 #[derive(Debug, Clone, Copy, Eq, PartialEq, Enum, Hash)]
 #[graphql(name = "EvidenceEncoreSortField")]
 pub enum SortField {
-    /// Evidence score.
-    Score,
     /// Symbol of the interacting target.
     InteractingTarget,
-    /// Cell count log fold change.
-    LogFoldChange,
-    /// HSA z-score of the genetic interaction.
-    GeneticInteractionScore,
     /// Validation lab assessment: 1 per validated readout plus 0.1 per other readout.
     ValidationLabAssessment,
 }
 
+/// The PPP ENCORE table's default: most validated first.
 const DEFAULT_SORT: [Sort<SortField>; 1] = [Sort {
-    key: SortField::Score,
+    key: SortField::ValidationLabAssessment,
     direction: SortDirection::Descending,
 }];
 
@@ -194,10 +186,7 @@ impl SortField {
     fn as_order_by(self, dir: SortDirection) -> Vec<OrderBy<EvidenceEncoreCol>> {
         use EvidenceEncoreCol as C;
         let cols: &[C] = match self {
-            Self::Score => &[C::Score],
             Self::InteractingTarget => &[C::InteractingTarget],
-            Self::LogFoldChange => &[C::LogFoldChange],
-            Self::GeneticInteractionScore => &[C::GeneticInteractionScore],
             Self::ValidationLabAssessment => &[C::ValidationLabAssessment],
         };
         OrderBy::each(cols, dir)
