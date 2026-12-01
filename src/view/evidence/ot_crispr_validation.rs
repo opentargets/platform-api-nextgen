@@ -79,7 +79,6 @@ impl Table for EvidenceOtCrisprValidation {
 columns!(EvidenceOtCrisprValidationCol {
     Id                => "id"                                              : Str,
     Score             => "score"                                           : F64,
-    ResourceScore     => "resourceScore"                                   : F64,
     // Hits first when descending; unknown sorts as not a hit.
     PrimaryProjectHit => "toUInt64(ifNull(primaryProjectHit, false))"      : U64,
     DiseaseName       => "diseaseName"                                     : Str,
@@ -142,18 +141,20 @@ impl QueryParams {
 
 // ---- sort ----
 
-/// Fields available for sorting.
+/// Fields available for sorting: the sortable columns of the PPP OT validation table, plus the
+/// score it is ordered by by default.
 #[derive(Debug, Clone, Copy, Eq, PartialEq, Enum, Hash)]
 #[graphql(name = "EvidenceOtCrisprValidationSortField")]
 pub enum SortField {
     /// Evidence score.
     Score,
+    /// Disease name.
+    Disease,
     /// Whether the target was a hit in the primary project.
     PrimaryProjectHit,
-    /// Effect size.
-    EffectSize,
 }
 
+/// The PPP OT validation table's default: the order the evidence comes in, highest score first.
 const DEFAULT_SORT: [Sort<SortField>; 1] = [Sort {
     key: SortField::Score,
     direction: SortDirection::Descending,
@@ -166,8 +167,8 @@ impl SortField {
         use EvidenceOtCrisprValidationCol as C;
         let cols: &[C] = match self {
             Self::Score => &[C::Score],
+            Self::Disease => &[C::DiseaseName],
             Self::PrimaryProjectHit => &[C::PrimaryProjectHit],
-            Self::EffectSize => &[C::ResourceScore],
         };
         OrderBy::each(cols, dir)
     }
