@@ -79,8 +79,6 @@ impl Table for EvidenceOtCrispr {
 
 columns!(EvidenceOtCrisprCol {
     Id                  => "id"                  : Str,
-    Score               => "score"               : F64,
-    Log2FoldChange      => "log2FoldChangeValue" : F64,
     ResourceScore       => "resourceScore"       : F64,
     DiseaseName         => "diseaseName"         : Str,
     ProjectId           => "projectId"           : Str,
@@ -142,22 +140,19 @@ impl QueryParams {
 
 // ---- sort ----
 
-/// Fields available for sorting.
+/// Fields available for sorting: the PPP OT CRISPR table's default sort. It has no sortable
+/// columns.
 #[derive(Debug, Clone, Copy, Eq, PartialEq, Enum, Hash)]
 #[graphql(name = "EvidenceOtCrisprSortField")]
 pub enum SortField {
-    /// Evidence score.
-    Score,
-    /// Log2 fold change.
-    #[graphql(name = "LOG2_FOLD_CHANGE")]
-    Log2FoldChange,
     /// Significance (p-value or FDR).
     Significance,
 }
 
+/// The PPP OT CRISPR table's default: most significant first.
 const DEFAULT_SORT: [Sort<SortField>; 1] = [Sort {
-    key: SortField::Score,
-    direction: SortDirection::Descending,
+    key: SortField::Significance,
+    direction: SortDirection::Ascending,
 }];
 
 impl SortField {
@@ -166,8 +161,6 @@ impl SortField {
     fn as_order_by(self, dir: SortDirection) -> Vec<OrderBy<EvidenceOtCrisprCol>> {
         use EvidenceOtCrisprCol as C;
         let cols: &[C] = match self {
-            Self::Score => &[C::Score],
-            Self::Log2FoldChange => &[C::Log2FoldChange],
             Self::Significance => &[C::ResourceScore],
         };
         OrderBy::each(cols, dir)
