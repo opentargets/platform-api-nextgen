@@ -42,8 +42,6 @@ pub struct EvidenceOtCrisprValidation {
     disease_id: String,
     /// Name of the disease. Empty if the disease isn't found.
     disease_name: String,
-    /// Reported disease: the disease label from the original source.
-    disease_from_source: Option<String>,
     /// Identifier of the target for which the disease is associated in this evidence.
     target_id: String,
     /// Approved symbol of the target. Empty if the target isn't found.
@@ -82,7 +80,6 @@ columns!(EvidenceOtCrisprValidationCol {
     // Hits first when descending; unknown sorts as not a hit.
     PrimaryProjectHit => "toUInt64(ifNull(primaryProjectHit, false))"      : U64,
     DiseaseName       => "diseaseName"                                     : Str,
-    DiseaseFromSource => "diseaseFromSource"                               : Str,
     PrimaryProjectId  => "primaryProjectId"                                : Str,
     CellLines         => "arrayMap(c -> ifNull(c.name, ''), diseaseCellLines)" : StrArray,
     Biomarkers        => "arrayFlatten(arrayMap(b -> [b.name, b.description], biomarkerList))" : StrArray,
@@ -182,7 +179,6 @@ column_subset! {
     #[graphql(name = "EvidenceOtCrisprValidationSearchField")]
     pub enum SearchField => EvidenceOtCrisprValidationCol {
         DiseaseName,
-        DiseaseFromSource,
         PrimaryProjectId,
         CellLines,
         Biomarkers,

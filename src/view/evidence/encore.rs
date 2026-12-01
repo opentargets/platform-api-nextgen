@@ -42,8 +42,6 @@ pub struct EvidenceEncore {
     disease_id: String,
     /// Name of the disease. Empty if the disease isn't found.
     disease_name: String,
-    /// Reported disease: the disease label from the original source.
-    disease_from_source: Option<String>,
     /// Identifier of the target for which the disease is associated in this evidence.
     target_id: String,
     /// Approved symbol of the target. Empty if the target isn't found.
@@ -104,7 +102,6 @@ columns!(EvidenceEncoreCol {
     Id                      => "id"                                 : Str,
     ValidationLabAssessment => "validationLabAssessmentRank"        : F64,
     DiseaseName             => "diseaseName"                        : Str,
-    DiseaseFromSource       => "diseaseFromSource"                  : Str,
     TargetApprovedSymbol    => "targetApprovedSymbol"               : Str,
     InteractingTarget       => "interactingTargetFromSourceId"      : Str,
     CellLines               => "arrayMap(c -> ifNull(c.name, ''), diseaseCellLines)" : StrArray,
@@ -201,7 +198,6 @@ column_subset! {
     #[graphql(name = "EvidenceEncoreSearchField")]
     pub enum SearchField => EvidenceEncoreCol {
         DiseaseName,
-        DiseaseFromSource,
         TargetApprovedSymbol,
         InteractingTarget,
         CellLines,
