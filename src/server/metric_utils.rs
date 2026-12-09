@@ -1,4 +1,5 @@
 use axum_prometheus::metrics;
+use strum::Display;
 
 const API_PREFIX: &str = "platform_api_";
 
@@ -39,6 +40,24 @@ pub fn graphql_request(query_name: &str) {
         description: "Number of requets to the GraphQL endpoint.",
         format!("{API_PREFIX}graphql_requests_total"),
         "query_name" => query_name.to_string()
+    )
+    .increment(1);
+}
+
+#[derive(Display)]
+enum Source {
+    API,
+    Clickhouse,
+    Cache,
+    OpenSearch
+}
+
+pub fn api_errors(query_name: &str, source: &Source) {
+    metrics::counter!(
+        description: "Number of API errors.",
+        format!("{API_PREFIX}api_errors_total"),
+        "query_name" => query_name.to_string(),
+        "source" => source.to_string()
     )
     .increment(1);
 }
