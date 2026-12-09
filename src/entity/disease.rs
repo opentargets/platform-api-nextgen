@@ -613,9 +613,11 @@ impl Disease {
         .ok_or_else(|| "missing publication".into())
     }
 
-    /// Semantically similar entities based on a PubMed word embedding model.
-    /// Excludes this entity and `additionalIds`. Results are paginated within the top 300 matches
-    /// after category and similarity filtering; `count` is the size of this candidate pool.
+    /// Related entities ranked by cosine similarity times log(1 + shared publication count).
+    /// The top 300 unselected similarity matches form the candidate pool. Only candidates sharing
+    /// publications with this entity and every `additionalIds` entry in the requested date range
+    /// are returned. Ranking precedes pagination; `count` is the number of surviving candidates.
+    /// Each row's `score` remains its original cosine similarity.
     #[graphql(complexity = "page_complexity(page, child_complexity)")]
     async fn similar_entities(
         &self,
@@ -628,6 +630,20 @@ impl Disease {
             validator(minimum = 0.0, maximum = 1.0)
         )]
         threshold: Option<f64>,
+        #[graphql(desc = "Year at the lower end of the publication date filter.")]
+        start_year: Option<u32>,
+        #[graphql(
+            desc = "Month at the lower end of the filter (1–12). Defaults to 1. Ignored if `startYear` is not set.",
+            validator(minimum = 1, maximum = 12)
+        )]
+        start_month: Option<u32>,
+        #[graphql(desc = "Year at the higher end of the publication date filter.")]
+        end_year: Option<u32>,
+        #[graphql(
+            desc = "Month at the higher end of the filter (1–12). Defaults to 12. Ignored if `endYear` is not set.",
+            validator(minimum = 1, maximum = 12)
+        )]
+        end_month: Option<u32>,
         #[graphql(default, desc = "Pagination for similar entities.")] page: Page,
     ) -> async_graphql::Result<Paged<Similarity>> {
         let args = SimilarEntityArguments {
@@ -635,6 +651,10 @@ impl Disease {
             ids: additional_ids.unwrap_or_default(),
             categories: entity_names.unwrap_or_default(),
             threshold: threshold.unwrap_or(0.1),
+            start_year,
+            start_month,
+            end_year,
+            end_month,
             page,
         };
         let entities = load_similar_entities(ctx, args).await?;

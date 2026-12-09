@@ -13,6 +13,7 @@ use crate::{
     entity::{
         disease::{Disease, load_disease},
         drug::{Drug, load_drug},
+        publication::PublicationDateRange,
         target::{Target, load_target},
     },
     query::paginate::{Page, Paged},
@@ -72,6 +73,9 @@ pub struct Similarity {
     #[graphql(name = "score")]
     #[allow(clippy::struct_field_names)]
     similarity: f64,
+    /// Distinct publications mentioning this entity and every selected entity within the
+    /// requested date range. Returned suggestions always have at least one shared publication.
+    shared_publication_count: u64,
 }
 
 #[derive(Debug, Clone, Row, Deserialize, SimpleObject)]
@@ -87,35 +91,70 @@ pub struct SimilarEntityRow {
 const CANDIDATE_LIMIT: u32 = 300;
 const QUERY: &str = r"
     WITH
-        ? AS ids,
+        arrayDistinct(?) AS ids,
         ? AS id,
         CAST(?, 'Array(String)') AS entities,
         ? AS threshold,
         ? AS key_idx,
+        (?, ?) AS start_date,
+        (?, ?) AS end_date,
         (SELECT sumForEach(vector) FROM ml_w2v PREWHERE word IN ids) AS vv,
         (SELECT count() FROM ml_w2v PREWHERE word = id) AS total,
-        sqrt(arraySum(x -> x * x, vv)) AS vvnorm
+        sqrt(arraySum(x -> x * x, vv)) AS vvnorm,
+
+        -- 1. Keep the fixed pool of unselected, semantically similar candidates.
+        candidates AS (
+            SELECT
+                category,
+                word,
+                if(
+                    vvnorm != 0 AND norm != 0,
+                    arraySum(x -> x.1 * x.2, arrayZip(vv, vector)) / (norm * vvnorm),
+                    0.0
+                ) AS similarity
+            FROM ml_w2v
+            PREWHERE total > 0
+                AND (empty(entities) OR has(entities, category))
+                AND word NOT IN ids
+            WHERE similarity >= threshold
+            ORDER BY similarity DESC, word ASC
+            LIMIT ?
+        ),
+
+        -- 2. Find papers mentioning EVERY selected ID, with publication.rs date rules.
+        selected_papers AS (
+            SELECT pmid
+            FROM literature_entity_lut
+            WHERE keywordId IN ids
+                AND literature_entity_lut.year BETWEEN 1 AND toYear(now())
+            GROUP BY pmid
+            HAVING uniqExact(keywordId) = length(ids)
+                AND (any(year), any(month)) BETWEEN start_date AND end_date
+        ),
+
+        -- 3. Count each candidate's distinct papers within that intersection.
+        shared_paper_counts AS (
+            SELECT keywordId AS word, uniqExact(pmid) AS shared_publication_count
+            FROM literature_entity_lut
+            PREWHERE keywordId IN (SELECT word FROM candidates)
+            WHERE pmid IN (SELECT pmid FROM selected_papers)
+                AND literature_entity_lut.year BETWEEN 1 AND toYear(now())
+            GROUP BY keywordId
+        )
+
+    -- 4. The inner join drops zero-paper candidates; rank survivors before paging.
     SELECT
         CAST(key_idx, 'UInt64'),
         count(),
-        arraySlice(arraySort(x -> (-x.3, x.2), groupArray((category, word, similarity))), ?, ?)
-    FROM (
-        SELECT
-            category,
-            word,
-            if(
-                vvnorm != 0 AND norm != 0,
-                arraySum(x -> x.1 * x.2, arrayZip(vv, vector)) / (norm * vvnorm),
-                0.0
-            ) AS similarity
-        FROM ml_w2v
-        PREWHERE total > 0
-            AND (empty(entities) OR has(entities, category))
-            AND word NOT IN ids
-        WHERE similarity >= threshold
-        ORDER BY similarity DESC, word ASC
-        LIMIT ?
-    )
+        arraySlice(
+            arraySort(
+                x -> (-x.3 * log1p(x.4), -x.3, x.2),
+                groupArray((category, word, similarity, shared_publication_count))
+            ),
+            ?, ?
+        )
+    FROM candidates
+    INNER JOIN shared_paper_counts USING (word)
 ";
 
 /// The key for filtering similar entities.
@@ -125,6 +164,7 @@ pub struct SimilarEntityKey {
     ids: Vec<String>,
     categories: Vec<String>,
     threshold: u64,
+    dates: PublicationDateRange,
     page: Page,
 }
 
@@ -138,9 +178,13 @@ fn bind_queries(query: Query, keys: &[SimilarEntityKey]) -> Query {
             .bind(&key.categories)
             .bind(f64::from_bits(key.threshold))
             .bind(i as u64)
+            .bind(key.dates.start.0)
+            .bind(key.dates.start.1)
+            .bind(key.dates.end.0)
+            .bind(key.dates.end.1)
+            .bind(CANDIDATE_LIMIT)
             .bind(u64::from(key.page.index) * u64::from(key.page.size) + 1)
             .bind(key.page.size)
-            .bind(CANDIDATE_LIMIT)
     })
 }
 
@@ -181,6 +225,10 @@ pub struct SimilarEntityArguments {
     pub ids: Vec<String>,
     pub categories: Vec<String>,
     pub threshold: f64,
+    pub start_year: Option<u32>,
+    pub start_month: Option<u32>,
+    pub end_year: Option<u32>,
+    pub end_month: Option<u32>,
     pub page: Page,
 }
 
@@ -197,6 +245,12 @@ pub async fn load_similar_entities(
         ids: args.ids.clone(),
         categories: args.categories.clone(),
         threshold: args.threshold.to_bits(),
+        dates: PublicationDateRange::new(
+            args.start_year,
+            args.start_month,
+            args.end_year,
+            args.end_month,
+        ),
         page: args.page,
     };
     let test = ctx
@@ -250,12 +304,17 @@ mod tests {
                 .map(|category| (*category).to_string())
                 .collect(),
             threshold: threshold.to_bits(),
+            dates: PublicationDateRange::new(None, None, None, None),
             page,
         }
     }
 
     /// Execute the bound production query against an isolated standalone fixture.
-    fn candidates(fixture: &str, keys: &[SimilarEntityKey]) -> Vec<SimilarEntityRow> {
+    fn candidates(
+        fixture: &str,
+        publications: &str,
+        keys: &[SimilarEntityKey],
+    ) -> Vec<SimilarEntityRow> {
         let sql = vec![QUERY; keys.len()].join(" UNION ALL ");
         let query = bind_queries(Client::default().query(&sql), keys);
         let output = Command::new("clickhouse-local")
@@ -265,7 +324,10 @@ mod tests {
                 "--query",
                 &format!(
                     "CREATE TABLE ml_w2v (category String, word String, vector Array(Float64), norm Float64) \
-                     ENGINE = MergeTree ORDER BY word; {fixture}; {} FORMAT JSONCompactEachRow;",
+                     ENGINE = MergeTree ORDER BY word; \
+                     CREATE TABLE literature_entity_lut (keywordId String, pmid String, year UInt16, month UInt8) \
+                     ENGINE = MergeTree ORDER BY (keywordId, pmid); \
+                     {fixture}; {publications}; {} FORMAT JSONCompactEachRow;",
                     query.sql_display()
                 ),
             ])
@@ -292,6 +354,150 @@ mod tests {
             .collect()
     }
 
+    const COMMON_PAPER: &str = "INSERT INTO literature_entity_lut
+        SELECT word, 'shared', 2020, 1 FROM ml_w2v";
+
+    #[test]
+    #[ignore = "requires clickhouse-local; run with --include-ignored"]
+    fn sql_counts_distinct_full_intersections_and_ranks_before_pagination() {
+        let fixture = "
+            INSERT INTO ml_w2v VALUES
+                ('target', 'page', [1, 0], 1),
+                ('disease', 'selected', [1, 0], 1),
+                ('target', 'abundant-a', [0.5, sqrt(0.75)], 1),
+                ('target', 'abundant-b', [0.5, sqrt(0.75)], 1),
+                ('target', 'strong', [0.6, 0.8], 1),
+                ('target', 'pairwise-only', [0.95, sqrt(1 - 0.95 * 0.95)], 1),
+                ('target', 'no-papers', [1, 0], 1)";
+        let publications = "
+            INSERT INTO literature_entity_lut VALUES
+                ('page', 'p1', 2020, 1), ('selected', 'p1', 2020, 1),
+                ('abundant-a', 'p1', 2020, 1), ('abundant-a', 'p1', 2020, 1),
+                ('abundant-b', 'p1', 2020, 1), ('strong', 'p1', 2020, 1),
+                ('page', 'p2', 2020, 2), ('selected', 'p2', 2020, 2),
+                ('abundant-a', 'p2', 2020, 2), ('abundant-b', 'p2', 2020, 2),
+                ('page', 'p3', 2020, 1), ('pairwise-only', 'p3', 2020, 1),
+                ('selected', 'p4', 2020, 1), ('pairwise-only', 'p4', 2020, 1)";
+        let mut keys = vec![key(
+            "page",
+            &["selected", "selected", "page"],
+            &["target"],
+            0.1,
+            Page::default(),
+        )];
+        for index in 0..4 {
+            keys.push(SimilarEntityKey {
+                page: Page { index, size: 1 },
+                ..keys[0].clone()
+            });
+        }
+        for month in [1, 2] {
+            keys.push(SimilarEntityKey {
+                dates: PublicationDateRange::new(Some(2020), Some(month), Some(2020), Some(month)),
+                ..keys[0].clone()
+            });
+        }
+        let rows = candidates(fixture, publications, &keys);
+        assert_eq!(rows.len(), 7);
+        assert!(rows[..6].iter().all(|row| row.total == 3));
+        assert_eq!(words(&rows[0]), ["abundant-a", "abundant-b", "strong"]);
+        assert_eq!(
+            rows[0]
+                .similarities
+                .iter()
+                .map(|row| row.shared_publication_count)
+                .collect::<Vec<_>>(),
+            [2, 2, 1]
+        );
+        assert!((rows[0].similarities[0].similarity - 0.5).abs() < 1e-12);
+        assert!((rows[0].similarities[2].similarity - 0.6).abs() < 1e-12);
+        for (row, expected) in rows[1..4]
+            .iter()
+            .zip(["abundant-a", "abundant-b", "strong"])
+        {
+            assert_eq!(words(row), [expected]);
+        }
+        assert!(rows[4].similarities.is_empty());
+        assert_eq!(words(&rows[5]), ["strong", "abundant-a", "abundant-b"]);
+        assert_eq!(words(&rows[6]), ["abundant-a", "abundant-b"]);
+        assert_eq!(rows[6].total, 2);
+        assert!(rows[5..].iter().all(|row| {
+            row.similarities
+                .iter()
+                .all(|similarity| similarity.shared_publication_count == 1)
+        }));
+    }
+
+    #[test]
+    #[ignore = "requires clickhouse-local; run with --include-ignored"]
+    fn sql_applies_inclusive_publication_dates_and_keeps_batched_ranges_separate() {
+        let fixture = "INSERT INTO ml_w2v VALUES
+            ('target', 'page', [1, 0], 1), ('target', 'candidate', [1, 0], 1)";
+        let publications = "
+            INSERT INTO literature_entity_lut
+            SELECT keyword, pmid, year, month FROM values(
+                'pmid String, year UInt16, month UInt8',
+                ('before', 2019, 12), ('start', 2020, 1), ('end', 2020, 2),
+                ('after', 2020, 3), ('next-year', 2021, 1), ('undated', 0, 1)
+            ) ARRAY JOIN ['page', 'candidate'] AS keyword;
+            INSERT INTO literature_entity_lut VALUES
+                ('page', 'future', toYear(now()) + 1, 1),
+                ('candidate', 'future', toYear(now()) + 1, 1)";
+        let cases = [
+            ((None, None, None, None), 5),
+            ((Some(2020), Some(1), Some(2020), Some(2)), 2),
+            ((Some(2020), Some(2), Some(2020), Some(2)), 1),
+            ((Some(2020), Some(2), None, None), 3),
+            ((None, None, Some(2020), Some(2)), 3),
+            ((Some(2020), None, Some(2020), None), 3),
+            ((None, Some(2), None, Some(2)), 5),
+            ((Some(2020), Some(3), Some(2020), Some(1)), 0),
+            ((Some(2018), None, Some(2018), None), 0),
+        ];
+        let keys: Vec<_> = cases
+            .iter()
+            .map(|(dates, _)| SimilarEntityKey {
+                dates: PublicationDateRange::new(dates.0, dates.1, dates.2, dates.3),
+                ..key("page", &[], &[], 0.5, Page::default())
+            })
+            .collect();
+        let rows = candidates(fixture, publications, &keys);
+        assert_eq!(rows.len(), cases.len());
+        for (row, (dates, expected)) in rows.iter().zip(cases) {
+            if expected == 0 {
+                assert_eq!(row.total, 0, "{dates:?}");
+                assert!(row.similarities.is_empty());
+            } else {
+                assert_eq!(row.total, 1, "{dates:?}");
+                assert_eq!(words(row), ["candidate"]);
+                assert_eq!(
+                    row.similarities[0].shared_publication_count, expected,
+                    "{dates:?}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    #[ignore = "requires clickhouse-local; run with --include-ignored"]
+    fn sql_does_not_refill_the_candidate_pool_after_dropping_zero_counts() {
+        let fixture = "
+            INSERT INTO ml_w2v VALUES ('target', 'page', [1, 0], 1);
+            INSERT INTO ml_w2v
+                SELECT 'target', concat('target', leftPad(toString(number), 3, '0')), [1, 0], 1
+                FROM numbers(305)";
+        let publications = "INSERT INTO literature_entity_lut VALUES
+            ('page', 'shared', 2020, 1), ('target300', 'shared', 2020, 1)";
+        let rows = candidates(
+            fixture,
+            publications,
+            &[key("page", &[], &[], 0.5, Page::default())],
+        );
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].total, 0);
+        assert!(rows[0].similarities.is_empty());
+    }
+
     #[test]
     fn binds_each_selection_and_widens_page_offsets() {
         let keys = [
@@ -313,12 +519,14 @@ mod tests {
                 },
             ),
         ];
-        let query = Client::default()
-            .query("SELECT ?, ?, ?, ?, ?, ?, ?, ? UNION ALL SELECT ?, ?, ?, ?, ?, ?, ?, ?");
+        let query = Client::default().query(
+            "SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? \
+             UNION ALL SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?",
+        );
         assert_eq!(
             bind_queries(query, &keys).sql_display().to_string(),
-            "SELECT ['selected','page'], 'page', ['target'], 0.5, 0, 16, 15, 300 \
-             UNION ALL SELECT ['other'], 'other', [], 0.3, 1, 4294967297, 65536, 300"
+            "SELECT ['selected','page'], 'page', ['target'], 0.5, 0, 0, 1, 9999, 12, 300, 16, 15 \
+             UNION ALL SELECT ['other'], 'other', [], 0.3, 1, 0, 1, 9999, 12, 300, 4294967297, 65536"
         );
     }
 
@@ -358,7 +566,7 @@ mod tests {
         .into_iter()
         .map(|page| key("000-page", &["001-selected"], &["target"], 0.5, page))
         .collect();
-        let rows = candidates(fixture, &keys);
+        let rows = candidates(fixture, COMMON_PAPER, &keys);
         assert_eq!(rows.len(), 6);
         assert!(rows.iter().all(|row| row.total == 300));
         for (row, start) in [(&rows[0], 0), (&rows[1], 15), (&rows[2], 285)] {
@@ -398,7 +606,7 @@ mod tests {
             key("missing", &["selected"], &[], 0.7, Page::default()),
             key("page", &[], &["target"], 0.7, Page::default()),
         ];
-        let rows = candidates(fixture, &keys);
+        let rows = candidates(fixture, COMMON_PAPER, &keys);
         assert_eq!(rows.len(), 5);
         assert_eq!(words(&rows[0]), ["diagonal", "horizontal", "vertical"]);
         assert_eq!(rows[0].total, 3);
@@ -432,7 +640,7 @@ mod tests {
             key("zero", &[], &["drug"], 0.5, Page::default()),
             key("page", &[], &["drug"], 0.0, Page::default()),
         ];
-        let rows = candidates(fixture, &keys);
+        let rows = candidates(fixture, COMMON_PAPER, &keys);
         assert_eq!(rows.len(), 4);
         assert_eq!(words(&rows[0]), ["above-threshold", "at-threshold"]);
         assert_eq!(rows[0].total, 2);

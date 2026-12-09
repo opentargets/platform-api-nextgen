@@ -5,6 +5,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import pathlib
 import statistics
 import subprocess
@@ -17,6 +18,7 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 ENDPOINT = "https://api.platform.opentargets.xyz/api/v4/graphql"
 ROOT_ARGS = {"target": "ensemblId", "disease": "efoId", "drug": "chemblId"}
 META_FIELDS = "name product apiVersion { year month revision } dataVersion { year month revision } dataNamespace"
+DATE_ARGUMENTS = ("startYear", "startMonth", "endYear", "endMonth")
 
 
 def now():
@@ -87,6 +89,8 @@ class Capture:
             raise SystemExit("Output already contains a capture; choose a new directory.")
         self.sequence = 0
         self.results = []
+        self.supports_suggestion_dates = False
+        self.supports_shared_counts = False
         self.manifest = {
             "started_at_utc": now(), "status": "running", "endpoint": args.endpoint,
             "local_git_commit": git("rev-parse", "HEAD"),
@@ -96,7 +100,8 @@ class Capture:
             "settings": {"threshold": args.threshold, "size": args.size,
                          "fresh_body_samples": args.samples, "identical_body_samples": args.repeat_samples,
                          "chain_depth": args.chain_depth, "delay_seconds": args.delay,
-                         "date_arguments_sent_to_similar_entities": False},
+                         "date_arguments_sent_to_similar_entities": False,
+                         "shared_publication_count_requested": False},
             "timing_method": {
                 "measurement": "curl time_total: DNS, connection, TLS, server work and response transfer; milliseconds",
                 "fresh_body": "Unique root aliases change the normalized request/cache key in the inspected local cache implementation. Deployed cache misses are not observable or guaranteed.",
@@ -189,11 +194,12 @@ class Capture:
         """Sample suggestions with distinct and repeated request bodies.
 
         Distinct bodies use unique root aliases. Repeated samples reuse the
-        final distinct request. Date filters are not sent to similarEntities.
+        final distinct request. Publication date filters and shared counts are
+        included when the endpoint schema supports them.
 
         Args:
             case: Case dictionary identifying the page entity, selected IDs,
-                and requested entity categories.
+                requested entity categories, and publication date filters.
 
         Returns:
             A tuple containing the first entity response and a dictionary of
@@ -207,14 +213,22 @@ class Capture:
         label = "approvedSymbol" if root == "target" else "name"
         variables = {"id": case["entity_id"], "ids": case["additional_ids"],
                      "categories": case["categories"], "threshold": self.args.threshold, "size": self.args.size}
-        template = """query BibliographyBaselineSuggestions($id: String!, $ids: [String!], $categories: [String!], $threshold: Float!, $size: Int!) {
+        date_declarations = date_arguments = ""
+        if self.supports_suggestion_dates:
+            variables.update({name: case["date_filters"].get(name) for name in DATE_ARGUMENTS})
+            date_declarations = "".join(f", ${name}: Int" for name in DATE_ARGUMENTS)
+            date_arguments = "".join(f", {name}: ${name}" for name in DATE_ARGUMENTS)
+        template = """query BibliographyBaselineSuggestions($id: String!, $ids: [String!], $categories: [String!], $threshold: Float!, $size: Int! DATE_DECLARATIONS) {
           ROOT_ALIAS: ROOT(ROOT_ARG: $id) {
             id LABEL
-            similarEntities(additionalIds: $ids, entityNames: $categories, threshold: $threshold, page: {index: 0, size: $size}) {
-              count rows { id category score object { __typename ... on Target { id approvedSymbol } ... on Disease { id name } ... on Drug { id name } } }
+            similarEntities(additionalIds: $ids, entityNames: $categories, threshold: $threshold, page: {index: 0, size: $size} DATE_ARGUMENTS) {
+              count rows { id category score SHARED_COUNT object { __typename ... on Target { id approvedSymbol } ... on Disease { id name } ... on Drug { id name } } }
             }
           }
         }""".replace("ROOT_ARG", ROOT_ARGS[root]).replace("ROOT(", root + "(").replace("LABEL", label)
+        template = (template.replace("DATE_DECLARATIONS", date_declarations)
+                    .replace("DATE_ARGUMENTS", date_arguments)
+                    .replace("SHARED_COUNT", "sharedPublicationCount" if self.supports_shared_counts else ""))
         fresh, repeated, observed = [], [], []
         for index in range(self.args.samples):
             alias = "entity_" + uuid.uuid4().hex
@@ -311,9 +325,12 @@ class Capture:
                          "object": obj, "selectable_in_widget": visible,
                          "hidden_reason": "missing_object_disabled" if obj is None else "already_selected" if not visible else None,
                          "shared_publication_count": counts[row["id"]]["count"],
+                         "reported_shared_publication_count": row.get("sharedPublicationCount"),
                          "sample": counts[row["id"]]["sample"],
                          "sample_contains_all_required_ids": counts[row["id"]]["sample_contains_all_required_ids"]})
         visible_rows = [row for row in rows if row["selectable_in_widget"]]
+        ranking_scores = [row["score"] * math.log1p(row["reported_shared_publication_count"])
+                          for row in rows] if self.supports_shared_counts else []
         result = {"case": case, "actual_entity_label": entity.get("approvedSymbol") or entity.get("name"),
                   "captured_at_utc": now(), "similarity_page_count": suggestions["count"],
                   "returned_rows": len(rows), "selectable_rows": len(visible_rows),
@@ -324,7 +341,16 @@ class Capture:
                   "intersection_timings": count_timings,
                   "intersection_sample_checks_passed": all(value["sample_contains_all_required_ids"] is not False for value in counts.values()),
                   "intersection_counts_do_not_exceed_selection": all(row["shared_publication_count"] <= counts["selection"]["count"] for row in rows),
-                  "dates_applied_to_suggestions": False}
+                  "dates_applied_to_suggestions": self.supports_suggestion_dates,
+                  "reported_shared_counts_match_publications": all(
+                      row["reported_shared_publication_count"] == row["shared_publication_count"]
+                      for row in rows) if self.supports_shared_counts else None,
+                  "reported_shared_counts_positive": all(
+                      row["reported_shared_publication_count"] > 0
+                      for row in rows) if self.supports_shared_counts else None,
+                  "hybrid_ranking_descending": all(
+                      left >= right for left, right in zip(ranking_scores, ranking_scores[1:])
+                  ) if self.supports_shared_counts else None}
         self.results.append(result)
         save_json(self.out / "results.json", self.results)
         save_json(self.out / "cases.json", [result["case"] for result in self.results])
@@ -340,8 +366,10 @@ class Capture:
                  "Threshold: " + str(self.args.threshold) + "; requested rows: " + str(self.args.size),
                  "Fresh-body timings change a root alias; cache misses cannot be verified remotely.",
                  "Identical-body timings may hit the response cache. New connections include network/TLS time.",
-                 "Counts are distinct publication intersections; date filters apply to these checks only.",
-                 "Current API rows include selected entities; selectable excludes them and missing objects.",
+                 "Counts are independently checked through literatureOcurrences using the case's date filters.",
+                 "Date arguments sent to similarEntities: " + str(self.supports_suggestion_dates),
+                 "API sharedPublicationCount requested: " + str(self.supports_shared_counts),
+                 "Selectable suggestions exclude selected entities and missing objects.",
                  "Small sequential timing sample; no p95, cold-database, or load-test claim.", "",
                  "Case | selection papers | returned/selectable | zero/<10 selectable | fresh median ms | repeat median ms"]
         for result in self.results:
@@ -349,9 +377,12 @@ class Capture:
             lines.append(f"{result['case']['case_id']} | {result['current_publication_count']} | {result['returned_rows']}/{result['selectable_rows']} | {result['zero_shared_selectable_rows']}/{result['under_ten_shared_selectable_rows']} | {timing['fresh_body_summary']['median_ms']} | {timing['identical_body_summary']['median_ms']}")
         for result in self.results:
             lines.extend(["", result["case"]["case_id"], "Selection/date filters: " + json.dumps(result["case"]),
-                          "API rank | visible rank | label | entity ID | similarity | shared papers"])
+                          "API counts match publications: " + str(result["reported_shared_counts_match_publications"]),
+                          "API counts positive: " + str(result["reported_shared_counts_positive"])
+                          + "; hybrid ranking descending: " + str(result["hybrid_ranking_descending"]),
+                          "API rank | visible rank | label | entity ID | similarity | checked shared papers | API shared papers"])
             for row in result["rows"]:
-                lines.append(f"{row['api_rank']} | {row['visible_rank'] or '-'} | {row['label']} | {row['id']} | {row['score']:.6f} | {row['shared_publication_count']}")
+                lines.append(f"{row['api_rank']} | {row['visible_rank'] or '-'} | {row['label']} | {row['id']} | {row['score']:.6f} | {row['shared_publication_count']} | {row['reported_shared_publication_count']}")
         (self.out / "summary.txt").write_text("\n".join(lines) + "\n")
 
     def run(self):
@@ -374,8 +405,21 @@ class Capture:
             schema, _ = self.request("BibliographyBaselineSchema", """query BibliographyBaselineSchema {
               similarity: __type(name: "Similarity") { name fields { name description type { kind name ofType { kind name } } } }
               page: __type(name: "SimilarEntityPage") { name fields { name description type { kind name ofType { kind name } } } }
+              target: __type(name: "Target") { fields { name args { name } } }
+              disease: __type(name: "Disease") { fields { name args { name } } }
+              drug: __type(name: "Drug") { fields { name args { name } } }
             }""", {}, "schema_snapshot")
             save_json(self.out / "schema.json", schema)
+            self.supports_suggestion_dates = all(
+                any(field["name"] == "similarEntities"
+                    and set(DATE_ARGUMENTS) <= {arg["name"] for arg in field["args"]}
+                    for field in schema[root]["fields"])
+                for root in ROOT_ARGS)
+            self.supports_shared_counts = any(
+                field["name"] == "sharedPublicationCount" for field in schema["similarity"]["fields"])
+            self.manifest["settings"].update({
+                "date_arguments_sent_to_similar_entities": self.supports_suggestion_dates,
+                "shared_publication_count_requested": self.supports_shared_counts})
             cases = json.loads(self.args.cases.read_text())
             self.manifest["input_cases"] = cases
             save_json(self.out / "manifest.json", self.manifest)
