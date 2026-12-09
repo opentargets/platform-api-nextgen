@@ -10,6 +10,9 @@ opensearch_url = "http://localhost:9200"
 opensearch_timeout = "10s"
 max_depth = 20
 max_complexity = 100_000
+# cache sizes; 0 disables the cache
+cache_request_size = 2_147_483_648 # bytes
+cache_entity_capacity = 100_000 # entries per entity
 
 # [plugins.ai-api]
 # base_url = "http://localhost:8081"

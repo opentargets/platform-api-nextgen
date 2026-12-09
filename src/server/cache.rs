@@ -15,7 +15,7 @@ use axum::{
 use moka::future::Cache;
 use serde_json::Value;
 
-use crate::{config::CACHE_REQUEST_SIZE, server::metric_utils};
+use crate::{config::cache_request_size, server::metric_utils};
 
 fn human(bytes: u64) -> String {
     const UNITS: [&str; 5] = ["B", "KiB", "MiB", "GiB", "TiB"];
@@ -89,7 +89,7 @@ fn query_name(v: &Value) -> String {
 static CACHE: LazyLock<Cache<u64, (u16, Bytes)>> = LazyLock::new(|| {
     Cache::builder()
         .weigher(|_k, (_status, body): &(u16, Bytes)| body.len().try_into().unwrap_or(u32::MAX))
-        .max_capacity(CACHE_REQUEST_SIZE)
+        .max_capacity(cache_request_size())
         .build()
 });
 
@@ -106,6 +106,16 @@ pub async fn post_cache(req: Request, next: Next) -> Response {
     };
     let mut parsed = parse(&bytes);
     let query_name = parsed.as_ref().map(query_name).unwrap_or_default();
+
+    // increment the counter metrics for graphql post requests
+    metric_utils::graphql_request(&query_name);
+
+    // cache disabled: pass the request straight through
+    if cache_request_size() == 0 {
+        return next
+            .run(Request::from_parts(parts, Body::from(bytes)))
+            .await;
+    }
     let key = {
         let normalized = parsed.as_mut().map(|v| {
             normalize_query(v);
@@ -117,9 +127,6 @@ pub async fn post_cache(req: Request, next: Next) -> Response {
         to_hash.hash(&mut h);
         h.finish()
     };
-
-    // increment the counter metrics for graphql post requests
-    metric_utils::graphql_request(&query_name);
 
     // on cache hit: return cached response
     if let Some((status, body)) = CACHE.get(&key).await {
@@ -159,7 +166,7 @@ pub async fn post_cache(req: Request, next: Next) -> Response {
             "cache store: key={key} size={} used={}/{}",
             human(size as u64),
             human(CACHE.weighted_size()),
-            human(CACHE_REQUEST_SIZE),
+            human(cache_request_size()),
         );
     } else {
         tracing::debug!("cache store: key={key} skipped");
