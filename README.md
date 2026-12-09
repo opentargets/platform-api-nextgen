@@ -33,6 +33,24 @@ on its own to list every recipe. `just dev-build` also needs the
 > ```
 
 
+## Testing
+
+Run the test suite separately for each product:
+
+```bash
+cargo test --locked --features product-platform
+cargo test --locked --features product-ppp
+```
+
+The similar-entity SQL integration tests require `clickhouse-local` on `PATH`.
+They execute the production query against isolated fixtures without connecting
+to a running database. These tests are ignored by default; run them explicitly:
+
+```bash
+cargo test --locked --features product-platform entity::similar_entity::tests -- --include-ignored
+cargo test --locked --features product-ppp entity::similar_entity::tests -- --include-ignored
+```
+
 ## Timeout configuration
 
 `clickhouse_max_execution_time` and `opensearch_timeout` accept nonnegative

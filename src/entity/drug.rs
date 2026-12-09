@@ -325,7 +325,9 @@ impl Drug {
         load_pharmacogenomics(ctx, &self.pharmacogenomics_ids, sort, search, page).await
     }
 
-    /// Semantically similar drugs based on a PubMed word embedding model.
+    /// Semantically similar entities based on a PubMed word embedding model.
+    /// Excludes this entity and `additionalIds`. Results are paginated within the top 300 matches
+    /// after category and similarity filtering; `count` is the size of this candidate pool.
     #[graphql(complexity = "page_complexity(page, child_complexity)")]
     async fn similar_entities(
         &self,
