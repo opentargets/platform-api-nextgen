@@ -285,9 +285,95 @@ impl Similarity {
 mod tests {
     use std::process::Command;
 
+    use async_graphql::{EmptyMutation, EmptySubscription, Schema, value};
     use clickhouse::Client;
 
     use super::*;
+    use crate::product::{ApiSchema, CurrentProduct, Product};
+
+    #[tokio::test]
+    async fn graphql_accepts_dated_and_legacy_suggestions_for_all_entity_types() {
+        let schema = ApiSchema::build(
+            <CurrentProduct as Product>::Query::default(),
+            EmptyMutation,
+            EmptySubscription,
+        )
+        .finish();
+
+        for (entity, id_argument) in [
+            ("target", "ensemblId"),
+            ("disease", "efoId"),
+            ("drug", "chemblId"),
+        ] {
+            for (dates, shared_count) in [
+                ("", ""),
+                (
+                    ", startYear: $startYear, startMonth: $startMonth, endYear: $endYear, endMonth: $endMonth",
+                    "sharedPublicationCount",
+                ),
+            ] {
+                let variables = if dates.is_empty() {
+                    ""
+                } else {
+                    "($startYear: Int, $startMonth: Int, $endYear: Int, $endMonth: Int)"
+                };
+                // Skipping the root avoids database access; GraphQL still validates the query.
+                let response = schema
+                    .execute(format!(
+                        "query Suggestions{variables} {{
+                            {entity}({id_argument}: \"page\") @skip(if: true) {{
+                                similarEntities(additionalIds: [\"selected\"], entityNames: [\"target\"],
+                                    threshold: 0.3, page: {{index: 1, size: 15}}{dates}) {{
+                                    count rows {{ id category score {shared_count} }}
+                                }}
+                            }}
+                        }}"
+                    ))
+                    .await;
+                assert!(
+                    response.errors.is_empty(),
+                    "{entity}: {:?}",
+                    response.errors
+                );
+            }
+        }
+    }
+
+    #[tokio::test]
+    async fn graphql_returns_shared_counts_and_preserves_cosine_scores() {
+        #[derive(SimpleObject)]
+        struct Query {
+            suggestions: Paged<Similarity>,
+        }
+
+        let schema = Schema::build(
+            Query {
+                suggestions: Paged {
+                    count: 3,
+                    rows: vec![Similarity {
+                        category: Category::Target,
+                        word: "candidate".to_string(),
+                        similarity: 0.5,
+                        shared_publication_count: 42,
+                    }],
+                },
+            },
+            EmptyMutation,
+            EmptySubscription,
+        )
+        .finish();
+        let response = schema
+            .execute("{ suggestions { count rows { id category score sharedPublicationCount } } }")
+            .await;
+        assert!(response.errors.is_empty(), "{:?}", response.errors);
+        assert_eq!(
+            response.data,
+            value!({"suggestions": {"count": 3, "rows": [{
+                "id": "candidate", "category": "TARGET", "score": 0.5,
+                "sharedPublicationCount": 42
+            }]}})
+        );
+    }
 
     fn key(
         id: &str,
@@ -356,6 +442,88 @@ mod tests {
 
     const COMMON_PAPER: &str = "INSERT INTO literature_entity_lut
         SELECT word, 'shared', 2020, 1 FROM ml_w2v";
+
+    #[test]
+    #[ignore = "requires clickhouse-local; run with --include-ignored"]
+    fn sql_ranks_by_logarithmic_paper_weight_and_returns_partial_pages() {
+        let fixture = "INSERT INTO ml_w2v VALUES
+            ('target', 'page', [1, 0], 1),
+            ('target', 'two-papers', [0.9, sqrt(0.19)], 1),
+            ('target', 'five-papers', [0.5, sqrt(0.75)], 1),
+            ('target', 'one-paper', [0.6, 0.8], 1)";
+        let publications = "
+            INSERT INTO literature_entity_lut
+                SELECT 'page', toString(number), 2020, 1 FROM numbers(5);
+            INSERT INTO literature_entity_lut
+                SELECT 'two-papers', toString(number), 2020, 1 FROM numbers(2);
+            INSERT INTO literature_entity_lut
+                SELECT 'five-papers', toString(number), 2020, 1 FROM numbers(5);
+            INSERT INTO literature_entity_lut VALUES ('one-paper', '0', 2020, 1)";
+        let keys: Vec<_> = (0..3)
+            .map(|index| key("page", &[], &[], 0.3, Page { index, size: 2 }))
+            .collect();
+        let rows = candidates(fixture, publications, &keys);
+        assert_eq!(rows.len(), 3);
+        assert!(rows.iter().all(|row| row.total == 3));
+        // Raw paper weighting puts five-papers first; cosine alone puts one-paper second.
+        assert_eq!(words(&rows[0]), ["two-papers", "five-papers"]);
+        assert_eq!(words(&rows[1]), ["one-paper"]);
+        assert!(rows[2].similarities.is_empty());
+        assert_eq!(rows[0].similarities[0].shared_publication_count, 2);
+        assert_eq!(rows[0].similarities[1].shared_publication_count, 5);
+        assert_eq!(rows[1].similarities[0].shared_publication_count, 1);
+    }
+
+    #[test]
+    #[ignore = "requires clickhouse-local; run with --include-ignored"]
+    fn sql_requires_every_chip_as_the_selection_grows() {
+        let fixture = "INSERT INTO ml_w2v VALUES
+            ('target', 'page', [1, 0], 1),
+            ('disease', 'selected-a', [1, 0], 1),
+            ('drug', 'selected-b', [1, 0], 1),
+            ('target', 'steady', [0.6, 0.8], 1),
+            ('target', 'fading', [0.9, sqrt(0.19)], 1),
+            ('target', 'partial-only', [0.95, sqrt(1 - 0.95 * 0.95)], 1)";
+        let publications = "INSERT INTO literature_entity_lut VALUES
+            ('page', 'full-1', 2020, 1), ('selected-a', 'full-1', 2020, 1),
+            ('selected-a', 'full-1', 2020, 1), ('selected-b', 'full-1', 2020, 1),
+            ('steady', 'full-1', 2020, 1),
+            ('page', 'full-2', 2020, 1), ('selected-a', 'full-2', 2020, 1),
+            ('selected-b', 'full-2', 2020, 1), ('steady', 'full-2', 2020, 1),
+            ('fading', 'full-2', 2020, 1),
+            ('page', 'a-only', 2020, 1), ('page', 'a-only', 2020, 1),
+            ('selected-a', 'a-only', 2020, 1), ('fading', 'a-only', 2020, 1),
+            ('partial-only', 'a-only', 2020, 1),
+            ('page', 'b-only', 2020, 1), ('selected-b', 'b-only', 2020, 1),
+            ('fading', 'b-only', 2020, 1), ('partial-only', 'b-only', 2020, 1)";
+        let keys = [
+            key("page", &["selected-a"], &["target"], 0.3, Page::default()),
+            key(
+                "page",
+                &["selected-a", "selected-b"],
+                &["target"],
+                0.3,
+                Page::default(),
+            ),
+            key(
+                "page",
+                &["selected-a", "unknown"],
+                &["target"],
+                0.3,
+                Page::default(),
+            ),
+        ];
+        let rows = candidates(fixture, publications, &keys);
+        assert_eq!(rows.len(), 3);
+        assert_eq!(rows[0].total, 3);
+        assert_eq!(words(&rows[0]), ["fading", "steady", "partial-only"]);
+        assert_eq!(rows[1].total, 2);
+        assert_eq!(words(&rows[1]), ["steady", "fading"]);
+        assert_eq!(rows[1].similarities[0].shared_publication_count, 2);
+        assert_eq!(rows[1].similarities[1].shared_publication_count, 1);
+        assert!(rows[2].similarities.is_empty());
+        assert_eq!(rows[2].total, 0);
+    }
 
     #[test]
     #[ignore = "requires clickhouse-local; run with --include-ignored"]
@@ -482,20 +650,28 @@ mod tests {
     #[ignore = "requires clickhouse-local; run with --include-ignored"]
     fn sql_does_not_refill_the_candidate_pool_after_dropping_zero_counts() {
         let fixture = "
-            INSERT INTO ml_w2v VALUES ('target', 'page', [1, 0], 1);
+            INSERT INTO ml_w2v VALUES
+                ('target', 'page', [1, 0], 1), ('drug', 'z-high-similarity', [1, 0], 1);
             INSERT INTO ml_w2v
-                SELECT 'target', concat('target', leftPad(toString(number), 3, '0')), [1, 0], 1
+                SELECT 'target', concat('target', leftPad(toString(number), 3, '0')),
+                    [0.5, sqrt(0.75)], 1
                 FROM numbers(305)";
         let publications = "INSERT INTO literature_entity_lut VALUES
-            ('page', 'shared', 2020, 1), ('target300', 'shared', 2020, 1)";
+            ('page', 'shared', 2020, 1), ('target300', 'shared', 2020, 1),
+            ('z-high-similarity', 'shared', 2020, 1)";
         let rows = candidates(
             fixture,
             publications,
-            &[key("page", &[], &[], 0.5, Page::default())],
+            &[
+                key("page", &[], &["target"], 0.5, Page::default()),
+                key("page", &[], &[], 0.5, Page::default()),
+            ],
         );
-        assert_eq!(rows.len(), 1);
+        assert_eq!(rows.len(), 2);
         assert_eq!(rows[0].total, 0);
         assert!(rows[0].similarities.is_empty());
+        assert_eq!(rows[1].total, 1);
+        assert_eq!(words(&rows[1]), ["z-high-similarity"]);
     }
 
     #[test]
