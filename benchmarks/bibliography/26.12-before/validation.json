@@ -1,0 +1,33 @@
+{
+  "checked_at_utc": "2026-12-09T10:18:45.820105+00:00",
+  "all_checks_passed": true,
+  "checks": {
+    "capture_completed": true,
+    "api_and_data_versions_unchanged": true,
+    "all_19_cases_captured": true,
+    "all_requests_logged": true,
+    "all_requests_succeeded": true,
+    "collector_hash_matches": true,
+    "suggestions_stable_across_repetitions": true,
+    "five_samples_in_each_timing_group": true,
+    "sampled_papers_contain_entire_selection": true,
+    "candidate_counts_do_not_exceed_current_selection": true,
+    "object_ids_match_candidate_ids": true,
+    "scores_meet_threshold_and_are_sorted": true,
+    "saved_replay_cases_match_results": true,
+    "pcsk9_all_2020_2024_suggestions_unchanged": true,
+    "pcsk9_all_2020_2024_counts_narrowed": true,
+    "nod2_diseases_2020_2024_suggestions_unchanged": true,
+    "nod2_diseases_2020_2024_counts_narrowed": true,
+    "chain_1_follows_first_selectable": true,
+    "chain_1_count_matches_previous_prediction": true,
+    "chain_2_follows_first_selectable": true,
+    "chain_2_count_matches_previous_prediction": true,
+    "chain_3_follows_first_selectable": true,
+    "chain_3_count_matches_previous_prediction": true,
+    "chain_4_follows_first_selectable": true,
+    "chain_4_count_matches_previous_prediction": true,
+    "chain_5_follows_first_selectable": true,
+    "chain_5_count_matches_previous_prediction": true
+  }
+}

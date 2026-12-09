@@ -1,0 +1,392 @@
+Bibliography baseline
+Endpoint: https://api.platform.opentargets.xyz/api/v4/graphql
+Status: complete
+API/data: {"name": "Open Targets platform API 26.12.0", "product": "PLATFORM", "apiVersion": {"year": "26", "month": "12", "revision": "0"}, "dataVersion": {"year": "26", "month": "12", "revision": ""}, "dataNamespace": "platform2612"}
+Threshold: 0.5; requested rows: 15
+Fresh-body timings change a root alias; cache misses cannot be verified remotely.
+Identical-body timings may hit the response cache. New connections include network/TLS time.
+Counts are distinct publication intersections; date filters apply to these checks only.
+Current API rows include selected entities; selectable excludes them and missing objects.
+Small sequential timing sample; no p95, cold-database, or load-test claim.
+
+Case | selection papers | returned/selectable | zero/<10 selectable | fresh median ms | repeat median ms
+nod2_all | 12770 | 15/14 | 1/1 | 99.586 | 51.787
+colorectal_all | 7729 | 15/14 | 0/0 | 101.071 | 56.318
+pcsk9_all | 17544 | 15/14 | 0/0 | 106.165 | 55.521
+tp53_all | 361916 | 15/14 | 0/1 | 109.99 | 138.43
+atorvastatin_all | 31214 | 15/14 | 0/1 | 160.671 | 109.832
+metformin_all | 95787 | 15/14 | 0/1 | 204.307 | 57.104
+adalimumab_all | 24021 | 15/14 | 0/0 | 103.724 | 54.453
+rfx4_as1_all | 5 | 15/14 | 14/14 | 106.379 | 52.448
+nod2_diseases | 12770 | 15/15 | 0/5 | 83.039 | 88.977
+colorectal_targets | 7729 | 15/15 | 7/8 | 189.408 | 188.518
+pcsk9_diseases | 17544 | 15/15 | 0/1 | 129.353 | 95.528
+pcsk9_cog2_all | 525 | 15/13 | 0/2 | 103.24 | 51.011
+pcsk9_all_2020_2024 | 8775 | 15/14 | 0/1 | 95.767 | 55.887
+nod2_diseases_2020_2024 | 5203 | 15/15 | 1/6 | 82.125 | 50.116
+pcsk9_chain_1 | 2894 | 15/13 | 0/2 | 99.605 | 48.728
+pcsk9_chain_2 | 817 | 15/12 | 0/3 | 102.897 | 51.07
+pcsk9_chain_3 | 742 | 15/11 | 0/3 | 101.463 | 50.29
+pcsk9_chain_4 | 120 | 15/10 | 4/5 | 103.64 | 52.2
+pcsk9_chain_5 | 87 | 15/9 | 4/6 | 102.172 | 51.823
+
+nod2_all
+Selection/date filters: {"case_id": "nod2_all", "entity_type": "target", "entity_id": "ENSG00000167207", "label": "NOD2", "categories": ["disease", "drug", "target"], "additional_ids": [], "date_filters": {}}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | - | NOD2 | ENSG00000167207 | 1.000000 | 12770
+2 | 1 | RIPK2 | ENSG00000104312 | 0.873496 | 1094
+3 | 2 | REG3G | ENSG00000143954 | 0.790577 | 154
+4 | 3 | IL23A | ENSG00000110944 | 0.784701 | 300
+5 | 4 | ERITORAN | CHEMBL501259 | 0.784509 | 18
+6 | 5 | TNFAIP3 | ENSG00000118503 | 0.782836 | 385
+7 | 6 | IL18 | ENSG00000150782 | 0.768937 | 2498
+8 | 7 | OCADUSERTIB | CHEMBL5416250 | 0.762206 | 0
+9 | 8 | GSDMB | ENSG00000073605 | 0.757406 | 162
+10 | 9 | IL17C | ENSG00000124391 | 0.755187 | 83
+11 | 10 | CARD9 | ENSG00000187796 | 0.753994 | 500
+12 | 11 | TAB2 | ENSG00000055208 | 0.749633 | 165
+13 | 12 | FONTOLIZUMAB | CHEMBL2108459 | 0.740306 | 12
+14 | 13 | autoinflammation, panniculitis, and dermatosis syndrome, autosomal recessive | MONDO_0014912 | 0.739731 | 37
+15 | 14 | IL17RC | ENSG00000163702 | 0.739158 | 38
+
+colorectal_all
+Selection/date filters: {"case_id": "colorectal_all", "entity_type": "disease", "entity_id": "MONDO_0005335", "label": "colorectal neoplasm", "categories": ["disease", "drug", "target"], "additional_ids": [], "date_filters": {}}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | - | colorectal neoplasm | MONDO_0005335 | 1.000000 | 7729
+2 | 1 | colon adenoma | MONDO_0000527 | 0.937683 | 255
+3 | 2 | adenomatous colon polyp | MONDO_0006498 | 0.901454 | 28
+4 | 3 | rectal neoplasm | MONDO_0002165 | 0.884591 | 425
+5 | 4 | intestinal neoplasm | MONDO_0021118 | 0.869898 | 207
+6 | 5 | tubular adenoma | MONDO_0024660 | 0.863535 | 254
+7 | 6 | colorectal adenoma | MONDO_0005484 | 0.860684 | 1068
+8 | 7 | sessile serrated polyp | EFO_0008523 | 0.851027 | 13
+9 | 8 | benign neoplasm of large intestine | MONDO_0021444 | 0.847738 | 18
+10 | 9 | tubulovillous adenoma | MONDO_0024661 | 0.844654 | 104
+11 | 10 | hyperplastic polyp | MONDO_0006249 | 0.841870 | 372
+12 | 11 | villous adenoma | MONDO_0000502 | 0.840780 | 145
+13 | 12 | rectosigmoid carcinoma | MONDO_0002424 | 0.830136 | 22
+14 | 13 | neoplastic polyp | MONDO_0021075 | 0.824279 | 35
+15 | 14 | colorectal carcinoma | MONDO_0024331 | 0.822750 | 3600
+
+pcsk9_all
+Selection/date filters: {"case_id": "pcsk9_all", "entity_type": "target", "entity_id": "ENSG00000169174", "label": "PCSK9", "categories": ["disease", "drug", "target"], "additional_ids": [], "date_filters": {}}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | - | PCSK9 | ENSG00000169174 | 1.000000 | 17544
+2 | 1 | EVOLOCUMAB | CHEMBL2364655 | 0.868354 | 2894
+3 | 2 | NPC1L1 | ENSG00000015520 | 0.863062 | 822
+4 | 3 | ALIROCUMAB | CHEMBL2109540 | 0.861366 | 2605
+5 | 4 | INCLISIRAN | CHEMBL3990033 | 0.861077 | 1454
+6 | 5 | LOMITAPIDE | CHEMBL354541 | 0.840438 | 483
+7 | 6 | BEMPEDOIC ACID | CHEMBL3545313 | 0.833907 | 1018
+8 | 7 | homozygous familial hypercholesterolemia | MONDO_0018328 | 0.815659 | 477
+9 | 8 | EVINACUMAB | CHEMBL3545191 | 0.814868 | 379
+10 | 9 | LERODALCIBEP | CHEMBL4650405 | 0.799778 | 50
+11 | 10 | COG2 | ENSG00000135775 | 0.795771 | 525
+12 | 11 | INCLISIRAN SODIUM | CHEMBL5095052 | 0.792451 | 42
+13 | 12 | PLTP | ENSG00000100979 | 0.789142 | 157
+14 | 13 | RECATICIMAB | CHEMBL5095381 | 0.786835 | 20
+15 | 14 | EZETIMIBE | CHEMBL1138 | 0.785170 | 4662
+
+tp53_all
+Selection/date filters: {"case_id": "tp53_all", "entity_type": "target", "entity_id": "ENSG00000141510", "label": "TP53", "categories": ["disease", "drug", "target"], "additional_ids": [], "date_filters": {}}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | - | TP53 | ENSG00000141510 | 1.000000 | 361916
+2 | 1 | BCL2L2 | ENSG00000129473 | 0.880072 | 492
+3 | 2 | MDM4 | ENSG00000198625 | 0.871643 | 4129
+4 | 3 | DINACICLIB | CHEMBL2103840 | 0.853429 | 637
+5 | 4 | CIP2A | ENSG00000163507 | 0.842483 | 452
+6 | 5 | BOK-AS1 | ENSG00000234235 | 0.834917 | 9
+7 | 6 | MINNELIDE | CHEMBL3740500 | 0.834813 | 111
+8 | 7 | CDKN2B | ENSG00000147883 | 0.831339 | 4812
+9 | 8 | PRIMA1 | ENSG00000175785 | 0.831050 | 354
+10 | 9 | GADD45A | ENSG00000116717 | 0.828778 | 4477
+11 | 10 | LINP1 | ENSG00000223784 | 0.828417 | 180
+12 | 11 | INPP4B | ENSG00000109452 | 0.826593 | 395
+13 | 12 | RBL1 | ENSG00000080839 | 0.825535 | 1532
+14 | 13 | FIMEPINOSTAT | CHEMBL3622533 | 0.824740 | 213
+15 | 14 | FBXO22 | ENSG00000167196 | 0.823836 | 196
+
+atorvastatin_all
+Selection/date filters: {"case_id": "atorvastatin_all", "entity_type": "drug", "entity_id": "CHEMBL1487", "label": "ATORVASTATIN", "categories": ["disease", "drug", "target"], "additional_ids": [], "date_filters": {}}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | - | ATORVASTATIN | CHEMBL1487 | 1.000000 | 31214
+2 | 1 | PRAVASTATIN | CHEMBL1144 | 0.951465 | 5174
+3 | 2 | LOVASTATIN | CHEMBL503 | 0.844684 | 3689
+4 | 3 | ROSUVASTATIN | CHEMBL1496 | 0.842464 | 7457
+5 | 4 | CERIVASTATIN | CHEMBL1477 | 0.840447 | 917
+6 | 5 | PRAVASTATIN SODIUM | CHEMBL690 | 0.832981 | 55
+7 | 6 | SIMVASTATIN | CHEMBL1064 | 0.829149 | 9312
+8 | 7 | FLUVASTATIN | CHEMBL2220442 | 0.819749 | 3426
+9 | 8 | ROSUVASTATIN CALCIUM | CHEMBL1744447 | 0.815377 | 88
+10 | 9 | PITAVASTATIN | CHEMBL1201753 | 0.813974 | 2298
+11 | 10 | PITAVASTATIN CALCIUM | CHEMBL1237061 | 0.806119 | 21
+12 | 11 | DALVASTATIN | CHEMBL2218897 | 0.804305 | 5
+13 | 12 | EZETIMIBE | CHEMBL1138 | 0.798842 | 3373
+14 | 13 | BEMPEDOIC ACID | CHEMBL3545313 | 0.787174 | 482
+15 | 14 | EVOLOCUMAB | CHEMBL2364655 | 0.772736 | 1061
+
+metformin_all
+Selection/date filters: {"case_id": "metformin_all", "entity_type": "drug", "entity_id": "CHEMBL1431", "label": "METFORMIN", "categories": ["disease", "drug", "target"], "additional_ids": [], "date_filters": {}}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | - | METFORMIN | CHEMBL1431 | 1.000000 | 95787
+2 | 1 | TRELAGLIPTIN | CHEMBL1650443 | 0.777909 | 104
+3 | 2 | LINAGLIPTIN | CHEMBL237500 | 0.772095 | 2118
+4 | 3 | ALBIGLUTIDE | CHEMBL2107841 | 0.767433 | 881
+5 | 4 | GLICLAZIDE | CHEMBL427216 | 0.765187 | 2262
+6 | 5 | BIGUANIDE | CHEMBL4297654 | 0.763622 | 4679
+7 | 6 | hyperinsulinism | MONDO_0002177 | 0.762839 | 8067
+8 | 7 | TOLAZAMIDE | CHEMBL817 | 0.761356 | 112
+9 | 8 | type 2 diabetes mellitus | MONDO_0005148 | 0.757236 | 53641
+10 | 9 | METFORMIN HYDROCHLORIDE | CHEMBL1703 | 0.755122 | 1660
+11 | 10 | SAXAGLIPTIN HYDROCHLORIDE | CHEMBL1201743 | 0.753022 | 9
+12 | 11 | EMPAGLIFLOZIN | CHEMBL2107830 | 0.751747 | 4601
+13 | 12 | TASPOGLUTIDE | CHEMBL2107860 | 0.750425 | 115
+14 | 13 | THIAZOLIDINEDIONE | CHEMBL85398 | 0.747646 | 3179
+15 | 14 | TOFOGLIFLOZIN | CHEMBL2105711 | 0.747646 | 416
+
+adalimumab_all
+Selection/date filters: {"case_id": "adalimumab_all", "entity_type": "drug", "entity_id": "CHEMBL1201580", "label": "ADALIMUMAB", "categories": ["disease", "drug", "target"], "additional_ids": [], "date_filters": {}}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | - | ADALIMUMAB | CHEMBL1201580 | 1.000000 | 24021
+2 | 1 | CERTOLIZUMAB | CHEMBL4297565 | 0.948435 | 3864
+3 | 2 | ETANERCEPT | CHEMBL1201572 | 0.926615 | 9245
+4 | 3 | GOLIMUMAB | CHEMBL1201833 | 0.918611 | 5207
+5 | 4 | CERTOLIZUMAB PEGOL | CHEMBL1201831 | 0.881486 | 1788
+6 | 5 | GUSELKUMAB | CHEMBL2364648 | 0.872659 | 1548
+7 | 6 | RISANKIZUMAB | CHEMBL3990029 | 0.868636 | 1394
+8 | 7 | INFLIXIMAB | CHEMBL1201581 | 0.849417 | 15080
+9 | 8 | USTEKINUMAB | CHEMBL1201835 | 0.842713 | 5516
+10 | 9 | IXEKIZUMAB | CHEMBL1743034 | 0.834222 | 1955
+11 | 10 | VEDOLIZUMAB | CHEMBL1743087 | 0.831797 | 2985
+12 | 11 | SECUKINUMAB | CHEMBL1743068 | 0.821362 | 3196
+13 | 12 | EFALIZUMAB | CHEMBL1201575 | 0.811434 | 355
+14 | 13 | MIRIKIZUMAB | CHEMBL3990014 | 0.807141 | 319
+15 | 14 | TILDRAKIZUMAB | CHEMBL2108681 | 0.796685 | 722
+
+rfx4_as1_all
+Selection/date filters: {"case_id": "rfx4_as1_all", "entity_type": "target", "entity_id": "ENSG00000257545", "label": "RFX4-AS1", "categories": ["disease", "drug", "target"], "additional_ids": [], "date_filters": {}}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | - | RFX4-AS1 | ENSG00000257545 | 1.000000 | 5
+2 | 1 | rectosigmoid junction neoplasm | MONDO_0002423 | 0.899388 | 0
+3 | 2 | cecum cancer | MONDO_0002033 | 0.896657 | 0
+4 | 3 | benign neoplasm of large intestine | MONDO_0021444 | 0.894803 | 0
+5 | 4 | colorectal adenosquamous carcinoma | MONDO_0006157 | 0.880960 | 0
+6 | 5 | cecum carcinoma | MONDO_0006029 | 0.880720 | 0
+7 | 6 | sigmoid neoplasm | MONDO_0006971 | 0.879544 | 0
+8 | 7 | rectosigmoid junction cancer | MONDO_0002425 | 0.874467 | 0
+9 | 8 | rectum mucinous adenocarcinoma | MONDO_0002748 | 0.873717 | 0
+10 | 9 | colorectal signet ring cell carcinoma | MONDO_0044336 | 0.873580 | 0
+11 | 10 | rectosigmoid adenocarcinoma | EFO_1001966 | 0.863198 | 0
+12 | 11 | rectum carcinoma in situ | MONDO_0004725 | 0.863015 | 0
+13 | 12 | cecum adenocarcinoma | MONDO_0006028 | 0.862894 | 0
+14 | 13 | villous adenocarcinoma | MONDO_0003204 | 0.852575 | 0
+15 | 14 | rectum adenoma | MONDO_0000530 | 0.852288 | 0
+
+nod2_diseases
+Selection/date filters: {"case_id": "nod2_diseases", "entity_type": "target", "entity_id": "ENSG00000167207", "label": "NOD2", "categories": ["disease"], "additional_ids": [], "date_filters": {}}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | 1 | autoinflammation, panniculitis, and dermatosis syndrome, autosomal recessive | MONDO_0014912 | 0.739731 | 37
+2 | 2 | inflammatory bowel disease (infantile ulcerative colitis) 31, autosomal recessive | MONDO_0030314 | 0.738201 | 2
+3 | 3 | inflammatory bowel disease 1 | MONDO_0009960 | 0.734871 | 18
+4 | 4 | inflammatory bowel disease 10 | MONDO_0012610 | 0.711956 | 4
+5 | 5 | inflammatory bowel disease | MONDO_0005265 | 0.708894 | 4395
+6 | 6 | Yao syndrome | MONDO_0015019 | 0.708399 | 47
+7 | 7 | A20 haploinsufficiency | MONDO_0100222 | 0.697802 | 22
+8 | 8 | periodic fever-infantile enterocolitis-autoinflammatory syndrome | MONDO_0014472 | 0.687415 | 9
+9 | 9 | inflammatory bowel disease 5 | MONDO_0011661 | 0.682304 | 11
+10 | 10 | Crohn disease | MONDO_0005011 | 0.669966 | 4714
+11 | 11 | ectodermal dysplasia and immune deficiency | MONDO_0010293 | 0.662739 | 6
+12 | 12 | inflammatory bowel disease 25 | MONDO_0012941 | 0.662046 | 3
+13 | 13 | Crohn ileitis | MONDO_0000709 | 0.659203 | 30
+14 | 14 | Salmonella Infections | EFO_1001418 | 0.658501 | 299
+15 | 15 | STING-associated vasculopathy with onset in infancy | MONDO_0014405 | 0.645496 | 47
+
+colorectal_targets
+Selection/date filters: {"case_id": "colorectal_targets", "entity_type": "disease", "entity_id": "MONDO_0005335", "label": "colorectal neoplasm", "categories": ["target"], "additional_ids": [], "date_filters": {}}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | 1 | RFX4-AS1 | ENSG00000257545 | 0.715628 | 1
+2 | 2 | LINC00709 | ENSG00000230014 | 0.683742 | 0
+3 | 3 | LINC01630 | ENSG00000227115 | 0.658094 | 0
+4 | 4 | RNF43 | ENSG00000108375 | 0.649099 | 48
+5 | 5 | GUCY2C | ENSG00000070019 | 0.641780 | 11
+6 | 6 | KRT8P7 | ENSG00000230716 | 0.640942 | 0
+7 | 7 | CEACAM5 | ENSG00000105388 | 0.618243 | 464
+8 | 8 | MIR4673 | ENSG00000263403 | 0.614915 | 0
+9 | 9 | MACC1 | ENSG00000183742 | 0.612614 | 14
+10 | 10 | UBE2FP1 | ENSG00000224080 | 0.605480 | 0
+11 | 11 | MKX-AS1 | ENSG00000230500 | 0.602600 | 0
+12 | 12 | SEPTIN9 | ENSG00000184640 | 0.598210 | 83
+13 | 13 | MSH6 | ENSG00000116062 | 0.597118 | 283
+14 | 14 | CASP3P1 | ENSG00000237033 | 0.587977 | 0
+15 | 15 | MSH2 | ENSG00000095002 | 0.587150 | 372
+
+pcsk9_diseases
+Selection/date filters: {"case_id": "pcsk9_diseases", "entity_type": "target", "entity_id": "ENSG00000169174", "label": "PCSK9", "categories": ["disease"], "additional_ids": [], "date_filters": {}}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | 1 | homozygous familial hypercholesterolemia | MONDO_0018328 | 0.815659 | 477
+2 | 2 | familial hypercholesterolemia | MONDO_0005439 | 0.773953 | 6852
+3 | 3 | hyperlipoproteinemia | MONDO_0037748 | 0.738418 | 164
+4 | 4 | hypobetalipoproteinemia | MONDO_0017774 | 0.737706 | 171
+5 | 5 | coronary atherosclerosis | MONDO_0021661 | 0.732951 | 1023
+6 | 6 | Combined hyperlipidemia | Orphanet_79211 | 0.731407 | 241
+7 | 7 | sitosterolemia | MONDO_0008863 | 0.717421 | 180
+8 | 8 | arcus senilis | MONDO_0007150 | 0.717086 | 149
+9 | 9 | carotid atherosclerosis | EFO_0009783 | 0.711378 | 425
+10 | 10 | aortic atherosclerosis | MONDO_0000980 | 0.711076 | 89
+11 | 11 | Hypercholesterolemia | HP_0003124 | 0.707818 | 5368
+12 | 12 | hyperlipoproteinemia type 3 | MONDO_0018473 | 0.695721 | 151
+13 | 13 | hypoalphalipoproteinemia | MONDO_0017773 | 0.691738 | 34
+14 | 14 | familial lipoprotein lipase deficiency | MONDO_0009387 | 0.689128 | 93
+15 | 15 | hyperlipidemia due to hepatic triglyceride lipase deficiency | MONDO_0013533 | 0.686662 | 6
+
+pcsk9_cog2_all
+Selection/date filters: {"case_id": "pcsk9_cog2_all", "entity_type": "target", "entity_id": "ENSG00000169174", "label": "PCSK9 + COG2", "categories": ["disease", "drug", "target"], "additional_ids": ["ENSG00000135775"], "date_filters": {}}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | - | PCSK9 | ENSG00000169174 | 0.971967 | 525
+2 | 1 | BEMPEDOIC ACID | CHEMBL3545313 | 0.918606 | 75
+3 | - | COG2 | ENSG00000135775 | 0.915850 | 525
+4 | 2 | LOMITAPIDE | CHEMBL354541 | 0.902233 | 55
+5 | 3 | INCLISIRAN | CHEMBL3990033 | 0.897424 | 147
+6 | 4 | NPC1L1 | ENSG00000015520 | 0.897214 | 88
+7 | 5 | homozygous familial hypercholesterolemia | MONDO_0018328 | 0.893866 | 76
+8 | 6 | EVINACUMAB | CHEMBL3545191 | 0.892492 | 48
+9 | 7 | EVOLOCUMAB | CHEMBL2364655 | 0.891525 | 235
+10 | 8 | LERODALCIBEP | CHEMBL4650405 | 0.889271 | 12
+11 | 9 | ALIROCUMAB | CHEMBL2109540 | 0.888550 | 223
+12 | 10 | INCLISIRAN SODIUM | CHEMBL5095052 | 0.870011 | 8
+13 | 11 | RECATICIMAB | CHEMBL5095381 | 0.864729 | 1
+14 | 12 | TAFOLECIMAB | CHEMBL4594554 | 0.864091 | 10
+15 | 13 | OBICETRAPIB | CHEMBL3785197 | 0.862037 | 20
+
+pcsk9_all_2020_2024
+Selection/date filters: {"case_id": "pcsk9_all_2020_2024", "entity_type": "target", "entity_id": "ENSG00000169174", "label": "PCSK9, 2020\u20132024", "categories": ["disease", "drug", "target"], "additional_ids": [], "date_filters": {"startYear": 2020, "startMonth": 1, "endYear": 2024, "endMonth": 12}}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | - | PCSK9 | ENSG00000169174 | 1.000000 | 8775
+2 | 1 | EVOLOCUMAB | CHEMBL2364655 | 0.868354 | 1567
+3 | 2 | NPC1L1 | ENSG00000015520 | 0.863062 | 508
+4 | 3 | ALIROCUMAB | CHEMBL2109540 | 0.861366 | 1440
+5 | 4 | INCLISIRAN | CHEMBL3990033 | 0.861077 | 865
+6 | 5 | LOMITAPIDE | CHEMBL354541 | 0.840438 | 253
+7 | 6 | BEMPEDOIC ACID | CHEMBL3545313 | 0.833907 | 574
+8 | 7 | homozygous familial hypercholesterolemia | MONDO_0018328 | 0.815659 | 262
+9 | 8 | EVINACUMAB | CHEMBL3545191 | 0.814868 | 263
+10 | 9 | LERODALCIBEP | CHEMBL4650405 | 0.799778 | 24
+11 | 10 | COG2 | ENSG00000135775 | 0.795771 | 334
+12 | 11 | INCLISIRAN SODIUM | CHEMBL5095052 | 0.792451 | 33
+13 | 12 | PLTP | ENSG00000100979 | 0.789142 | 87
+14 | 13 | RECATICIMAB | CHEMBL5095381 | 0.786835 | 8
+15 | 14 | EZETIMIBE | CHEMBL1138 | 0.785170 | 2574
+
+nod2_diseases_2020_2024
+Selection/date filters: {"case_id": "nod2_diseases_2020_2024", "entity_type": "target", "entity_id": "ENSG00000167207", "label": "NOD2 diseases, 2020\u20132024", "categories": ["disease"], "additional_ids": [], "date_filters": {"startYear": 2020, "startMonth": 1, "endYear": 2024, "endMonth": 12}}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | 1 | autoinflammation, panniculitis, and dermatosis syndrome, autosomal recessive | MONDO_0014912 | 0.739731 | 23
+2 | 2 | inflammatory bowel disease (infantile ulcerative colitis) 31, autosomal recessive | MONDO_0030314 | 0.738201 | 0
+3 | 3 | inflammatory bowel disease 1 | MONDO_0009960 | 0.734871 | 10
+4 | 4 | inflammatory bowel disease 10 | MONDO_0012610 | 0.711956 | 1
+5 | 5 | inflammatory bowel disease | MONDO_0005265 | 0.708894 | 1840
+6 | 6 | Yao syndrome | MONDO_0015019 | 0.708399 | 36
+7 | 7 | A20 haploinsufficiency | MONDO_0100222 | 0.697802 | 16
+8 | 8 | periodic fever-infantile enterocolitis-autoinflammatory syndrome | MONDO_0014472 | 0.687415 | 8
+9 | 9 | inflammatory bowel disease 5 | MONDO_0011661 | 0.682304 | 1
+10 | 10 | Crohn disease | MONDO_0005011 | 0.669966 | 1622
+11 | 11 | ectodermal dysplasia and immune deficiency | MONDO_0010293 | 0.662739 | 3
+12 | 12 | inflammatory bowel disease 25 | MONDO_0012941 | 0.662046 | 3
+13 | 13 | Crohn ileitis | MONDO_0000709 | 0.659203 | 11
+14 | 14 | Salmonella Infections | EFO_1001418 | 0.658501 | 139
+15 | 15 | STING-associated vasculopathy with onset in infancy | MONDO_0014405 | 0.645496 | 34
+
+pcsk9_chain_1
+Selection/date filters: {"case_id": "pcsk9_chain_1", "entity_type": "target", "entity_id": "ENSG00000169174", "label": "PCSK9", "categories": ["disease", "drug", "target"], "additional_ids": ["CHEMBL2364655"], "date_filters": {}, "chain_step": 1, "selected_chip": {"id": "CHEMBL2364655", "label": "EVOLOCUMAB"}, "previous_case_id": "pcsk9_all"}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | - | EVOLOCUMAB | CHEMBL2364655 | 0.970230 | 2894
+2 | - | PCSK9 | ENSG00000169174 | 0.962614 | 2894
+3 | 1 | INCLISIRAN | CHEMBL3990033 | 0.951106 | 817
+4 | 2 | ALIROCUMAB | CHEMBL2109540 | 0.940123 | 2039
+5 | 3 | LOMITAPIDE | CHEMBL354541 | 0.915450 | 237
+6 | 4 | BEMPEDOIC ACID | CHEMBL3545313 | 0.899381 | 470
+7 | 5 | EVINACUMAB | CHEMBL3545191 | 0.893603 | 202
+8 | 6 | homozygous familial hypercholesterolemia | MONDO_0018328 | 0.887637 | 208
+9 | 7 | LERODALCIBEP | CHEMBL4650405 | 0.875804 | 41
+10 | 8 | INCLISIRAN SODIUM | CHEMBL5095052 | 0.875340 | 26
+11 | 9 | EZETIMIBE | CHEMBL1138 | 0.864412 | 1625
+12 | 10 | RECATICIMAB | CHEMBL5095381 | 0.862516 | 9
+13 | 11 | ONGERICIMAB | CHEMBL4594566 | 0.855480 | 9
+14 | 12 | NPC1L1 | ENSG00000015520 | 0.854537 | 230
+15 | 13 | FROVOCIMAB | CHEMBL4298016 | 0.852541 | 22
+
+pcsk9_chain_2
+Selection/date filters: {"case_id": "pcsk9_chain_2", "entity_type": "target", "entity_id": "ENSG00000169174", "label": "PCSK9", "categories": ["disease", "drug", "target"], "additional_ids": ["CHEMBL2364655", "CHEMBL3990033"], "date_filters": {}, "chain_step": 2, "selected_chip": {"id": "CHEMBL3990033", "label": "INCLISIRAN"}, "previous_case_id": "pcsk9_chain_1"}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | - | EVOLOCUMAB | CHEMBL2364655 | 0.980804 | 817
+2 | - | INCLISIRAN | CHEMBL3990033 | 0.976090 | 817
+3 | 1 | ALIROCUMAB | CHEMBL2109540 | 0.959347 | 742
+4 | - | PCSK9 | ENSG00000169174 | 0.941576 | 817
+5 | 2 | LOMITAPIDE | CHEMBL354541 | 0.935542 | 126
+6 | 3 | EVINACUMAB | CHEMBL3545191 | 0.917454 | 155
+7 | 4 | BEMPEDOIC ACID | CHEMBL3545313 | 0.911975 | 341
+8 | 5 | homozygous familial hypercholesterolemia | MONDO_0018328 | 0.906433 | 107
+9 | 6 | LERODALCIBEP | CHEMBL4650405 | 0.896548 | 36
+10 | 7 | INCLISIRAN SODIUM | CHEMBL5095052 | 0.891378 | 26
+11 | 8 | RECATICIMAB | CHEMBL5095381 | 0.879994 | 7
+12 | 9 | EZETIMIBE | CHEMBL1138 | 0.879365 | 592
+13 | 10 | BMS-962476 | CHEMBL4297703 | 0.877779 | 9
+14 | 11 | FROVOCIMAB | CHEMBL4298016 | 0.876095 | 10
+15 | 12 | ONGERICIMAB | CHEMBL4594566 | 0.873907 | 5
+
+pcsk9_chain_3
+Selection/date filters: {"case_id": "pcsk9_chain_3", "entity_type": "target", "entity_id": "ENSG00000169174", "label": "PCSK9", "categories": ["disease", "drug", "target"], "additional_ids": ["CHEMBL2364655", "CHEMBL3990033", "CHEMBL2109540"], "date_filters": {}, "chain_step": 3, "selected_chip": {"id": "CHEMBL2109540", "label": "ALIROCUMAB"}, "previous_case_id": "pcsk9_chain_2"}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | - | INCLISIRAN | CHEMBL3990033 | 0.982582 | 742
+2 | - | EVOLOCUMAB | CHEMBL2364655 | 0.980623 | 742
+3 | - | ALIROCUMAB | CHEMBL2109540 | 0.978494 | 742
+4 | 1 | LOMITAPIDE | CHEMBL354541 | 0.938741 | 120
+5 | - | PCSK9 | ENSG00000169174 | 0.927059 | 742
+6 | 2 | EVINACUMAB | CHEMBL3545191 | 0.923100 | 145
+7 | 3 | BEMPEDOIC ACID | CHEMBL3545313 | 0.916638 | 323
+8 | 4 | homozygous familial hypercholesterolemia | MONDO_0018328 | 0.911957 | 101
+9 | 5 | LERODALCIBEP | CHEMBL4650405 | 0.900424 | 36
+10 | 6 | INCLISIRAN SODIUM | CHEMBL5095052 | 0.896357 | 23
+11 | 7 | EZETIMIBE | CHEMBL1138 | 0.886262 | 548
+12 | 8 | BMS-962476 | CHEMBL4297703 | 0.883754 | 9
+13 | 9 | FROVOCIMAB | CHEMBL4298016 | 0.882756 | 10
+14 | 10 | RECATICIMAB | CHEMBL5095381 | 0.882616 | 7
+15 | 11 | ONGERICIMAB | CHEMBL4594566 | 0.878046 | 5
+
+pcsk9_chain_4
+Selection/date filters: {"case_id": "pcsk9_chain_4", "entity_type": "target", "entity_id": "ENSG00000169174", "label": "PCSK9", "categories": ["disease", "drug", "target"], "additional_ids": ["CHEMBL2364655", "CHEMBL3990033", "CHEMBL2109540", "CHEMBL354541"], "date_filters": {}, "chain_step": 4, "selected_chip": {"id": "CHEMBL354541", "label": "LOMITAPIDE"}, "previous_case_id": "pcsk9_chain_3"}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | - | INCLISIRAN | CHEMBL3990033 | 0.985214 | 120
+2 | - | EVOLOCUMAB | CHEMBL2364655 | 0.980095 | 120
+3 | - | ALIROCUMAB | CHEMBL2109540 | 0.977522 | 120
+4 | - | LOMITAPIDE | CHEMBL354541 | 0.953939 | 120
+5 | 1 | EVINACUMAB | CHEMBL3545191 | 0.937661 | 87
+6 | 2 | BEMPEDOIC ACID | CHEMBL3545313 | 0.925141 | 82
+7 | 3 | homozygous familial hypercholesterolemia | MONDO_0018328 | 0.924716 | 67
+8 | - | PCSK9 | ENSG00000169174 | 0.921950 | 120
+9 | 4 | LERODALCIBEP | CHEMBL4650405 | 0.911150 | 12
+10 | 5 | INCLISIRAN SODIUM | CHEMBL5095052 | 0.906738 | 5
+11 | 6 | BMS-962476 | CHEMBL4297703 | 0.895999 | 0
+12 | 7 | RECATICIMAB | CHEMBL5095381 | 0.895053 | 0
+13 | 8 | EZETIMIBE | CHEMBL1138 | 0.894505 | 116
+14 | 9 | FROVOCIMAB | CHEMBL4298016 | 0.893752 | 0
+15 | 10 | ONGERICIMAB | CHEMBL4594566 | 0.889126 | 0
+
+pcsk9_chain_5
+Selection/date filters: {"case_id": "pcsk9_chain_5", "entity_type": "target", "entity_id": "ENSG00000169174", "label": "PCSK9", "categories": ["disease", "drug", "target"], "additional_ids": ["CHEMBL2364655", "CHEMBL3990033", "CHEMBL2109540", "CHEMBL354541", "CHEMBL3545191"], "date_filters": {}, "chain_step": 5, "selected_chip": {"id": "CHEMBL3545191", "label": "EVINACUMAB"}, "previous_case_id": "pcsk9_chain_4"}
+API rank | visible rank | label | entity ID | similarity | shared papers
+1 | - | INCLISIRAN | CHEMBL3990033 | 0.986411 | 87
+2 | - | EVOLOCUMAB | CHEMBL2364655 | 0.977652 | 87
+3 | - | ALIROCUMAB | CHEMBL2109540 | 0.975792 | 87
+4 | - | LOMITAPIDE | CHEMBL354541 | 0.964023 | 87
+5 | - | EVINACUMAB | CHEMBL3545191 | 0.952213 | 87
+6 | 1 | homozygous familial hypercholesterolemia | MONDO_0018328 | 0.935705 | 60
+7 | 2 | BEMPEDOIC ACID | CHEMBL3545313 | 0.932123 | 63
+8 | 3 | LERODALCIBEP | CHEMBL4650405 | 0.922285 | 8
+9 | 4 | INCLISIRAN SODIUM | CHEMBL5095052 | 0.916637 | 5
+10 | - | PCSK9 | ENSG00000169174 | 0.914676 | 87
+11 | 5 | BMS-962476 | CHEMBL4297703 | 0.907687 | 0
+12 | 6 | RECATICIMAB | CHEMBL5095381 | 0.906282 | 0
+13 | 7 | FROVOCIMAB | CHEMBL4298016 | 0.905500 | 0
+14 | 8 | EZETIMIBE | CHEMBL1138 | 0.899758 | 83
+15 | 9 | ONGERICIMAB | CHEMBL4594566 | 0.898319 | 0

@@ -1,0 +1,264 @@
+{
+  "started_at_utc": "2026-12-09T10:16:49.757459+00:00",
+  "status": "complete",
+  "endpoint": "https://api.platform.opentargets.xyz/api/v4/graphql",
+  "local_git_commit": "9475f67639fe2f1d5227d53200a9c940b331e144",
+  "local_git_status": "?? .codex/\n?? benchmarks/bibliography/\n?? scripts/capture-bibliography-baseline.py",
+  "deployed_git_commit": null,
+  "script_sha256": "900424d5bcb0ba1a0dc258044ff00334a1f5b24131edd047c599a4392125c189",
+  "settings": {
+    "threshold": 0.5,
+    "size": 15,
+    "fresh_body_samples": 5,
+    "identical_body_samples": 5,
+    "chain_depth": 5,
+    "delay_seconds": 0.15,
+    "date_arguments_sent_to_similar_entities": false
+  },
+  "timing_method": {
+    "measurement": "curl time_total: DNS, connection, TLS, server work and response transfer; milliseconds",
+    "fresh_body": "Unique root aliases change the normalized request/cache key in the inspected local cache implementation. Deployed cache misses are not observable or guaranteed.",
+    "identical_body": "Repeat the exact last fresh-body payload; may be served from a response cache.",
+    "connections": "One curl process and new connection per request; no automatic retries.",
+    "limitations": "Small sequential sample, not a p95/load benchmark or cold-database measurement. Database caches are not cleared. Shared-count verification requests are timed separately."
+  },
+  "dataset_note": "Same reported release is necessary but does not prove immutable data. Keep this snapshot and compare against the same dataset/deployment conditions.",
+  "request_log": "requests.jsonl",
+  "cases_file": "cases.json",
+  "metadata_start": {
+    "value": {
+      "name": "Open Targets platform API 26.12.0",
+      "product": "PLATFORM",
+      "apiVersion": {
+        "year": "26",
+        "month": "12",
+        "revision": "0"
+      },
+      "dataVersion": {
+        "year": "26",
+        "month": "12",
+        "revision": ""
+      },
+      "dataNamespace": "platform2612"
+    },
+    "timing": {
+      "request_sequence": 1,
+      "total_ms": 81.235,
+      "wall_ms": 95.004
+    }
+  },
+  "input_cases": [
+    {
+      "case_id": "nod2_all",
+      "entity_type": "target",
+      "entity_id": "ENSG00000167207",
+      "label": "NOD2",
+      "categories": [
+        "disease",
+        "drug",
+        "target"
+      ],
+      "additional_ids": [],
+      "date_filters": {}
+    },
+    {
+      "case_id": "colorectal_all",
+      "entity_type": "disease",
+      "entity_id": "MONDO_0005335",
+      "label": "colorectal neoplasm",
+      "categories": [
+        "disease",
+        "drug",
+        "target"
+      ],
+      "additional_ids": [],
+      "date_filters": {}
+    },
+    {
+      "case_id": "pcsk9_all",
+      "entity_type": "target",
+      "entity_id": "ENSG00000169174",
+      "label": "PCSK9",
+      "categories": [
+        "disease",
+        "drug",
+        "target"
+      ],
+      "additional_ids": [],
+      "date_filters": {}
+    },
+    {
+      "case_id": "tp53_all",
+      "entity_type": "target",
+      "entity_id": "ENSG00000141510",
+      "label": "TP53",
+      "categories": [
+        "disease",
+        "drug",
+        "target"
+      ],
+      "additional_ids": [],
+      "date_filters": {}
+    },
+    {
+      "case_id": "atorvastatin_all",
+      "entity_type": "drug",
+      "entity_id": "CHEMBL1487",
+      "label": "ATORVASTATIN",
+      "categories": [
+        "disease",
+        "drug",
+        "target"
+      ],
+      "additional_ids": [],
+      "date_filters": {}
+    },
+    {
+      "case_id": "metformin_all",
+      "entity_type": "drug",
+      "entity_id": "CHEMBL1431",
+      "label": "METFORMIN",
+      "categories": [
+        "disease",
+        "drug",
+        "target"
+      ],
+      "additional_ids": [],
+      "date_filters": {}
+    },
+    {
+      "case_id": "adalimumab_all",
+      "entity_type": "drug",
+      "entity_id": "CHEMBL1201580",
+      "label": "ADALIMUMAB",
+      "categories": [
+        "disease",
+        "drug",
+        "target"
+      ],
+      "additional_ids": [],
+      "date_filters": {}
+    },
+    {
+      "case_id": "rfx4_as1_all",
+      "entity_type": "target",
+      "entity_id": "ENSG00000257545",
+      "label": "RFX4-AS1",
+      "categories": [
+        "disease",
+        "drug",
+        "target"
+      ],
+      "additional_ids": [],
+      "date_filters": {}
+    },
+    {
+      "case_id": "nod2_diseases",
+      "entity_type": "target",
+      "entity_id": "ENSG00000167207",
+      "label": "NOD2",
+      "categories": [
+        "disease"
+      ],
+      "additional_ids": [],
+      "date_filters": {}
+    },
+    {
+      "case_id": "colorectal_targets",
+      "entity_type": "disease",
+      "entity_id": "MONDO_0005335",
+      "label": "colorectal neoplasm",
+      "categories": [
+        "target"
+      ],
+      "additional_ids": [],
+      "date_filters": {}
+    },
+    {
+      "case_id": "pcsk9_diseases",
+      "entity_type": "target",
+      "entity_id": "ENSG00000169174",
+      "label": "PCSK9",
+      "categories": [
+        "disease"
+      ],
+      "additional_ids": [],
+      "date_filters": {}
+    },
+    {
+      "case_id": "pcsk9_cog2_all",
+      "entity_type": "target",
+      "entity_id": "ENSG00000169174",
+      "label": "PCSK9 + COG2",
+      "categories": [
+        "disease",
+        "drug",
+        "target"
+      ],
+      "additional_ids": [
+        "ENSG00000135775"
+      ],
+      "date_filters": {}
+    },
+    {
+      "case_id": "pcsk9_all_2020_2024",
+      "entity_type": "target",
+      "entity_id": "ENSG00000169174",
+      "label": "PCSK9, 2020–2024",
+      "categories": [
+        "disease",
+        "drug",
+        "target"
+      ],
+      "additional_ids": [],
+      "date_filters": {
+        "startYear": 2020,
+        "startMonth": 1,
+        "endYear": 2024,
+        "endMonth": 12
+      }
+    },
+    {
+      "case_id": "nod2_diseases_2020_2024",
+      "entity_type": "target",
+      "entity_id": "ENSG00000167207",
+      "label": "NOD2 diseases, 2020–2024",
+      "categories": [
+        "disease"
+      ],
+      "additional_ids": [],
+      "date_filters": {
+        "startYear": 2020,
+        "startMonth": 1,
+        "endYear": 2024,
+        "endMonth": 12
+      }
+    }
+  ],
+  "metadata_end": {
+    "value": {
+      "name": "Open Targets platform API 26.12.0",
+      "product": "PLATFORM",
+      "apiVersion": {
+        "year": "26",
+        "month": "12",
+        "revision": "0"
+      },
+      "dataVersion": {
+        "year": "26",
+        "month": "12",
+        "revision": ""
+      },
+      "dataNamespace": "platform2612"
+    },
+    "timing": {
+      "request_sequence": 269,
+      "total_ms": 57.402,
+      "wall_ms": 82.932
+    }
+  },
+  "metadata_unchanged": true,
+  "finished_at_utc": "2026-12-09T10:18:08.802444+00:00",
+  "request_count": 269,
+  "completed_cases": 19
+}
