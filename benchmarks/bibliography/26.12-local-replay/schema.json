@@ -1,0 +1,760 @@
+{
+  "similarity": {
+    "name": "Similarity",
+    "fields": [
+      {
+        "name": "category",
+        "description": "Entity category this similarity refers to (`Target`, `Disease` or `Drug`).",
+        "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "kind": "ENUM",
+            "name": "Category"
+          }
+        }
+      },
+      {
+        "name": "id",
+        "description": "Identifier of the similar entity (e.g., Ensembl, EFO, ChEMBL ID).",
+        "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "kind": "SCALAR",
+            "name": "String"
+          }
+        }
+      },
+      {
+        "name": "score",
+        "description": "Similarity score between this entity and the query label. Scores are normalised between 0\nand 1; higher scores indicate more similar entities.",
+        "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "kind": "SCALAR",
+            "name": "Float"
+          }
+        }
+      },
+      {
+        "name": "object",
+        "description": "Resolved Platform entity corresponding to this similar label.",
+        "type": {
+          "kind": "UNION",
+          "name": "SimilarityUnion",
+          "ofType": null
+        }
+      }
+    ]
+  },
+  "page": {
+    "name": "SimilarEntityPage",
+    "fields": [
+      {
+        "name": "count",
+        "description": null,
+        "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "kind": "SCALAR",
+            "name": "Int"
+          }
+        }
+      },
+      {
+        "name": "rows",
+        "description": null,
+        "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "kind": "LIST",
+            "name": null
+          }
+        }
+      }
+    ]
+  },
+  "target": {
+    "fields": [
+      {
+        "name": "id",
+        "args": []
+      },
+      {
+        "name": "alternativeGenes",
+        "args": []
+      },
+      {
+        "name": "approvedSymbol",
+        "args": []
+      },
+      {
+        "name": "approvedName",
+        "args": []
+      },
+      {
+        "name": "biotype",
+        "args": []
+      },
+      {
+        "name": "canonicalTranscript",
+        "args": []
+      },
+      {
+        "name": "chemicalProbes",
+        "args": []
+      },
+      {
+        "name": "dbXrefs",
+        "args": []
+      },
+      {
+        "name": "functionDescriptions",
+        "args": []
+      },
+      {
+        "name": "geneticConstraint",
+        "args": []
+      },
+      {
+        "name": "genomicLocation",
+        "args": []
+      },
+      {
+        "name": "geneOntology",
+        "args": []
+      },
+      {
+        "name": "hallmarks",
+        "args": []
+      },
+      {
+        "name": "homologues",
+        "args": []
+      },
+      {
+        "name": "pathways",
+        "args": []
+      },
+      {
+        "name": "proteinIds",
+        "args": []
+      },
+      {
+        "name": "safetyLiabilities",
+        "args": []
+      },
+      {
+        "name": "subcellularLocations",
+        "args": []
+      },
+      {
+        "name": "synonyms",
+        "args": []
+      },
+      {
+        "name": "symbolSynonyms",
+        "args": []
+      },
+      {
+        "name": "nameSynonyms",
+        "args": []
+      },
+      {
+        "name": "obsoleteSymbols",
+        "args": []
+      },
+      {
+        "name": "obsoleteNames",
+        "args": []
+      },
+      {
+        "name": "targetClass",
+        "args": []
+      },
+      {
+        "name": "tractability",
+        "args": []
+      },
+      {
+        "name": "transcriptIds",
+        "args": []
+      },
+      {
+        "name": "transcripts",
+        "args": [
+          {
+            "name": "canonical"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "associatedDiseases",
+        "args": [
+          {
+            "name": "Bs"
+          },
+          {
+            "name": "BFilter"
+          },
+          {
+            "name": "facetFilters"
+          },
+          {
+            "name": "includeMeasurements"
+          },
+          {
+            "name": "indirectWeight"
+          },
+          {
+            "name": "datasourcePolicyOverrides"
+          },
+          {
+            "name": "sort"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "mousePhenotypes",
+        "args": [
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "evidences",
+        "args": [
+          {
+            "name": "efoIds"
+          },
+          {
+            "name": "datasourceIds"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "evidenceViews",
+        "args": [
+          {
+            "name": "efoIds"
+          },
+          {
+            "name": "enableIndirect"
+          }
+        ]
+      },
+      {
+        "name": "drugAndClinicalCandidates",
+        "args": [
+          {
+            "name": "sort"
+          },
+          {
+            "name": "search"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "baselineExpression",
+        "args": [
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "prioritisation",
+        "args": []
+      },
+      {
+        "name": "depMapEssentiality",
+        "args": [
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "isEssential",
+        "args": []
+      },
+      {
+        "name": "interactions",
+        "args": [
+          {
+            "name": "scoreThreshold"
+          },
+          {
+            "name": "sourceDatabase"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "associationTimeSeries",
+        "args": [
+          {
+            "name": "efoId"
+          },
+          {
+            "name": "isDirect"
+          },
+          {
+            "name": "aggregationTypes"
+          },
+          {
+            "name": "startYear"
+          },
+          {
+            "name": "endYear"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "literatureOcurrences",
+        "args": [
+          {
+            "name": "additionalIds"
+          },
+          {
+            "name": "startYear"
+          },
+          {
+            "name": "startMonth"
+          },
+          {
+            "name": "endYear"
+          },
+          {
+            "name": "endMonth"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "pharmacogenomics",
+        "args": [
+          {
+            "name": "sort"
+          },
+          {
+            "name": "search"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "similarEntities",
+        "args": [
+          {
+            "name": "additionalIds"
+          },
+          {
+            "name": "entityNames"
+          },
+          {
+            "name": "threshold"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "credibleSets",
+        "args": [
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "credibleSetsView",
+        "args": [
+          {
+            "name": "studyTypes"
+          },
+          {
+            "name": "sort"
+          },
+          {
+            "name": "search"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      }
+    ]
+  },
+  "disease": {
+    "fields": [
+      {
+        "name": "id",
+        "args": []
+      },
+      {
+        "name": "name",
+        "args": []
+      },
+      {
+        "name": "description",
+        "args": []
+      },
+      {
+        "name": "isTherapeuticArea",
+        "args": []
+      },
+      {
+        "name": "ancestors",
+        "args": []
+      },
+      {
+        "name": "descendants",
+        "args": []
+      },
+      {
+        "name": "synonyms",
+        "args": []
+      },
+      {
+        "name": "obsoleteTerms",
+        "args": []
+      },
+      {
+        "name": "dbXRefs",
+        "args": []
+      },
+      {
+        "name": "directLocationIds",
+        "args": []
+      },
+      {
+        "name": "indirectLocationIds",
+        "args": []
+      },
+      {
+        "name": "studyIds",
+        "args": []
+      },
+      {
+        "name": "indirectStudyIds",
+        "args": []
+      },
+      {
+        "name": "drugAndClinicalCandidates",
+        "args": [
+          {
+            "name": "sort"
+          },
+          {
+            "name": "search"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "parents",
+        "args": []
+      },
+      {
+        "name": "children",
+        "args": []
+      },
+      {
+        "name": "resolvedAncestors",
+        "args": []
+      },
+      {
+        "name": "phenotypes",
+        "args": [
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "associatedTargets",
+        "args": [
+          {
+            "name": "Bs"
+          },
+          {
+            "name": "BFilter"
+          },
+          {
+            "name": "facetFilters"
+          },
+          {
+            "name": "indirectWeight"
+          },
+          {
+            "name": "datasourcePolicyOverrides"
+          },
+          {
+            "name": "sort"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "evidences",
+        "args": [
+          {
+            "name": "ensemblIds"
+          },
+          {
+            "name": "datasourceIds"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "evidenceViews",
+        "args": [
+          {
+            "name": "ensemblIds"
+          },
+          {
+            "name": "enableIndirect"
+          }
+        ]
+      },
+      {
+        "name": "associationTimeSeries",
+        "args": [
+          {
+            "name": "ensemblId"
+          },
+          {
+            "name": "isDirect"
+          },
+          {
+            "name": "aggregationTypes"
+          },
+          {
+            "name": "startYear"
+          },
+          {
+            "name": "endYear"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "literatureOcurrences",
+        "args": [
+          {
+            "name": "additionalIds"
+          },
+          {
+            "name": "startYear"
+          },
+          {
+            "name": "startMonth"
+          },
+          {
+            "name": "endYear"
+          },
+          {
+            "name": "endMonth"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "similarEntities",
+        "args": [
+          {
+            "name": "additionalIds"
+          },
+          {
+            "name": "entityNames"
+          },
+          {
+            "name": "threshold"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "therapeuticAreas",
+        "args": []
+      }
+    ]
+  },
+  "drug": {
+    "fields": [
+      {
+        "name": "id",
+        "args": []
+      },
+      {
+        "name": "name",
+        "args": []
+      },
+      {
+        "name": "synonyms",
+        "args": []
+      },
+      {
+        "name": "tradeNames",
+        "args": []
+      },
+      {
+        "name": "drugType",
+        "args": []
+      },
+      {
+        "name": "crossReferences",
+        "args": []
+      },
+      {
+        "name": "maximumClinicalStage",
+        "args": []
+      },
+      {
+        "name": "description",
+        "args": []
+      },
+      {
+        "name": "molblock",
+        "args": []
+      },
+      {
+        "name": "parentMolecule",
+        "args": []
+      },
+      {
+        "name": "childMolecules",
+        "args": []
+      },
+      {
+        "name": "drugWarnings",
+        "args": [
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "indications",
+        "args": [
+          {
+            "name": "sort"
+          },
+          {
+            "name": "search"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "mechanismsOfAction",
+        "args": []
+      },
+      {
+        "name": "literatureOcurrences",
+        "args": [
+          {
+            "name": "additionalIds"
+          },
+          {
+            "name": "startYear"
+          },
+          {
+            "name": "startMonth"
+          },
+          {
+            "name": "endYear"
+          },
+          {
+            "name": "endMonth"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "pharmacogenomics",
+        "args": [
+          {
+            "name": "sort"
+          },
+          {
+            "name": "search"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "similarEntities",
+        "args": [
+          {
+            "name": "additionalIds"
+          },
+          {
+            "name": "entityNames"
+          },
+          {
+            "name": "threshold"
+          },
+          {
+            "name": "page"
+          }
+        ]
+      },
+      {
+        "name": "adverseEvents",
+        "args": [
+          {
+            "name": "page"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,2622 @@
+{
+  "before": "benchmarks/bibliography/26.12-before",
+  "after": "benchmarks/bibliography/26.12-local-replay",
+  "endpoint_before": "https://api.platform.opentargets.xyz/api/v4/graphql",
+  "endpoint_after": "http://localhost:8080/graphql",
+  "metadata_before": {
+    "name": "Open Targets platform API 26.12.0",
+    "product": "PLATFORM",
+    "apiVersion": {
+      "year": "26",
+      "month": "12",
+      "revision": "0"
+    },
+    "dataVersion": {
+      "year": "26",
+      "month": "12",
+      "revision": ""
+    },
+    "dataNamespace": "platform2612"
+  },
+  "metadata_after": {
+    "name": "Open Targets platform API 26.12.0",
+    "product": "PLATFORM",
+    "apiVersion": {
+      "year": "26",
+      "month": "12",
+      "revision": "0"
+    },
+    "dataVersion": {
+      "year": "26",
+      "month": "12",
+      "revision": ""
+    },
+    "dataNamespace": "platform2612"
+  },
+  "settings": {
+    "threshold": 0.5,
+    "size": 15,
+    "fresh_body_samples": 5,
+    "identical_body_samples": 5,
+    "chain_depth": 0,
+    "delay_seconds": 0.15,
+    "date_arguments_sent_to_similar_entities": false,
+    "shared_publication_count_requested": false
+  },
+  "checks": {
+    "same_cases_and_sampling_settings": true,
+    "same_reported_dataset": true,
+    "metadata_stable_during_both_captures": true,
+    "suggestion_date_arguments_enabled": false,
+    "api_shared_counts_requested": false,
+    "all_case_correctness_checks_pass": false,
+    "selection_publication_counts_unchanged": true,
+    "common_suggestion_publication_counts_unchanged": true,
+    "raw_suggestion_order_unchanged": true,
+    "selectable_suggestion_order_unchanged": true,
+    "all_requests_succeeded": true,
+    "request_log_complete": true,
+    "schema_unchanged_after_capture": true,
+    "baseline_unchanged": true
+  },
+  "implementation_available": false,
+  "implementation_note": "The endpoint does not expose the step 4 date arguments and sharedPublicationCount. This captures the requested endpoint, but cannot validate the new implementation or measure its performance.",
+  "totals_before": {
+    "cases": 19,
+    "returned_suggestions": 285,
+    "selectable_suggestions": 254,
+    "zero_shared_selectable_suggestions": 31,
+    "under_ten_shared_selectable_suggestions": 60,
+    "empty_cases": [],
+    "median_shared_papers_per_selectable_suggestion": 109.0,
+    "median_of_case_fresh_medians_ms": 103.24,
+    "median_of_case_repeat_medians_ms": 54.453
+  },
+  "totals_after": {
+    "cases": 19,
+    "returned_suggestions": 285,
+    "selectable_suggestions": 254,
+    "zero_shared_selectable_suggestions": 31,
+    "under_ten_shared_selectable_suggestions": 60,
+    "empty_cases": [],
+    "median_shared_papers_per_selectable_suggestion": 109.0,
+    "median_of_case_fresh_medians_ms": 113.299,
+    "median_of_case_repeat_medians_ms": 61.925
+  },
+  "cases": [
+    {
+      "case_id": "nod2_all",
+      "case": {
+        "case_id": "nod2_all",
+        "entity_type": "target",
+        "entity_id": "ENSG00000167207",
+        "label": "NOD2",
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "additional_ids": [],
+        "date_filters": {}
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": false,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": false,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": false
+      },
+      "selection_papers_before": 12770,
+      "selection_papers_after": 12770,
+      "selectable_before": 14,
+      "selectable_after": 14,
+      "zero_shared_before": 1,
+      "zero_shared_after": 1,
+      "under_ten_before": 1,
+      "under_ten_after": 1,
+      "reported_suggestion_count_after": 666,
+      "fresh_median_ms_before": 99.586,
+      "fresh_median_ms_after": 117.83,
+      "repeat_median_ms_before": 51.787,
+      "repeat_median_ms_after": 61.925,
+      "shared_suggestion_ids": [
+        "CHEMBL2108459",
+        "CHEMBL501259",
+        "CHEMBL5416250",
+        "ENSG00000055208",
+        "ENSG00000073605",
+        "ENSG00000104312",
+        "ENSG00000110944",
+        "ENSG00000118503",
+        "ENSG00000124391",
+        "ENSG00000143954",
+        "ENSG00000150782",
+        "ENSG00000163702",
+        "ENSG00000187796",
+        "MONDO_0014912"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "ENSG00000104312",
+          "label": "RIPK2",
+          "score": 0.8734957353022753,
+          "shared_publication_count": 1094
+        },
+        {
+          "id": "ENSG00000143954",
+          "label": "REG3G",
+          "score": 0.7905774753801461,
+          "shared_publication_count": 154
+        },
+        {
+          "id": "ENSG00000110944",
+          "label": "IL23A",
+          "score": 0.7847008095621013,
+          "shared_publication_count": 300
+        },
+        {
+          "id": "CHEMBL501259",
+          "label": "ERITORAN",
+          "score": 0.7845085150298483,
+          "shared_publication_count": 18
+        },
+        {
+          "id": "ENSG00000118503",
+          "label": "TNFAIP3",
+          "score": 0.7828355251250394,
+          "shared_publication_count": 385
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "ENSG00000104312",
+          "label": "RIPK2",
+          "score": 0.8734957353022753,
+          "shared_publication_count": 1094
+        },
+        {
+          "id": "ENSG00000143954",
+          "label": "REG3G",
+          "score": 0.7905774753801461,
+          "shared_publication_count": 154
+        },
+        {
+          "id": "ENSG00000110944",
+          "label": "IL23A",
+          "score": 0.7847008095621013,
+          "shared_publication_count": 300
+        },
+        {
+          "id": "CHEMBL501259",
+          "label": "ERITORAN",
+          "score": 0.7845085150298483,
+          "shared_publication_count": 18
+        },
+        {
+          "id": "ENSG00000118503",
+          "label": "TNFAIP3",
+          "score": 0.7828355251250394,
+          "shared_publication_count": 385
+        }
+      ]
+    },
+    {
+      "case_id": "colorectal_all",
+      "case": {
+        "case_id": "colorectal_all",
+        "entity_type": "disease",
+        "entity_id": "MONDO_0005335",
+        "label": "colorectal neoplasm",
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "additional_ids": [],
+        "date_filters": {}
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": false,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": false,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": true
+      },
+      "selection_papers_before": 7729,
+      "selection_papers_after": 7729,
+      "selectable_before": 14,
+      "selectable_after": 14,
+      "zero_shared_before": 0,
+      "zero_shared_after": 0,
+      "under_ten_before": 0,
+      "under_ten_after": 0,
+      "reported_suggestion_count_after": 334,
+      "fresh_median_ms_before": 101.071,
+      "fresh_median_ms_after": 110.124,
+      "repeat_median_ms_before": 56.318,
+      "repeat_median_ms_after": 64.384,
+      "shared_suggestion_ids": [
+        "EFO_0008523",
+        "MONDO_0000502",
+        "MONDO_0000527",
+        "MONDO_0002165",
+        "MONDO_0002424",
+        "MONDO_0005484",
+        "MONDO_0006249",
+        "MONDO_0006498",
+        "MONDO_0021075",
+        "MONDO_0021118",
+        "MONDO_0021444",
+        "MONDO_0024331",
+        "MONDO_0024660",
+        "MONDO_0024661"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "MONDO_0000527",
+          "label": "colon adenoma",
+          "score": 0.9376826539683254,
+          "shared_publication_count": 255
+        },
+        {
+          "id": "MONDO_0006498",
+          "label": "adenomatous colon polyp",
+          "score": 0.901454037280662,
+          "shared_publication_count": 28
+        },
+        {
+          "id": "MONDO_0002165",
+          "label": "rectal neoplasm",
+          "score": 0.8845914480986417,
+          "shared_publication_count": 425
+        },
+        {
+          "id": "MONDO_0021118",
+          "label": "intestinal neoplasm",
+          "score": 0.869898093354896,
+          "shared_publication_count": 207
+        },
+        {
+          "id": "MONDO_0024660",
+          "label": "tubular adenoma",
+          "score": 0.8635353293796753,
+          "shared_publication_count": 254
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "MONDO_0000527",
+          "label": "colon adenoma",
+          "score": 0.9376826539683254,
+          "shared_publication_count": 255
+        },
+        {
+          "id": "MONDO_0006498",
+          "label": "adenomatous colon polyp",
+          "score": 0.901454037280662,
+          "shared_publication_count": 28
+        },
+        {
+          "id": "MONDO_0002165",
+          "label": "rectal neoplasm",
+          "score": 0.8845914480986417,
+          "shared_publication_count": 425
+        },
+        {
+          "id": "MONDO_0021118",
+          "label": "intestinal neoplasm",
+          "score": 0.869898093354896,
+          "shared_publication_count": 207
+        },
+        {
+          "id": "MONDO_0024660",
+          "label": "tubular adenoma",
+          "score": 0.8635353293796753,
+          "shared_publication_count": 254
+        }
+      ]
+    },
+    {
+      "case_id": "pcsk9_all",
+      "case": {
+        "case_id": "pcsk9_all",
+        "entity_type": "target",
+        "entity_id": "ENSG00000169174",
+        "label": "PCSK9",
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "additional_ids": [],
+        "date_filters": {}
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": false,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": true,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": true
+      },
+      "selection_papers_before": 17544,
+      "selection_papers_after": 17544,
+      "selectable_before": 14,
+      "selectable_after": 14,
+      "zero_shared_before": 0,
+      "zero_shared_after": 0,
+      "under_ten_before": 0,
+      "under_ten_after": 0,
+      "reported_suggestion_count_after": 243,
+      "fresh_median_ms_before": 106.165,
+      "fresh_median_ms_after": 113.299,
+      "repeat_median_ms_before": 55.521,
+      "repeat_median_ms_after": 62.922,
+      "shared_suggestion_ids": [
+        "CHEMBL1138",
+        "CHEMBL2109540",
+        "CHEMBL2364655",
+        "CHEMBL3545191",
+        "CHEMBL3545313",
+        "CHEMBL354541",
+        "CHEMBL3990033",
+        "CHEMBL4650405",
+        "CHEMBL5095052",
+        "CHEMBL5095381",
+        "ENSG00000015520",
+        "ENSG00000100979",
+        "ENSG00000135775",
+        "MONDO_0018328"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "CHEMBL2364655",
+          "label": "EVOLOCUMAB",
+          "score": 0.8683544596096683,
+          "shared_publication_count": 2894
+        },
+        {
+          "id": "ENSG00000015520",
+          "label": "NPC1L1",
+          "score": 0.8630617907491334,
+          "shared_publication_count": 822
+        },
+        {
+          "id": "CHEMBL2109540",
+          "label": "ALIROCUMAB",
+          "score": 0.8613655613718111,
+          "shared_publication_count": 2605
+        },
+        {
+          "id": "CHEMBL3990033",
+          "label": "INCLISIRAN",
+          "score": 0.8610767936451682,
+          "shared_publication_count": 1454
+        },
+        {
+          "id": "CHEMBL354541",
+          "label": "LOMITAPIDE",
+          "score": 0.8404379532038234,
+          "shared_publication_count": 483
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "CHEMBL2364655",
+          "label": "EVOLOCUMAB",
+          "score": 0.8683544596096683,
+          "shared_publication_count": 2894
+        },
+        {
+          "id": "ENSG00000015520",
+          "label": "NPC1L1",
+          "score": 0.8630617907491334,
+          "shared_publication_count": 822
+        },
+        {
+          "id": "CHEMBL2109540",
+          "label": "ALIROCUMAB",
+          "score": 0.8613655613718111,
+          "shared_publication_count": 2605
+        },
+        {
+          "id": "CHEMBL3990033",
+          "label": "INCLISIRAN",
+          "score": 0.8610767936451682,
+          "shared_publication_count": 1454
+        },
+        {
+          "id": "CHEMBL354541",
+          "label": "LOMITAPIDE",
+          "score": 0.8404379532038234,
+          "shared_publication_count": 483
+        }
+      ]
+    },
+    {
+      "case_id": "tp53_all",
+      "case": {
+        "case_id": "tp53_all",
+        "entity_type": "target",
+        "entity_id": "ENSG00000141510",
+        "label": "TP53",
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "additional_ids": [],
+        "date_filters": {}
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": false,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": false,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": true
+      },
+      "selection_papers_before": 361916,
+      "selection_papers_after": 361916,
+      "selectable_before": 14,
+      "selectable_after": 14,
+      "zero_shared_before": 0,
+      "zero_shared_after": 0,
+      "under_ten_before": 1,
+      "under_ten_after": 1,
+      "reported_suggestion_count_after": 6097,
+      "fresh_median_ms_before": 109.99,
+      "fresh_median_ms_after": 116.161,
+      "repeat_median_ms_before": 138.43,
+      "repeat_median_ms_after": 63.734,
+      "shared_suggestion_ids": [
+        "CHEMBL2103840",
+        "CHEMBL3622533",
+        "CHEMBL3740500",
+        "ENSG00000080839",
+        "ENSG00000109452",
+        "ENSG00000116717",
+        "ENSG00000129473",
+        "ENSG00000147883",
+        "ENSG00000163507",
+        "ENSG00000167196",
+        "ENSG00000175785",
+        "ENSG00000198625",
+        "ENSG00000223784",
+        "ENSG00000234235"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "ENSG00000129473",
+          "label": "BCL2L2",
+          "score": 0.8800716611059696,
+          "shared_publication_count": 492
+        },
+        {
+          "id": "ENSG00000198625",
+          "label": "MDM4",
+          "score": 0.871642651978627,
+          "shared_publication_count": 4129
+        },
+        {
+          "id": "CHEMBL2103840",
+          "label": "DINACICLIB",
+          "score": 0.8534293276721042,
+          "shared_publication_count": 637
+        },
+        {
+          "id": "ENSG00000163507",
+          "label": "CIP2A",
+          "score": 0.8424825707559045,
+          "shared_publication_count": 452
+        },
+        {
+          "id": "ENSG00000234235",
+          "label": "BOK-AS1",
+          "score": 0.8349171970856656,
+          "shared_publication_count": 9
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "ENSG00000129473",
+          "label": "BCL2L2",
+          "score": 0.8800716611059696,
+          "shared_publication_count": 492
+        },
+        {
+          "id": "ENSG00000198625",
+          "label": "MDM4",
+          "score": 0.871642651978627,
+          "shared_publication_count": 4129
+        },
+        {
+          "id": "CHEMBL2103840",
+          "label": "DINACICLIB",
+          "score": 0.8534293276721042,
+          "shared_publication_count": 637
+        },
+        {
+          "id": "ENSG00000163507",
+          "label": "CIP2A",
+          "score": 0.8424825707559045,
+          "shared_publication_count": 452
+        },
+        {
+          "id": "ENSG00000234235",
+          "label": "BOK-AS1",
+          "score": 0.8349171970856656,
+          "shared_publication_count": 9
+        }
+      ]
+    },
+    {
+      "case_id": "atorvastatin_all",
+      "case": {
+        "case_id": "atorvastatin_all",
+        "entity_type": "drug",
+        "entity_id": "CHEMBL1487",
+        "label": "ATORVASTATIN",
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "additional_ids": [],
+        "date_filters": {}
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": false,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": true,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": true
+      },
+      "selection_papers_before": 31214,
+      "selection_papers_after": 31214,
+      "selectable_before": 14,
+      "selectable_after": 14,
+      "zero_shared_before": 0,
+      "zero_shared_after": 0,
+      "under_ten_before": 1,
+      "under_ten_after": 1,
+      "reported_suggestion_count_after": 232,
+      "fresh_median_ms_before": 160.671,
+      "fresh_median_ms_after": 110.688,
+      "repeat_median_ms_before": 109.832,
+      "repeat_median_ms_after": 60.255,
+      "shared_suggestion_ids": [
+        "CHEMBL1064",
+        "CHEMBL1138",
+        "CHEMBL1144",
+        "CHEMBL1201753",
+        "CHEMBL1237061",
+        "CHEMBL1477",
+        "CHEMBL1496",
+        "CHEMBL1744447",
+        "CHEMBL2218897",
+        "CHEMBL2220442",
+        "CHEMBL2364655",
+        "CHEMBL3545313",
+        "CHEMBL503",
+        "CHEMBL690"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "CHEMBL1144",
+          "label": "PRAVASTATIN",
+          "score": 0.9514651569938022,
+          "shared_publication_count": 5174
+        },
+        {
+          "id": "CHEMBL503",
+          "label": "LOVASTATIN",
+          "score": 0.844684460954906,
+          "shared_publication_count": 3689
+        },
+        {
+          "id": "CHEMBL1496",
+          "label": "ROSUVASTATIN",
+          "score": 0.8424643525861215,
+          "shared_publication_count": 7457
+        },
+        {
+          "id": "CHEMBL1477",
+          "label": "CERIVASTATIN",
+          "score": 0.8404472833111222,
+          "shared_publication_count": 917
+        },
+        {
+          "id": "CHEMBL690",
+          "label": "PRAVASTATIN SODIUM",
+          "score": 0.8329812025973855,
+          "shared_publication_count": 55
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "CHEMBL1144",
+          "label": "PRAVASTATIN",
+          "score": 0.9514651569938022,
+          "shared_publication_count": 5174
+        },
+        {
+          "id": "CHEMBL503",
+          "label": "LOVASTATIN",
+          "score": 0.844684460954906,
+          "shared_publication_count": 3689
+        },
+        {
+          "id": "CHEMBL1496",
+          "label": "ROSUVASTATIN",
+          "score": 0.8424643525861215,
+          "shared_publication_count": 7457
+        },
+        {
+          "id": "CHEMBL1477",
+          "label": "CERIVASTATIN",
+          "score": 0.8404472833111222,
+          "shared_publication_count": 917
+        },
+        {
+          "id": "CHEMBL690",
+          "label": "PRAVASTATIN SODIUM",
+          "score": 0.8329812025973855,
+          "shared_publication_count": 55
+        }
+      ]
+    },
+    {
+      "case_id": "metformin_all",
+      "case": {
+        "case_id": "metformin_all",
+        "entity_type": "drug",
+        "entity_id": "CHEMBL1431",
+        "label": "METFORMIN",
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "additional_ids": [],
+        "date_filters": {}
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": false,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": false,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": true
+      },
+      "selection_papers_before": 95787,
+      "selection_papers_after": 95787,
+      "selectable_before": 14,
+      "selectable_after": 14,
+      "zero_shared_before": 0,
+      "zero_shared_after": 0,
+      "under_ten_before": 1,
+      "under_ten_after": 1,
+      "reported_suggestion_count_after": 330,
+      "fresh_median_ms_before": 204.307,
+      "fresh_median_ms_after": 108.731,
+      "repeat_median_ms_before": 57.104,
+      "repeat_median_ms_after": 62.913,
+      "shared_suggestion_ids": [
+        "CHEMBL1201743",
+        "CHEMBL1650443",
+        "CHEMBL1703",
+        "CHEMBL2105711",
+        "CHEMBL2107830",
+        "CHEMBL2107841",
+        "CHEMBL2107860",
+        "CHEMBL237500",
+        "CHEMBL427216",
+        "CHEMBL4297654",
+        "CHEMBL817",
+        "CHEMBL85398",
+        "MONDO_0002177",
+        "MONDO_0005148"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "CHEMBL1650443",
+          "label": "TRELAGLIPTIN",
+          "score": 0.7779090619943516,
+          "shared_publication_count": 104
+        },
+        {
+          "id": "CHEMBL237500",
+          "label": "LINAGLIPTIN",
+          "score": 0.7720948908178494,
+          "shared_publication_count": 2118
+        },
+        {
+          "id": "CHEMBL2107841",
+          "label": "ALBIGLUTIDE",
+          "score": 0.76743319468272,
+          "shared_publication_count": 881
+        },
+        {
+          "id": "CHEMBL427216",
+          "label": "GLICLAZIDE",
+          "score": 0.765187478570859,
+          "shared_publication_count": 2262
+        },
+        {
+          "id": "CHEMBL4297654",
+          "label": "BIGUANIDE",
+          "score": 0.7636222924476178,
+          "shared_publication_count": 4679
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "CHEMBL1650443",
+          "label": "TRELAGLIPTIN",
+          "score": 0.7779090619943516,
+          "shared_publication_count": 104
+        },
+        {
+          "id": "CHEMBL237500",
+          "label": "LINAGLIPTIN",
+          "score": 0.7720948908178494,
+          "shared_publication_count": 2118
+        },
+        {
+          "id": "CHEMBL2107841",
+          "label": "ALBIGLUTIDE",
+          "score": 0.76743319468272,
+          "shared_publication_count": 881
+        },
+        {
+          "id": "CHEMBL427216",
+          "label": "GLICLAZIDE",
+          "score": 0.765187478570859,
+          "shared_publication_count": 2262
+        },
+        {
+          "id": "CHEMBL4297654",
+          "label": "BIGUANIDE",
+          "score": 0.7636222924476178,
+          "shared_publication_count": 4679
+        }
+      ]
+    },
+    {
+      "case_id": "adalimumab_all",
+      "case": {
+        "case_id": "adalimumab_all",
+        "entity_type": "drug",
+        "entity_id": "CHEMBL1201580",
+        "label": "ADALIMUMAB",
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "additional_ids": [],
+        "date_filters": {}
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": false,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": false,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": true
+      },
+      "selection_papers_before": 24021,
+      "selection_papers_after": 24021,
+      "selectable_before": 14,
+      "selectable_after": 14,
+      "zero_shared_before": 0,
+      "zero_shared_after": 0,
+      "under_ten_before": 0,
+      "under_ten_after": 0,
+      "reported_suggestion_count_after": 397,
+      "fresh_median_ms_before": 103.724,
+      "fresh_median_ms_after": 105.577,
+      "repeat_median_ms_before": 54.453,
+      "repeat_median_ms_after": 60.716,
+      "shared_suggestion_ids": [
+        "CHEMBL1201572",
+        "CHEMBL1201575",
+        "CHEMBL1201581",
+        "CHEMBL1201831",
+        "CHEMBL1201833",
+        "CHEMBL1201835",
+        "CHEMBL1743034",
+        "CHEMBL1743068",
+        "CHEMBL1743087",
+        "CHEMBL2108681",
+        "CHEMBL2364648",
+        "CHEMBL3990014",
+        "CHEMBL3990029",
+        "CHEMBL4297565"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "CHEMBL4297565",
+          "label": "CERTOLIZUMAB",
+          "score": 0.948435042247684,
+          "shared_publication_count": 3864
+        },
+        {
+          "id": "CHEMBL1201572",
+          "label": "ETANERCEPT",
+          "score": 0.9266145796202924,
+          "shared_publication_count": 9245
+        },
+        {
+          "id": "CHEMBL1201833",
+          "label": "GOLIMUMAB",
+          "score": 0.9186109344449779,
+          "shared_publication_count": 5207
+        },
+        {
+          "id": "CHEMBL1201831",
+          "label": "CERTOLIZUMAB PEGOL",
+          "score": 0.8814863002624123,
+          "shared_publication_count": 1788
+        },
+        {
+          "id": "CHEMBL2364648",
+          "label": "GUSELKUMAB",
+          "score": 0.8726585486154655,
+          "shared_publication_count": 1548
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "CHEMBL4297565",
+          "label": "CERTOLIZUMAB",
+          "score": 0.948435042247684,
+          "shared_publication_count": 3864
+        },
+        {
+          "id": "CHEMBL1201572",
+          "label": "ETANERCEPT",
+          "score": 0.9266145796202924,
+          "shared_publication_count": 9245
+        },
+        {
+          "id": "CHEMBL1201833",
+          "label": "GOLIMUMAB",
+          "score": 0.9186109344449779,
+          "shared_publication_count": 5207
+        },
+        {
+          "id": "CHEMBL1201831",
+          "label": "CERTOLIZUMAB PEGOL",
+          "score": 0.8814863002624123,
+          "shared_publication_count": 1788
+        },
+        {
+          "id": "CHEMBL2364648",
+          "label": "GUSELKUMAB",
+          "score": 0.8726585486154655,
+          "shared_publication_count": 1548
+        }
+      ]
+    },
+    {
+      "case_id": "rfx4_as1_all",
+      "case": {
+        "case_id": "rfx4_as1_all",
+        "entity_type": "target",
+        "entity_id": "ENSG00000257545",
+        "label": "RFX4-AS1",
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "additional_ids": [],
+        "date_filters": {}
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": false,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": false,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": false
+      },
+      "selection_papers_before": 5,
+      "selection_papers_after": 5,
+      "selectable_before": 14,
+      "selectable_after": 14,
+      "zero_shared_before": 14,
+      "zero_shared_after": 14,
+      "under_ten_before": 14,
+      "under_ten_after": 14,
+      "reported_suggestion_count_after": 2429,
+      "fresh_median_ms_before": 106.379,
+      "fresh_median_ms_after": 108.519,
+      "repeat_median_ms_before": 52.448,
+      "repeat_median_ms_after": 64.309,
+      "shared_suggestion_ids": [
+        "EFO_1001966",
+        "MONDO_0000530",
+        "MONDO_0002033",
+        "MONDO_0002423",
+        "MONDO_0002425",
+        "MONDO_0002748",
+        "MONDO_0003204",
+        "MONDO_0004725",
+        "MONDO_0006028",
+        "MONDO_0006029",
+        "MONDO_0006157",
+        "MONDO_0006971",
+        "MONDO_0021444",
+        "MONDO_0044336"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "MONDO_0002423",
+          "label": "rectosigmoid junction neoplasm",
+          "score": 0.8993880384077876,
+          "shared_publication_count": 0
+        },
+        {
+          "id": "MONDO_0002033",
+          "label": "cecum cancer",
+          "score": 0.8966567772828994,
+          "shared_publication_count": 0
+        },
+        {
+          "id": "MONDO_0021444",
+          "label": "benign neoplasm of large intestine",
+          "score": 0.8948025103494802,
+          "shared_publication_count": 0
+        },
+        {
+          "id": "MONDO_0006157",
+          "label": "colorectal adenosquamous carcinoma",
+          "score": 0.8809595431602659,
+          "shared_publication_count": 0
+        },
+        {
+          "id": "MONDO_0006029",
+          "label": "cecum carcinoma",
+          "score": 0.8807202793828461,
+          "shared_publication_count": 0
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "MONDO_0002423",
+          "label": "rectosigmoid junction neoplasm",
+          "score": 0.8993880384077876,
+          "shared_publication_count": 0
+        },
+        {
+          "id": "MONDO_0002033",
+          "label": "cecum cancer",
+          "score": 0.8966567772828994,
+          "shared_publication_count": 0
+        },
+        {
+          "id": "MONDO_0021444",
+          "label": "benign neoplasm of large intestine",
+          "score": 0.8948025103494802,
+          "shared_publication_count": 0
+        },
+        {
+          "id": "MONDO_0006157",
+          "label": "colorectal adenosquamous carcinoma",
+          "score": 0.8809595431602659,
+          "shared_publication_count": 0
+        },
+        {
+          "id": "MONDO_0006029",
+          "label": "cecum carcinoma",
+          "score": 0.8807202793828461,
+          "shared_publication_count": 0
+        }
+      ]
+    },
+    {
+      "case_id": "nod2_diseases",
+      "case": {
+        "case_id": "nod2_diseases",
+        "entity_type": "target",
+        "entity_id": "ENSG00000167207",
+        "label": "NOD2",
+        "categories": [
+          "disease"
+        ],
+        "additional_ids": [],
+        "date_filters": {}
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": true,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": true,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": true
+      },
+      "selection_papers_before": 12770,
+      "selection_papers_after": 12770,
+      "selectable_before": 15,
+      "selectable_after": 15,
+      "zero_shared_before": 0,
+      "zero_shared_after": 0,
+      "under_ten_before": 5,
+      "under_ten_after": 5,
+      "reported_suggestion_count_after": 86,
+      "fresh_median_ms_before": 83.039,
+      "fresh_median_ms_after": 91.024,
+      "repeat_median_ms_before": 88.977,
+      "repeat_median_ms_after": 60.549,
+      "shared_suggestion_ids": [
+        "EFO_1001418",
+        "MONDO_0000709",
+        "MONDO_0005011",
+        "MONDO_0005265",
+        "MONDO_0009960",
+        "MONDO_0010293",
+        "MONDO_0011661",
+        "MONDO_0012610",
+        "MONDO_0012941",
+        "MONDO_0014405",
+        "MONDO_0014472",
+        "MONDO_0014912",
+        "MONDO_0015019",
+        "MONDO_0030314",
+        "MONDO_0100222"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "MONDO_0014912",
+          "label": "autoinflammation, panniculitis, and dermatosis syndrome, autosomal recessive",
+          "score": 0.7397311414948469,
+          "shared_publication_count": 37
+        },
+        {
+          "id": "MONDO_0030314",
+          "label": "inflammatory bowel disease (infantile ulcerative colitis) 31, autosomal recessive",
+          "score": 0.7382011574817331,
+          "shared_publication_count": 2
+        },
+        {
+          "id": "MONDO_0009960",
+          "label": "inflammatory bowel disease 1",
+          "score": 0.7348710891143116,
+          "shared_publication_count": 18
+        },
+        {
+          "id": "MONDO_0012610",
+          "label": "inflammatory bowel disease 10",
+          "score": 0.711955771115299,
+          "shared_publication_count": 4
+        },
+        {
+          "id": "MONDO_0005265",
+          "label": "inflammatory bowel disease",
+          "score": 0.7088938798493135,
+          "shared_publication_count": 4395
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "MONDO_0014912",
+          "label": "autoinflammation, panniculitis, and dermatosis syndrome, autosomal recessive",
+          "score": 0.7397311414948469,
+          "shared_publication_count": 37
+        },
+        {
+          "id": "MONDO_0030314",
+          "label": "inflammatory bowel disease (infantile ulcerative colitis) 31, autosomal recessive",
+          "score": 0.7382011574817331,
+          "shared_publication_count": 2
+        },
+        {
+          "id": "MONDO_0009960",
+          "label": "inflammatory bowel disease 1",
+          "score": 0.7348710891143116,
+          "shared_publication_count": 18
+        },
+        {
+          "id": "MONDO_0012610",
+          "label": "inflammatory bowel disease 10",
+          "score": 0.711955771115299,
+          "shared_publication_count": 4
+        },
+        {
+          "id": "MONDO_0005265",
+          "label": "inflammatory bowel disease",
+          "score": 0.7088938798493135,
+          "shared_publication_count": 4395
+        }
+      ]
+    },
+    {
+      "case_id": "colorectal_targets",
+      "case": {
+        "case_id": "colorectal_targets",
+        "entity_type": "disease",
+        "entity_id": "MONDO_0005335",
+        "label": "colorectal neoplasm",
+        "categories": [
+          "target"
+        ],
+        "additional_ids": [],
+        "date_filters": {}
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": true,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": true,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": false
+      },
+      "selection_papers_before": 7729,
+      "selection_papers_after": 7729,
+      "selectable_before": 15,
+      "selectable_after": 15,
+      "zero_shared_before": 7,
+      "zero_shared_after": 7,
+      "under_ten_before": 8,
+      "under_ten_after": 8,
+      "reported_suggestion_count_after": 62,
+      "fresh_median_ms_before": 189.408,
+      "fresh_median_ms_after": 102.573,
+      "repeat_median_ms_before": 188.518,
+      "repeat_median_ms_after": 60.493,
+      "shared_suggestion_ids": [
+        "ENSG00000070019",
+        "ENSG00000095002",
+        "ENSG00000105388",
+        "ENSG00000108375",
+        "ENSG00000116062",
+        "ENSG00000183742",
+        "ENSG00000184640",
+        "ENSG00000224080",
+        "ENSG00000227115",
+        "ENSG00000230014",
+        "ENSG00000230500",
+        "ENSG00000230716",
+        "ENSG00000237033",
+        "ENSG00000257545",
+        "ENSG00000263403"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "ENSG00000257545",
+          "label": "RFX4-AS1",
+          "score": 0.7156284789762001,
+          "shared_publication_count": 1
+        },
+        {
+          "id": "ENSG00000230014",
+          "label": "LINC00709",
+          "score": 0.6837416539882857,
+          "shared_publication_count": 0
+        },
+        {
+          "id": "ENSG00000227115",
+          "label": "LINC01630",
+          "score": 0.6580935855957856,
+          "shared_publication_count": 0
+        },
+        {
+          "id": "ENSG00000108375",
+          "label": "RNF43",
+          "score": 0.6490989913274156,
+          "shared_publication_count": 48
+        },
+        {
+          "id": "ENSG00000070019",
+          "label": "GUCY2C",
+          "score": 0.6417800961664298,
+          "shared_publication_count": 11
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "ENSG00000257545",
+          "label": "RFX4-AS1",
+          "score": 0.7156284789762001,
+          "shared_publication_count": 1
+        },
+        {
+          "id": "ENSG00000230014",
+          "label": "LINC00709",
+          "score": 0.6837416539882857,
+          "shared_publication_count": 0
+        },
+        {
+          "id": "ENSG00000227115",
+          "label": "LINC01630",
+          "score": 0.6580935855957856,
+          "shared_publication_count": 0
+        },
+        {
+          "id": "ENSG00000108375",
+          "label": "RNF43",
+          "score": 0.6490989913274156,
+          "shared_publication_count": 48
+        },
+        {
+          "id": "ENSG00000070019",
+          "label": "GUCY2C",
+          "score": 0.6417800961664298,
+          "shared_publication_count": 11
+        }
+      ]
+    },
+    {
+      "case_id": "pcsk9_diseases",
+      "case": {
+        "case_id": "pcsk9_diseases",
+        "entity_type": "target",
+        "entity_id": "ENSG00000169174",
+        "label": "PCSK9",
+        "categories": [
+          "disease"
+        ],
+        "additional_ids": [],
+        "date_filters": {}
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": true,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": true,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": true
+      },
+      "selection_papers_before": 17544,
+      "selection_papers_after": 17544,
+      "selectable_before": 15,
+      "selectable_after": 15,
+      "zero_shared_before": 0,
+      "zero_shared_after": 0,
+      "under_ten_before": 1,
+      "under_ten_after": 1,
+      "reported_suggestion_count_after": 61,
+      "fresh_median_ms_before": 129.353,
+      "fresh_median_ms_after": 96.501,
+      "repeat_median_ms_before": 95.528,
+      "repeat_median_ms_after": 57.825,
+      "shared_suggestion_ids": [
+        "EFO_0009783",
+        "HP_0003124",
+        "MONDO_0000980",
+        "MONDO_0005439",
+        "MONDO_0007150",
+        "MONDO_0008863",
+        "MONDO_0009387",
+        "MONDO_0013533",
+        "MONDO_0017773",
+        "MONDO_0017774",
+        "MONDO_0018328",
+        "MONDO_0018473",
+        "MONDO_0021661",
+        "MONDO_0037748",
+        "Orphanet_79211"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "MONDO_0018328",
+          "label": "homozygous familial hypercholesterolemia",
+          "score": 0.8156591064566638,
+          "shared_publication_count": 477
+        },
+        {
+          "id": "MONDO_0005439",
+          "label": "familial hypercholesterolemia",
+          "score": 0.7739529145472775,
+          "shared_publication_count": 6852
+        },
+        {
+          "id": "MONDO_0037748",
+          "label": "hyperlipoproteinemia",
+          "score": 0.7384178401939878,
+          "shared_publication_count": 164
+        },
+        {
+          "id": "MONDO_0017774",
+          "label": "hypobetalipoproteinemia",
+          "score": 0.7377063807962972,
+          "shared_publication_count": 171
+        },
+        {
+          "id": "MONDO_0021661",
+          "label": "coronary atherosclerosis",
+          "score": 0.7329512368068747,
+          "shared_publication_count": 1023
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "MONDO_0018328",
+          "label": "homozygous familial hypercholesterolemia",
+          "score": 0.8156591064566638,
+          "shared_publication_count": 477
+        },
+        {
+          "id": "MONDO_0005439",
+          "label": "familial hypercholesterolemia",
+          "score": 0.7739529145472775,
+          "shared_publication_count": 6852
+        },
+        {
+          "id": "MONDO_0037748",
+          "label": "hyperlipoproteinemia",
+          "score": 0.7384178401939878,
+          "shared_publication_count": 164
+        },
+        {
+          "id": "MONDO_0017774",
+          "label": "hypobetalipoproteinemia",
+          "score": 0.7377063807962972,
+          "shared_publication_count": 171
+        },
+        {
+          "id": "MONDO_0021661",
+          "label": "coronary atherosclerosis",
+          "score": 0.7329512368068747,
+          "shared_publication_count": 1023
+        }
+      ]
+    },
+    {
+      "case_id": "pcsk9_cog2_all",
+      "case": {
+        "case_id": "pcsk9_cog2_all",
+        "entity_type": "target",
+        "entity_id": "ENSG00000169174",
+        "label": "PCSK9 + COG2",
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "additional_ids": [
+          "ENSG00000135775"
+        ],
+        "date_filters": {}
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": false,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": false,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": true
+      },
+      "selection_papers_before": 525,
+      "selection_papers_after": 525,
+      "selectable_before": 13,
+      "selectable_after": 13,
+      "zero_shared_before": 0,
+      "zero_shared_after": 0,
+      "under_ten_before": 2,
+      "under_ten_after": 2,
+      "reported_suggestion_count_after": 389,
+      "fresh_median_ms_before": 103.24,
+      "fresh_median_ms_after": 113.722,
+      "repeat_median_ms_before": 51.011,
+      "repeat_median_ms_after": 62.782,
+      "shared_suggestion_ids": [
+        "CHEMBL2109540",
+        "CHEMBL2364655",
+        "CHEMBL3545191",
+        "CHEMBL3545313",
+        "CHEMBL354541",
+        "CHEMBL3785197",
+        "CHEMBL3990033",
+        "CHEMBL4594554",
+        "CHEMBL4650405",
+        "CHEMBL5095052",
+        "CHEMBL5095381",
+        "ENSG00000015520",
+        "MONDO_0018328"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "CHEMBL3545313",
+          "label": "BEMPEDOIC ACID",
+          "score": 0.9186060923281455,
+          "shared_publication_count": 75
+        },
+        {
+          "id": "CHEMBL354541",
+          "label": "LOMITAPIDE",
+          "score": 0.9022330874430206,
+          "shared_publication_count": 55
+        },
+        {
+          "id": "CHEMBL3990033",
+          "label": "INCLISIRAN",
+          "score": 0.8974239848912698,
+          "shared_publication_count": 147
+        },
+        {
+          "id": "ENSG00000015520",
+          "label": "NPC1L1",
+          "score": 0.897214001835199,
+          "shared_publication_count": 88
+        },
+        {
+          "id": "MONDO_0018328",
+          "label": "homozygous familial hypercholesterolemia",
+          "score": 0.8938662273471915,
+          "shared_publication_count": 76
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "CHEMBL3545313",
+          "label": "BEMPEDOIC ACID",
+          "score": 0.9186060923281455,
+          "shared_publication_count": 75
+        },
+        {
+          "id": "CHEMBL354541",
+          "label": "LOMITAPIDE",
+          "score": 0.9022330874430206,
+          "shared_publication_count": 55
+        },
+        {
+          "id": "CHEMBL3990033",
+          "label": "INCLISIRAN",
+          "score": 0.8974239848912698,
+          "shared_publication_count": 147
+        },
+        {
+          "id": "ENSG00000015520",
+          "label": "NPC1L1",
+          "score": 0.897214001835199,
+          "shared_publication_count": 88
+        },
+        {
+          "id": "MONDO_0018328",
+          "label": "homozygous familial hypercholesterolemia",
+          "score": 0.8938662273471915,
+          "shared_publication_count": 76
+        }
+      ]
+    },
+    {
+      "case_id": "pcsk9_all_2020_2024",
+      "case": {
+        "case_id": "pcsk9_all_2020_2024",
+        "entity_type": "target",
+        "entity_id": "ENSG00000169174",
+        "label": "PCSK9, 2020–2024",
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "additional_ids": [],
+        "date_filters": {
+          "startYear": 2020,
+          "startMonth": 1,
+          "endYear": 2024,
+          "endMonth": 12
+        }
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": false,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": true,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": true
+      },
+      "selection_papers_before": 8775,
+      "selection_papers_after": 8775,
+      "selectable_before": 14,
+      "selectable_after": 14,
+      "zero_shared_before": 0,
+      "zero_shared_after": 0,
+      "under_ten_before": 1,
+      "under_ten_after": 1,
+      "reported_suggestion_count_after": 243,
+      "fresh_median_ms_before": 95.767,
+      "fresh_median_ms_after": 111.397,
+      "repeat_median_ms_before": 55.887,
+      "repeat_median_ms_after": 86.664,
+      "shared_suggestion_ids": [
+        "CHEMBL1138",
+        "CHEMBL2109540",
+        "CHEMBL2364655",
+        "CHEMBL3545191",
+        "CHEMBL3545313",
+        "CHEMBL354541",
+        "CHEMBL3990033",
+        "CHEMBL4650405",
+        "CHEMBL5095052",
+        "CHEMBL5095381",
+        "ENSG00000015520",
+        "ENSG00000100979",
+        "ENSG00000135775",
+        "MONDO_0018328"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "CHEMBL2364655",
+          "label": "EVOLOCUMAB",
+          "score": 0.8683544596096683,
+          "shared_publication_count": 1567
+        },
+        {
+          "id": "ENSG00000015520",
+          "label": "NPC1L1",
+          "score": 0.8630617907491334,
+          "shared_publication_count": 508
+        },
+        {
+          "id": "CHEMBL2109540",
+          "label": "ALIROCUMAB",
+          "score": 0.8613655613718111,
+          "shared_publication_count": 1440
+        },
+        {
+          "id": "CHEMBL3990033",
+          "label": "INCLISIRAN",
+          "score": 0.8610767936451682,
+          "shared_publication_count": 865
+        },
+        {
+          "id": "CHEMBL354541",
+          "label": "LOMITAPIDE",
+          "score": 0.8404379532038234,
+          "shared_publication_count": 253
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "CHEMBL2364655",
+          "label": "EVOLOCUMAB",
+          "score": 0.8683544596096683,
+          "shared_publication_count": 1567
+        },
+        {
+          "id": "ENSG00000015520",
+          "label": "NPC1L1",
+          "score": 0.8630617907491334,
+          "shared_publication_count": 508
+        },
+        {
+          "id": "CHEMBL2109540",
+          "label": "ALIROCUMAB",
+          "score": 0.8613655613718111,
+          "shared_publication_count": 1440
+        },
+        {
+          "id": "CHEMBL3990033",
+          "label": "INCLISIRAN",
+          "score": 0.8610767936451682,
+          "shared_publication_count": 865
+        },
+        {
+          "id": "CHEMBL354541",
+          "label": "LOMITAPIDE",
+          "score": 0.8404379532038234,
+          "shared_publication_count": 253
+        }
+      ]
+    },
+    {
+      "case_id": "nod2_diseases_2020_2024",
+      "case": {
+        "case_id": "nod2_diseases_2020_2024",
+        "entity_type": "target",
+        "entity_id": "ENSG00000167207",
+        "label": "NOD2 diseases, 2020–2024",
+        "categories": [
+          "disease"
+        ],
+        "additional_ids": [],
+        "date_filters": {
+          "startYear": 2020,
+          "startMonth": 1,
+          "endYear": 2024,
+          "endMonth": 12
+        }
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": true,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": true,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": false
+      },
+      "selection_papers_before": 5203,
+      "selection_papers_after": 5203,
+      "selectable_before": 15,
+      "selectable_after": 15,
+      "zero_shared_before": 1,
+      "zero_shared_after": 1,
+      "under_ten_before": 6,
+      "under_ten_after": 6,
+      "reported_suggestion_count_after": 86,
+      "fresh_median_ms_before": 82.125,
+      "fresh_median_ms_after": 275.272,
+      "repeat_median_ms_before": 50.116,
+      "repeat_median_ms_after": 215.621,
+      "shared_suggestion_ids": [
+        "EFO_1001418",
+        "MONDO_0000709",
+        "MONDO_0005011",
+        "MONDO_0005265",
+        "MONDO_0009960",
+        "MONDO_0010293",
+        "MONDO_0011661",
+        "MONDO_0012610",
+        "MONDO_0012941",
+        "MONDO_0014405",
+        "MONDO_0014472",
+        "MONDO_0014912",
+        "MONDO_0015019",
+        "MONDO_0030314",
+        "MONDO_0100222"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "MONDO_0014912",
+          "label": "autoinflammation, panniculitis, and dermatosis syndrome, autosomal recessive",
+          "score": 0.7397311414948469,
+          "shared_publication_count": 23
+        },
+        {
+          "id": "MONDO_0030314",
+          "label": "inflammatory bowel disease (infantile ulcerative colitis) 31, autosomal recessive",
+          "score": 0.7382011574817331,
+          "shared_publication_count": 0
+        },
+        {
+          "id": "MONDO_0009960",
+          "label": "inflammatory bowel disease 1",
+          "score": 0.7348710891143116,
+          "shared_publication_count": 10
+        },
+        {
+          "id": "MONDO_0012610",
+          "label": "inflammatory bowel disease 10",
+          "score": 0.711955771115299,
+          "shared_publication_count": 1
+        },
+        {
+          "id": "MONDO_0005265",
+          "label": "inflammatory bowel disease",
+          "score": 0.7088938798493135,
+          "shared_publication_count": 1840
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "MONDO_0014912",
+          "label": "autoinflammation, panniculitis, and dermatosis syndrome, autosomal recessive",
+          "score": 0.7397311414948469,
+          "shared_publication_count": 23
+        },
+        {
+          "id": "MONDO_0030314",
+          "label": "inflammatory bowel disease (infantile ulcerative colitis) 31, autosomal recessive",
+          "score": 0.7382011574817331,
+          "shared_publication_count": 0
+        },
+        {
+          "id": "MONDO_0009960",
+          "label": "inflammatory bowel disease 1",
+          "score": 0.7348710891143116,
+          "shared_publication_count": 10
+        },
+        {
+          "id": "MONDO_0012610",
+          "label": "inflammatory bowel disease 10",
+          "score": 0.711955771115299,
+          "shared_publication_count": 1
+        },
+        {
+          "id": "MONDO_0005265",
+          "label": "inflammatory bowel disease",
+          "score": 0.7088938798493135,
+          "shared_publication_count": 1840
+        }
+      ]
+    },
+    {
+      "case_id": "pcsk9_chain_1",
+      "case": {
+        "case_id": "pcsk9_chain_1",
+        "entity_type": "target",
+        "entity_id": "ENSG00000169174",
+        "label": "PCSK9",
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "additional_ids": [
+          "CHEMBL2364655"
+        ],
+        "date_filters": {},
+        "chain_step": 1,
+        "selected_chip": {
+          "id": "CHEMBL2364655",
+          "label": "EVOLOCUMAB"
+        },
+        "previous_case_id": "pcsk9_all"
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": false,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": true,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": true
+      },
+      "selection_papers_before": 2894,
+      "selection_papers_after": 2894,
+      "selectable_before": 13,
+      "selectable_after": 13,
+      "zero_shared_before": 0,
+      "zero_shared_after": 0,
+      "under_ten_before": 2,
+      "under_ten_after": 2,
+      "reported_suggestion_count_after": 280,
+      "fresh_median_ms_before": 99.605,
+      "fresh_median_ms_after": 277.783,
+      "repeat_median_ms_before": 48.728,
+      "repeat_median_ms_after": 57.082,
+      "shared_suggestion_ids": [
+        "CHEMBL1138",
+        "CHEMBL2109540",
+        "CHEMBL3545191",
+        "CHEMBL3545313",
+        "CHEMBL354541",
+        "CHEMBL3990033",
+        "CHEMBL4298016",
+        "CHEMBL4594566",
+        "CHEMBL4650405",
+        "CHEMBL5095052",
+        "CHEMBL5095381",
+        "ENSG00000015520",
+        "MONDO_0018328"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "CHEMBL3990033",
+          "label": "INCLISIRAN",
+          "score": 0.951105968577354,
+          "shared_publication_count": 817
+        },
+        {
+          "id": "CHEMBL2109540",
+          "label": "ALIROCUMAB",
+          "score": 0.9401227167233653,
+          "shared_publication_count": 2039
+        },
+        {
+          "id": "CHEMBL354541",
+          "label": "LOMITAPIDE",
+          "score": 0.9154495463140826,
+          "shared_publication_count": 237
+        },
+        {
+          "id": "CHEMBL3545313",
+          "label": "BEMPEDOIC ACID",
+          "score": 0.8993812924707152,
+          "shared_publication_count": 470
+        },
+        {
+          "id": "CHEMBL3545191",
+          "label": "EVINACUMAB",
+          "score": 0.8936032350033197,
+          "shared_publication_count": 202
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "CHEMBL3990033",
+          "label": "INCLISIRAN",
+          "score": 0.951105968577354,
+          "shared_publication_count": 817
+        },
+        {
+          "id": "CHEMBL2109540",
+          "label": "ALIROCUMAB",
+          "score": 0.9401227167233653,
+          "shared_publication_count": 2039
+        },
+        {
+          "id": "CHEMBL354541",
+          "label": "LOMITAPIDE",
+          "score": 0.9154495463140826,
+          "shared_publication_count": 237
+        },
+        {
+          "id": "CHEMBL3545313",
+          "label": "BEMPEDOIC ACID",
+          "score": 0.8993812924707152,
+          "shared_publication_count": 470
+        },
+        {
+          "id": "CHEMBL3545191",
+          "label": "EVINACUMAB",
+          "score": 0.8936032350033197,
+          "shared_publication_count": 202
+        }
+      ]
+    },
+    {
+      "case_id": "pcsk9_chain_2",
+      "case": {
+        "case_id": "pcsk9_chain_2",
+        "entity_type": "target",
+        "entity_id": "ENSG00000169174",
+        "label": "PCSK9",
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "additional_ids": [
+          "CHEMBL2364655",
+          "CHEMBL3990033"
+        ],
+        "date_filters": {},
+        "chain_step": 2,
+        "selected_chip": {
+          "id": "CHEMBL3990033",
+          "label": "INCLISIRAN"
+        },
+        "previous_case_id": "pcsk9_chain_1"
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": false,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": false,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": true
+      },
+      "selection_papers_before": 817,
+      "selection_papers_after": 817,
+      "selectable_before": 12,
+      "selectable_after": 12,
+      "zero_shared_before": 0,
+      "zero_shared_after": 0,
+      "under_ten_before": 3,
+      "under_ten_after": 3,
+      "reported_suggestion_count_after": 305,
+      "fresh_median_ms_before": 102.897,
+      "fresh_median_ms_after": 115.441,
+      "repeat_median_ms_before": 51.07,
+      "repeat_median_ms_after": 58.848,
+      "shared_suggestion_ids": [
+        "CHEMBL1138",
+        "CHEMBL2109540",
+        "CHEMBL3545191",
+        "CHEMBL3545313",
+        "CHEMBL354541",
+        "CHEMBL4297703",
+        "CHEMBL4298016",
+        "CHEMBL4594566",
+        "CHEMBL4650405",
+        "CHEMBL5095052",
+        "CHEMBL5095381",
+        "MONDO_0018328"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "CHEMBL2109540",
+          "label": "ALIROCUMAB",
+          "score": 0.9593469152233287,
+          "shared_publication_count": 742
+        },
+        {
+          "id": "CHEMBL354541",
+          "label": "LOMITAPIDE",
+          "score": 0.9355422032100367,
+          "shared_publication_count": 126
+        },
+        {
+          "id": "CHEMBL3545191",
+          "label": "EVINACUMAB",
+          "score": 0.9174538315808277,
+          "shared_publication_count": 155
+        },
+        {
+          "id": "CHEMBL3545313",
+          "label": "BEMPEDOIC ACID",
+          "score": 0.9119745915713223,
+          "shared_publication_count": 341
+        },
+        {
+          "id": "MONDO_0018328",
+          "label": "homozygous familial hypercholesterolemia",
+          "score": 0.9064326855226268,
+          "shared_publication_count": 107
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "CHEMBL2109540",
+          "label": "ALIROCUMAB",
+          "score": 0.9593469152233287,
+          "shared_publication_count": 742
+        },
+        {
+          "id": "CHEMBL354541",
+          "label": "LOMITAPIDE",
+          "score": 0.9355422032100367,
+          "shared_publication_count": 126
+        },
+        {
+          "id": "CHEMBL3545191",
+          "label": "EVINACUMAB",
+          "score": 0.9174538315808277,
+          "shared_publication_count": 155
+        },
+        {
+          "id": "CHEMBL3545313",
+          "label": "BEMPEDOIC ACID",
+          "score": 0.9119745915713223,
+          "shared_publication_count": 341
+        },
+        {
+          "id": "MONDO_0018328",
+          "label": "homozygous familial hypercholesterolemia",
+          "score": 0.9064326855226268,
+          "shared_publication_count": 107
+        }
+      ]
+    },
+    {
+      "case_id": "pcsk9_chain_3",
+      "case": {
+        "case_id": "pcsk9_chain_3",
+        "entity_type": "target",
+        "entity_id": "ENSG00000169174",
+        "label": "PCSK9",
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "additional_ids": [
+          "CHEMBL2364655",
+          "CHEMBL3990033",
+          "CHEMBL2109540"
+        ],
+        "date_filters": {},
+        "chain_step": 3,
+        "selected_chip": {
+          "id": "CHEMBL2109540",
+          "label": "ALIROCUMAB"
+        },
+        "previous_case_id": "pcsk9_chain_2"
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": false,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": false,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": true
+      },
+      "selection_papers_before": 742,
+      "selection_papers_after": 742,
+      "selectable_before": 11,
+      "selectable_after": 11,
+      "zero_shared_before": 0,
+      "zero_shared_after": 0,
+      "under_ten_before": 3,
+      "under_ten_after": 3,
+      "reported_suggestion_count_after": 309,
+      "fresh_median_ms_before": 101.463,
+      "fresh_median_ms_after": 116.571,
+      "repeat_median_ms_before": 50.29,
+      "repeat_median_ms_after": 62.681,
+      "shared_suggestion_ids": [
+        "CHEMBL1138",
+        "CHEMBL3545191",
+        "CHEMBL3545313",
+        "CHEMBL354541",
+        "CHEMBL4297703",
+        "CHEMBL4298016",
+        "CHEMBL4594566",
+        "CHEMBL4650405",
+        "CHEMBL5095052",
+        "CHEMBL5095381",
+        "MONDO_0018328"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "CHEMBL354541",
+          "label": "LOMITAPIDE",
+          "score": 0.9387411118985727,
+          "shared_publication_count": 120
+        },
+        {
+          "id": "CHEMBL3545191",
+          "label": "EVINACUMAB",
+          "score": 0.9231000892875781,
+          "shared_publication_count": 145
+        },
+        {
+          "id": "CHEMBL3545313",
+          "label": "BEMPEDOIC ACID",
+          "score": 0.9166375540667181,
+          "shared_publication_count": 323
+        },
+        {
+          "id": "MONDO_0018328",
+          "label": "homozygous familial hypercholesterolemia",
+          "score": 0.9119569933395022,
+          "shared_publication_count": 101
+        },
+        {
+          "id": "CHEMBL4650405",
+          "label": "LERODALCIBEP",
+          "score": 0.9004243939314058,
+          "shared_publication_count": 36
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "CHEMBL354541",
+          "label": "LOMITAPIDE",
+          "score": 0.9387411118985727,
+          "shared_publication_count": 120
+        },
+        {
+          "id": "CHEMBL3545191",
+          "label": "EVINACUMAB",
+          "score": 0.9231000892875781,
+          "shared_publication_count": 145
+        },
+        {
+          "id": "CHEMBL3545313",
+          "label": "BEMPEDOIC ACID",
+          "score": 0.9166375540667181,
+          "shared_publication_count": 323
+        },
+        {
+          "id": "MONDO_0018328",
+          "label": "homozygous familial hypercholesterolemia",
+          "score": 0.9119569933395022,
+          "shared_publication_count": 101
+        },
+        {
+          "id": "CHEMBL4650405",
+          "label": "LERODALCIBEP",
+          "score": 0.9004243939314058,
+          "shared_publication_count": 36
+        }
+      ]
+    },
+    {
+      "case_id": "pcsk9_chain_4",
+      "case": {
+        "case_id": "pcsk9_chain_4",
+        "entity_type": "target",
+        "entity_id": "ENSG00000169174",
+        "label": "PCSK9",
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "additional_ids": [
+          "CHEMBL2364655",
+          "CHEMBL3990033",
+          "CHEMBL2109540",
+          "CHEMBL354541"
+        ],
+        "date_filters": {},
+        "chain_step": 4,
+        "selected_chip": {
+          "id": "CHEMBL354541",
+          "label": "LOMITAPIDE"
+        },
+        "previous_case_id": "pcsk9_chain_3"
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": false,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": false,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": false
+      },
+      "selection_papers_before": 120,
+      "selection_papers_after": 120,
+      "selectable_before": 10,
+      "selectable_after": 10,
+      "zero_shared_before": 4,
+      "zero_shared_after": 4,
+      "under_ten_before": 5,
+      "under_ten_after": 5,
+      "reported_suggestion_count_after": 342,
+      "fresh_median_ms_before": 103.64,
+      "fresh_median_ms_after": 118.035,
+      "repeat_median_ms_before": 52.2,
+      "repeat_median_ms_after": 61.321,
+      "shared_suggestion_ids": [
+        "CHEMBL1138",
+        "CHEMBL3545191",
+        "CHEMBL3545313",
+        "CHEMBL4297703",
+        "CHEMBL4298016",
+        "CHEMBL4594566",
+        "CHEMBL4650405",
+        "CHEMBL5095052",
+        "CHEMBL5095381",
+        "MONDO_0018328"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "CHEMBL3545191",
+          "label": "EVINACUMAB",
+          "score": 0.9376614662054102,
+          "shared_publication_count": 87
+        },
+        {
+          "id": "CHEMBL3545313",
+          "label": "BEMPEDOIC ACID",
+          "score": 0.9251409385844342,
+          "shared_publication_count": 82
+        },
+        {
+          "id": "MONDO_0018328",
+          "label": "homozygous familial hypercholesterolemia",
+          "score": 0.9247157301615072,
+          "shared_publication_count": 67
+        },
+        {
+          "id": "CHEMBL4650405",
+          "label": "LERODALCIBEP",
+          "score": 0.9111499395948504,
+          "shared_publication_count": 12
+        },
+        {
+          "id": "CHEMBL5095052",
+          "label": "INCLISIRAN SODIUM",
+          "score": 0.9067378565909672,
+          "shared_publication_count": 5
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "CHEMBL3545191",
+          "label": "EVINACUMAB",
+          "score": 0.9376614662054102,
+          "shared_publication_count": 87
+        },
+        {
+          "id": "CHEMBL3545313",
+          "label": "BEMPEDOIC ACID",
+          "score": 0.9251409385844342,
+          "shared_publication_count": 82
+        },
+        {
+          "id": "MONDO_0018328",
+          "label": "homozygous familial hypercholesterolemia",
+          "score": 0.9247157301615072,
+          "shared_publication_count": 67
+        },
+        {
+          "id": "CHEMBL4650405",
+          "label": "LERODALCIBEP",
+          "score": 0.9111499395948504,
+          "shared_publication_count": 12
+        },
+        {
+          "id": "CHEMBL5095052",
+          "label": "INCLISIRAN SODIUM",
+          "score": 0.9067378565909672,
+          "shared_publication_count": 5
+        }
+      ]
+    },
+    {
+      "case_id": "pcsk9_chain_5",
+      "case": {
+        "case_id": "pcsk9_chain_5",
+        "entity_type": "target",
+        "entity_id": "ENSG00000169174",
+        "label": "PCSK9",
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "additional_ids": [
+          "CHEMBL2364655",
+          "CHEMBL3990033",
+          "CHEMBL2109540",
+          "CHEMBL354541",
+          "CHEMBL3545191"
+        ],
+        "date_filters": {},
+        "chain_step": 5,
+        "selected_chip": {
+          "id": "CHEMBL3545191",
+          "label": "EVINACUMAB"
+        },
+        "previous_case_id": "pcsk9_chain_4"
+      },
+      "checks": {
+        "reported_shared_counts_match_publications": null,
+        "reported_shared_counts_positive": null,
+        "hybrid_ranking_descending": null,
+        "intersection_sample_checks_passed": true,
+        "intersection_counts_do_not_exceed_selection": true,
+        "dates_applied_to_suggestions": false,
+        "repeat_responses_identical": true,
+        "no_selected_entities": false,
+        "no_duplicate_entities": true,
+        "category_filter_respected": true,
+        "similarity_threshold_respected": true,
+        "count_within_candidate_limit": false,
+        "page_filled_up_to_available_candidates": true,
+        "checked_shared_counts_positive": false
+      },
+      "selection_papers_before": 87,
+      "selection_papers_after": 87,
+      "selectable_before": 9,
+      "selectable_after": 9,
+      "zero_shared_before": 4,
+      "zero_shared_after": 4,
+      "under_ten_before": 6,
+      "under_ten_after": 6,
+      "reported_suggestion_count_after": 378,
+      "fresh_median_ms_before": 102.172,
+      "fresh_median_ms_after": 117.724,
+      "repeat_median_ms_before": 51.823,
+      "repeat_median_ms_after": 60.191,
+      "shared_suggestion_ids": [
+        "CHEMBL1138",
+        "CHEMBL3545313",
+        "CHEMBL4297703",
+        "CHEMBL4298016",
+        "CHEMBL4594566",
+        "CHEMBL4650405",
+        "CHEMBL5095052",
+        "CHEMBL5095381",
+        "MONDO_0018328"
+      ],
+      "raw_suggestion_order_unchanged": true,
+      "selectable_suggestion_order_unchanged": true,
+      "maximum_score_difference_for_common_suggestions": 0.0,
+      "added_suggestion_ids": [],
+      "removed_suggestion_ids": [],
+      "changed_counts_for_common_suggestions": [],
+      "top_five_before": [
+        {
+          "id": "MONDO_0018328",
+          "label": "homozygous familial hypercholesterolemia",
+          "score": 0.9357051196343583,
+          "shared_publication_count": 60
+        },
+        {
+          "id": "CHEMBL3545313",
+          "label": "BEMPEDOIC ACID",
+          "score": 0.9321234092000802,
+          "shared_publication_count": 63
+        },
+        {
+          "id": "CHEMBL4650405",
+          "label": "LERODALCIBEP",
+          "score": 0.9222854002394444,
+          "shared_publication_count": 8
+        },
+        {
+          "id": "CHEMBL5095052",
+          "label": "INCLISIRAN SODIUM",
+          "score": 0.9166371189287855,
+          "shared_publication_count": 5
+        },
+        {
+          "id": "CHEMBL4297703",
+          "label": "BMS-962476",
+          "score": 0.9076873848585832,
+          "shared_publication_count": 0
+        }
+      ],
+      "top_five_after": [
+        {
+          "id": "MONDO_0018328",
+          "label": "homozygous familial hypercholesterolemia",
+          "score": 0.9357051196343583,
+          "shared_publication_count": 60
+        },
+        {
+          "id": "CHEMBL3545313",
+          "label": "BEMPEDOIC ACID",
+          "score": 0.9321234092000802,
+          "shared_publication_count": 63
+        },
+        {
+          "id": "CHEMBL4650405",
+          "label": "LERODALCIBEP",
+          "score": 0.9222854002394444,
+          "shared_publication_count": 8
+        },
+        {
+          "id": "CHEMBL5095052",
+          "label": "INCLISIRAN SODIUM",
+          "score": 0.9166371189287855,
+          "shared_publication_count": 5
+        },
+        {
+          "id": "CHEMBL4297703",
+          "label": "BMS-962476",
+          "score": 0.9076873848585832,
+          "shared_publication_count": 0
+        }
+      ]
+    }
+  ],
+  "timing_limitation": "The baseline used the public HTTPS API; the replay used a local forwarded endpoint. End-to-end latency includes different network paths, deployment resources and cache conditions. These are observations, not a controlled measure of backend speedup or regression.",
+  "selection_note": "All 19 historical selections were replayed exactly. This does not follow a new chain based on the updated ranking.",
+  "count_note": "Suggestion totals count occurrences across cases, not unique entities. Counts below ten include zero. Empty result sets pass per-row checks vacuously and are listed separately."
+}
