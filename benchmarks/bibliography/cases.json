@@ -1,0 +1,16 @@
+[
+  {"case_id":"nod2_all","entity_type":"target","entity_id":"ENSG00000167207","label":"NOD2","categories":["disease","drug","target"],"additional_ids":[],"date_filters":{}},
+  {"case_id":"colorectal_all","entity_type":"disease","entity_id":"MONDO_0005335","label":"colorectal neoplasm","categories":["disease","drug","target"],"additional_ids":[],"date_filters":{}},
+  {"case_id":"pcsk9_all","entity_type":"target","entity_id":"ENSG00000169174","label":"PCSK9","categories":["disease","drug","target"],"additional_ids":[],"date_filters":{}},
+  {"case_id":"tp53_all","entity_type":"target","entity_id":"ENSG00000141510","label":"TP53","categories":["disease","drug","target"],"additional_ids":[],"date_filters":{}},
+  {"case_id":"atorvastatin_all","entity_type":"drug","entity_id":"CHEMBL1487","label":"ATORVASTATIN","categories":["disease","drug","target"],"additional_ids":[],"date_filters":{}},
+  {"case_id":"metformin_all","entity_type":"drug","entity_id":"CHEMBL1431","label":"METFORMIN","categories":["disease","drug","target"],"additional_ids":[],"date_filters":{}},
+  {"case_id":"adalimumab_all","entity_type":"drug","entity_id":"CHEMBL1201580","label":"ADALIMUMAB","categories":["disease","drug","target"],"additional_ids":[],"date_filters":{}},
+  {"case_id":"rfx4_as1_all","entity_type":"target","entity_id":"ENSG00000257545","label":"RFX4-AS1","categories":["disease","drug","target"],"additional_ids":[],"date_filters":{}},
+  {"case_id":"nod2_diseases","entity_type":"target","entity_id":"ENSG00000167207","label":"NOD2","categories":["disease"],"additional_ids":[],"date_filters":{}},
+  {"case_id":"colorectal_targets","entity_type":"disease","entity_id":"MONDO_0005335","label":"colorectal neoplasm","categories":["target"],"additional_ids":[],"date_filters":{}},
+  {"case_id":"pcsk9_diseases","entity_type":"target","entity_id":"ENSG00000169174","label":"PCSK9","categories":["disease"],"additional_ids":[],"date_filters":{}},
+  {"case_id":"pcsk9_cog2_all","entity_type":"target","entity_id":"ENSG00000169174","label":"PCSK9 + COG2","categories":["disease","drug","target"],"additional_ids":["ENSG00000135775"],"date_filters":{}},
+  {"case_id":"pcsk9_all_2020_2024","entity_type":"target","entity_id":"ENSG00000169174","label":"PCSK9, 2020–2024","categories":["disease","drug","target"],"additional_ids":[],"date_filters":{"startYear":2020,"startMonth":1,"endYear":2024,"endMonth":12}},
+  {"case_id":"nod2_diseases_2020_2024","entity_type":"target","entity_id":"ENSG00000167207","label":"NOD2 diseases, 2020–2024","categories":["disease"],"additional_ids":[],"date_filters":{"startYear":2020,"startMonth":1,"endYear":2024,"endMonth":12}}
+]

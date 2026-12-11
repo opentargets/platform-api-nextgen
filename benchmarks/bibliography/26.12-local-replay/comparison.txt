@@ -1,0 +1,192 @@
+Bibliography comparison with 26.12-before
+
+The endpoint does not expose the step 4 date arguments and sharedPublicationCount. This captures the requested endpoint, but cannot validate the new implementation or measure its performance.
+
+Before: https://api.platform.opentargets.xyz/api/v4/graphql
+After: http://localhost:8080/graphql
+Captured: 2026-12-11T14:12:08.258179+00:00 to 2026-12-11T14:13:31.858728+00:00
+Same 19 selections; threshold 0.5; page size 15; five fresh-body and five repeated-body samples per case.
+All 19 historical selections were replayed exactly. This does not follow a new chain based on the updated ranking.
+The baseline used the public HTTPS API; the replay used a local forwarded endpoint. End-to-end latency includes different network paths, deployment resources and cache conditions. These are observations, not a controlled measure of backend speedup or regression.
+Suggestion totals count occurrences across cases, not unique entities. Counts below ten include zero. Empty result sets pass per-row checks vacuously and are listed separately.
+
+Checks:
+  same_cases_and_sampling_settings: True
+  same_reported_dataset: True
+  metadata_stable_during_both_captures: True
+  suggestion_date_arguments_enabled: False
+  api_shared_counts_requested: False
+  all_case_correctness_checks_pass: False
+  selection_publication_counts_unchanged: True
+  common_suggestion_publication_counts_unchanged: True
+  raw_suggestion_order_unchanged: True
+  selectable_suggestion_order_unchanged: True
+  all_requests_succeeded: True
+  request_log_complete: True
+
+Totals (before -> after):
+  cases: 19 -> 19
+  returned_suggestions: 285 -> 285
+  selectable_suggestions: 254 -> 254
+  zero_shared_selectable_suggestions: 31 -> 31
+  under_ten_shared_selectable_suggestions: 60 -> 60
+  empty_cases: [] -> []
+  median_shared_papers_per_selectable_suggestion: 109.0 -> 109.0
+  median_of_case_fresh_medians_ms: 103.24 -> 113.299
+  median_of_case_repeat_medians_ms: 54.453 -> 61.925
+
+Case | selectable | zero shared | under 10 shared | fresh median ms | repeat median ms
+nod2_all | 14 -> 14 | 1 -> 1 | 1 -> 1 | 99.586 -> 117.830 | 51.787 -> 61.925
+colorectal_all | 14 -> 14 | 0 -> 0 | 0 -> 0 | 101.071 -> 110.124 | 56.318 -> 64.384
+pcsk9_all | 14 -> 14 | 0 -> 0 | 0 -> 0 | 106.165 -> 113.299 | 55.521 -> 62.922
+tp53_all | 14 -> 14 | 0 -> 0 | 1 -> 1 | 109.990 -> 116.161 | 138.430 -> 63.734
+atorvastatin_all | 14 -> 14 | 0 -> 0 | 1 -> 1 | 160.671 -> 110.688 | 109.832 -> 60.255
+metformin_all | 14 -> 14 | 0 -> 0 | 1 -> 1 | 204.307 -> 108.731 | 57.104 -> 62.913
+adalimumab_all | 14 -> 14 | 0 -> 0 | 0 -> 0 | 103.724 -> 105.577 | 54.453 -> 60.716
+rfx4_as1_all | 14 -> 14 | 14 -> 14 | 14 -> 14 | 106.379 -> 108.519 | 52.448 -> 64.309
+nod2_diseases | 15 -> 15 | 0 -> 0 | 5 -> 5 | 83.039 -> 91.024 | 88.977 -> 60.549
+colorectal_targets | 15 -> 15 | 7 -> 7 | 8 -> 8 | 189.408 -> 102.573 | 188.518 -> 60.493
+pcsk9_diseases | 15 -> 15 | 0 -> 0 | 1 -> 1 | 129.353 -> 96.501 | 95.528 -> 57.825
+pcsk9_cog2_all | 13 -> 13 | 0 -> 0 | 2 -> 2 | 103.240 -> 113.722 | 51.011 -> 62.782
+pcsk9_all_2020_2024 | 14 -> 14 | 0 -> 0 | 1 -> 1 | 95.767 -> 111.397 | 55.887 -> 86.664
+nod2_diseases_2020_2024 | 15 -> 15 | 1 -> 1 | 6 -> 6 | 82.125 -> 275.272 | 50.116 -> 215.621
+pcsk9_chain_1 | 13 -> 13 | 0 -> 0 | 2 -> 2 | 99.605 -> 277.783 | 48.728 -> 57.082
+pcsk9_chain_2 | 12 -> 12 | 0 -> 0 | 3 -> 3 | 102.897 -> 115.441 | 51.070 -> 58.848
+pcsk9_chain_3 | 11 -> 11 | 0 -> 0 | 3 -> 3 | 101.463 -> 116.571 | 50.290 -> 62.681
+pcsk9_chain_4 | 10 -> 10 | 4 -> 4 | 5 -> 5 | 103.640 -> 118.035 | 52.200 -> 61.321
+pcsk9_chain_5 | 9 -> 9 | 4 -> 4 | 6 -> 6 | 102.172 -> 117.724 | 51.823 -> 60.191
+
+nod2_all
+Selection papers: 12770 -> 12770; API suggestion count: 666
+  Top five before: RIPK2 (1094 papers); REG3G (154 papers); IL23A (300 papers); ERITORAN (18 papers); TNFAIP3 (385 papers)
+  Top five after: RIPK2 (1094 papers); REG3G (154 papers); IL23A (300 papers); ERITORAN (18 papers); TNFAIP3 (385 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions, no_selected_entities, count_within_candidate_limit, checked_shared_counts_positive
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+colorectal_all
+Selection papers: 7729 -> 7729; API suggestion count: 334
+  Top five before: colon adenoma (255 papers); adenomatous colon polyp (28 papers); rectal neoplasm (425 papers); intestinal neoplasm (207 papers); tubular adenoma (254 papers)
+  Top five after: colon adenoma (255 papers); adenomatous colon polyp (28 papers); rectal neoplasm (425 papers); intestinal neoplasm (207 papers); tubular adenoma (254 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions, no_selected_entities, count_within_candidate_limit
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+pcsk9_all
+Selection papers: 17544 -> 17544; API suggestion count: 243
+  Top five before: EVOLOCUMAB (2894 papers); NPC1L1 (822 papers); ALIROCUMAB (2605 papers); INCLISIRAN (1454 papers); LOMITAPIDE (483 papers)
+  Top five after: EVOLOCUMAB (2894 papers); NPC1L1 (822 papers); ALIROCUMAB (2605 papers); INCLISIRAN (1454 papers); LOMITAPIDE (483 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions, no_selected_entities
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+tp53_all
+Selection papers: 361916 -> 361916; API suggestion count: 6097
+  Top five before: BCL2L2 (492 papers); MDM4 (4129 papers); DINACICLIB (637 papers); CIP2A (452 papers); BOK-AS1 (9 papers)
+  Top five after: BCL2L2 (492 papers); MDM4 (4129 papers); DINACICLIB (637 papers); CIP2A (452 papers); BOK-AS1 (9 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions, no_selected_entities, count_within_candidate_limit
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+atorvastatin_all
+Selection papers: 31214 -> 31214; API suggestion count: 232
+  Top five before: PRAVASTATIN (5174 papers); LOVASTATIN (3689 papers); ROSUVASTATIN (7457 papers); CERIVASTATIN (917 papers); PRAVASTATIN SODIUM (55 papers)
+  Top five after: PRAVASTATIN (5174 papers); LOVASTATIN (3689 papers); ROSUVASTATIN (7457 papers); CERIVASTATIN (917 papers); PRAVASTATIN SODIUM (55 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions, no_selected_entities
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+metformin_all
+Selection papers: 95787 -> 95787; API suggestion count: 330
+  Top five before: TRELAGLIPTIN (104 papers); LINAGLIPTIN (2118 papers); ALBIGLUTIDE (881 papers); GLICLAZIDE (2262 papers); BIGUANIDE (4679 papers)
+  Top five after: TRELAGLIPTIN (104 papers); LINAGLIPTIN (2118 papers); ALBIGLUTIDE (881 papers); GLICLAZIDE (2262 papers); BIGUANIDE (4679 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions, no_selected_entities, count_within_candidate_limit
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+adalimumab_all
+Selection papers: 24021 -> 24021; API suggestion count: 397
+  Top five before: CERTOLIZUMAB (3864 papers); ETANERCEPT (9245 papers); GOLIMUMAB (5207 papers); CERTOLIZUMAB PEGOL (1788 papers); GUSELKUMAB (1548 papers)
+  Top five after: CERTOLIZUMAB (3864 papers); ETANERCEPT (9245 papers); GOLIMUMAB (5207 papers); CERTOLIZUMAB PEGOL (1788 papers); GUSELKUMAB (1548 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions, no_selected_entities, count_within_candidate_limit
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+rfx4_as1_all
+Selection papers: 5 -> 5; API suggestion count: 2429
+  Top five before: rectosigmoid junction neoplasm (0 papers); cecum cancer (0 papers); benign neoplasm of large intestine (0 papers); colorectal adenosquamous carcinoma (0 papers); cecum carcinoma (0 papers)
+  Top five after: rectosigmoid junction neoplasm (0 papers); cecum cancer (0 papers); benign neoplasm of large intestine (0 papers); colorectal adenosquamous carcinoma (0 papers); cecum carcinoma (0 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions, no_selected_entities, count_within_candidate_limit, checked_shared_counts_positive
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+nod2_diseases
+Selection papers: 12770 -> 12770; API suggestion count: 86
+  Top five before: autoinflammation, panniculitis, and dermatosis syndrome, autosomal recessive (37 papers); inflammatory bowel disease (infantile ulcerative colitis) 31, autosomal recessive (2 papers); inflammatory bowel disease 1 (18 papers); inflammatory bowel disease 10 (4 papers); inflammatory bowel disease (4395 papers)
+  Top five after: autoinflammation, panniculitis, and dermatosis syndrome, autosomal recessive (37 papers); inflammatory bowel disease (infantile ulcerative colitis) 31, autosomal recessive (2 papers); inflammatory bowel disease 1 (18 papers); inflammatory bowel disease 10 (4 papers); inflammatory bowel disease (4395 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+colorectal_targets
+Selection papers: 7729 -> 7729; API suggestion count: 62
+  Top five before: RFX4-AS1 (1 papers); LINC00709 (0 papers); LINC01630 (0 papers); RNF43 (48 papers); GUCY2C (11 papers)
+  Top five after: RFX4-AS1 (1 papers); LINC00709 (0 papers); LINC01630 (0 papers); RNF43 (48 papers); GUCY2C (11 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions, checked_shared_counts_positive
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+pcsk9_diseases
+Selection papers: 17544 -> 17544; API suggestion count: 61
+  Top five before: homozygous familial hypercholesterolemia (477 papers); familial hypercholesterolemia (6852 papers); hyperlipoproteinemia (164 papers); hypobetalipoproteinemia (171 papers); coronary atherosclerosis (1023 papers)
+  Top five after: homozygous familial hypercholesterolemia (477 papers); familial hypercholesterolemia (6852 papers); hyperlipoproteinemia (164 papers); hypobetalipoproteinemia (171 papers); coronary atherosclerosis (1023 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+pcsk9_cog2_all
+Selection papers: 525 -> 525; API suggestion count: 389
+  Top five before: BEMPEDOIC ACID (75 papers); LOMITAPIDE (55 papers); INCLISIRAN (147 papers); NPC1L1 (88 papers); homozygous familial hypercholesterolemia (76 papers)
+  Top five after: BEMPEDOIC ACID (75 papers); LOMITAPIDE (55 papers); INCLISIRAN (147 papers); NPC1L1 (88 papers); homozygous familial hypercholesterolemia (76 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions, no_selected_entities, count_within_candidate_limit
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+pcsk9_all_2020_2024
+Selection papers: 8775 -> 8775; API suggestion count: 243
+  Top five before: EVOLOCUMAB (1567 papers); NPC1L1 (508 papers); ALIROCUMAB (1440 papers); INCLISIRAN (865 papers); LOMITAPIDE (253 papers)
+  Top five after: EVOLOCUMAB (1567 papers); NPC1L1 (508 papers); ALIROCUMAB (1440 papers); INCLISIRAN (865 papers); LOMITAPIDE (253 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions, no_selected_entities
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+nod2_diseases_2020_2024
+Selection papers: 5203 -> 5203; API suggestion count: 86
+  Top five before: autoinflammation, panniculitis, and dermatosis syndrome, autosomal recessive (23 papers); inflammatory bowel disease (infantile ulcerative colitis) 31, autosomal recessive (0 papers); inflammatory bowel disease 1 (10 papers); inflammatory bowel disease 10 (1 papers); inflammatory bowel disease (1840 papers)
+  Top five after: autoinflammation, panniculitis, and dermatosis syndrome, autosomal recessive (23 papers); inflammatory bowel disease (infantile ulcerative colitis) 31, autosomal recessive (0 papers); inflammatory bowel disease 1 (10 papers); inflammatory bowel disease 10 (1 papers); inflammatory bowel disease (1840 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions, checked_shared_counts_positive
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+pcsk9_chain_1
+Selection papers: 2894 -> 2894; API suggestion count: 280
+  Top five before: INCLISIRAN (817 papers); ALIROCUMAB (2039 papers); LOMITAPIDE (237 papers); BEMPEDOIC ACID (470 papers); EVINACUMAB (202 papers)
+  Top five after: INCLISIRAN (817 papers); ALIROCUMAB (2039 papers); LOMITAPIDE (237 papers); BEMPEDOIC ACID (470 papers); EVINACUMAB (202 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions, no_selected_entities
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+pcsk9_chain_2
+Selection papers: 817 -> 817; API suggestion count: 305
+  Top five before: ALIROCUMAB (742 papers); LOMITAPIDE (126 papers); EVINACUMAB (155 papers); BEMPEDOIC ACID (341 papers); homozygous familial hypercholesterolemia (107 papers)
+  Top five after: ALIROCUMAB (742 papers); LOMITAPIDE (126 papers); EVINACUMAB (155 papers); BEMPEDOIC ACID (341 papers); homozygous familial hypercholesterolemia (107 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions, no_selected_entities, count_within_candidate_limit
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+pcsk9_chain_3
+Selection papers: 742 -> 742; API suggestion count: 309
+  Top five before: LOMITAPIDE (120 papers); EVINACUMAB (145 papers); BEMPEDOIC ACID (323 papers); homozygous familial hypercholesterolemia (101 papers); LERODALCIBEP (36 papers)
+  Top five after: LOMITAPIDE (120 papers); EVINACUMAB (145 papers); BEMPEDOIC ACID (323 papers); homozygous familial hypercholesterolemia (101 papers); LERODALCIBEP (36 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions, no_selected_entities, count_within_candidate_limit
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+pcsk9_chain_4
+Selection papers: 120 -> 120; API suggestion count: 342
+  Top five before: EVINACUMAB (87 papers); BEMPEDOIC ACID (82 papers); homozygous familial hypercholesterolemia (67 papers); LERODALCIBEP (12 papers); INCLISIRAN SODIUM (5 papers)
+  Top five after: EVINACUMAB (87 papers); BEMPEDOIC ACID (82 papers); homozygous familial hypercholesterolemia (67 papers); LERODALCIBEP (12 papers); INCLISIRAN SODIUM (5 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions, no_selected_entities, count_within_candidate_limit, checked_shared_counts_positive
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+pcsk9_chain_5
+Selection papers: 87 -> 87; API suggestion count: 378
+  Top five before: homozygous familial hypercholesterolemia (60 papers); BEMPEDOIC ACID (63 papers); LERODALCIBEP (8 papers); INCLISIRAN SODIUM (5 papers); BMS-962476 (0 papers)
+  Top five after: homozygous familial hypercholesterolemia (60 papers); BEMPEDOIC ACID (63 papers); LERODALCIBEP (8 papers); INCLISIRAN SODIUM (5 papers); BMS-962476 (0 papers)
+  Unmet expectations for the updated API: dates_applied_to_suggestions, no_selected_entities, count_within_candidate_limit, checked_shared_counts_positive
+  Unavailable API-field checks: reported_shared_counts_match_publications, reported_shared_counts_positive, hybrid_ranking_descending
+
+Final verification: schema unchanged after capture; baseline checksums unchanged; all request sequences and timing summaries verified.
