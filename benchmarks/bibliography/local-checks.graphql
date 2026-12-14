@@ -1,0 +1,142 @@
+# Paste this document into GraphiQL at http://localhost:8080/graphql.
+# Choose one named operation at a time. All work without variables.
+# The reference counts below come from the saved 26.12-before capture.
+
+# 1. PCSK9 with evolocumab and inclisiran already selected.
+# Run once without variables, then with the following GraphiQL variables.
+# {"fromYear": 2020, "fromMonth": 1, "toYear": 2024, "toMonth": 12}
+# Each resolved drug's papers.count must equal sharedPublicationCount and
+# be between 1 and selection.count. Neither selected drug should reappear.
+# With no date filter, 26.12 had 817 selection papers and 742 with alirocumab.
+query CheckSharedPapers(
+  $fromYear: Int, $fromMonth: Int, $toYear: Int, $toMonth: Int
+) {
+  target(ensemblId: "ENSG00000169174") {
+    approvedSymbol
+    selection: literatureOcurrences(
+      additionalIds: ["CHEMBL2364655", "CHEMBL3990033"]
+      startYear: $fromYear, startMonth: $fromMonth
+      endYear: $toYear, endMonth: $toMonth
+      page: { index: 0, size: 1 }
+    ) { count }
+    similarEntities(
+      additionalIds: ["CHEMBL2364655", "CHEMBL3990033"]
+      entityNames: ["drug"]
+      threshold: 0.3
+      startYear: $fromYear, startMonth: $fromMonth
+      endYear: $toYear, endMonth: $toMonth
+      page: { index: 0, size: 5 }
+    ) {
+      count
+      rows {
+        id
+        score
+        sharedPublicationCount
+        object {
+          ... on Drug {
+            name
+            # The drug is implicit here. Include the original page and both selections.
+            papers: literatureOcurrences(
+              additionalIds: ["ENSG00000169174", "CHEMBL2364655", "CHEMBL3990033"]
+              startYear: $fromYear, startMonth: $fromMonth
+              endYear: $toYear, endMonth: $toMonth
+              page: { index: 0, size: 1 }
+            ) { count }
+          }
+        }
+      }
+    }
+  }
+}
+
+# 2. A known zero from the baseline. If selection.count is zero, suggestions
+# must have count 0 and rows []. A null disease or GraphQL error is not a pass.
+query CheckEmptySelection {
+  disease(efoId: "MONDO_0005335") {
+    name
+    selection: literatureOcurrences(additionalIds: ["ENSG00000230014"]) { count }
+    similarEntities(additionalIds: ["ENSG00000230014"], threshold: 0.3) {
+      count
+      rows { id sharedPublicationCount }
+    }
+  }
+}
+
+# 3. Compare the widget cutoff with the proposed cutoff for colorectal targets.
+# Only TARGET rows should appear. Each score must meet its cutoff and each
+# shared count must be positive. Inspect both lists for relevance.
+query CompareColorectalCutoffs {
+  disease(efoId: "MONDO_0005335") {
+    name
+    at05: similarEntities(entityNames: ["target"], threshold: 0.5, page: { index: 0, size: 15 }) {
+      count
+      rows {
+        id category score sharedPublicationCount
+        object { ... on Target { approvedSymbol } }
+      }
+    }
+    at03: similarEntities(entityNames: ["target"], threshold: 0.3, page: { index: 0, size: 15 }) {
+      count
+      rows {
+        id category score sharedPublicationCount
+        object { ... on Target { approvedSymbol } }
+      }
+    }
+  }
+}
+
+# 4. All three totals must match and be at most 300. Concatenating first.rows
+# and second.rows must reproduce combined.rows in order, with no duplicate IDs.
+# Rank by score times ln(1 + sharedPublicationCount), highest first.
+# Ties use higher cosine score first and then ascending ID.
+query CheckNod2Pagination {
+  target(ensemblId: "ENSG00000167207") {
+    approvedSymbol
+    first: similarEntities(entityNames: ["disease"], threshold: 0.3, page: { index: 0, size: 5 }) {
+      count
+      rows { id score sharedPublicationCount object { ... on Disease { name } } }
+    }
+    second: similarEntities(entityNames: ["disease"], threshold: 0.3, page: { index: 1, size: 5 }) {
+      count
+      rows { id score sharedPublicationCount object { ... on Disease { name } } }
+    }
+    combined: similarEntities(entityNames: ["disease"], threshold: 0.3, page: { index: 0, size: 10 }) {
+      count
+      rows { id score sharedPublicationCount object { ... on Disease { name } } }
+    }
+  }
+}
+
+# 5. Run from the drug side. PCSK9 and evolocumab had 2,894 papers overall
+# and 1,567 in 2020-2024. If PCSK9 appears, its dated count must match
+# pcsk9Papers.count. Each returned target must match its own papers.count.
+query CheckDrugDates {
+  drug(chemblId: "CHEMBL2364655") {
+    name
+    allYears: literatureOcurrences(additionalIds: ["ENSG00000169174"]) { count }
+    pcsk9Papers: literatureOcurrences(
+      additionalIds: ["ENSG00000169174"]
+      startYear: 2020, endYear: 2024
+    ) { count }
+    similarEntities(
+      entityNames: ["target"], threshold: 0.3
+      startYear: 2020, endYear: 2024
+      page: { index: 0, size: 5 }
+    ) {
+      count
+      rows {
+        id score sharedPublicationCount
+        object {
+          ... on Target {
+            approvedSymbol
+            papers: literatureOcurrences(
+              additionalIds: ["CHEMBL2364655"]
+              startYear: 2020, endYear: 2024
+              page: { index: 0, size: 1 }
+            ) { count }
+          }
+        }
+      }
+    }
+  }
+}
