@@ -33,6 +33,56 @@ pub struct Args {
     pub config: Option<PathBuf>,
 }
 
+/// A configuration value that must not be printed, e.g. a password.
+///
+/// Its `Debug` output is redacted, so it stays hidden when the configuration is logged.
+#[derive(Clone, PartialEq, Eq)]
+pub struct Secret(String);
+
+impl Secret {
+    /// Returns the secret value.
+    #[must_use]
+    pub fn expose(&self) -> &str { &self.0 }
+}
+
+impl fmt::Debug for Secret {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { f.write_str("\"<redacted>\"") }
+}
+
+impl<'de> Deserialize<'de> for Secret {
+    /// Accepts strings, and also numbers and booleans, because environment variables that look
+    /// like them (e.g. `PLATFORM_API_CLICKHOUSE_PASSWORD=1234`) are not read as strings.
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        struct SecretVisitor;
+
+        impl Visitor<'_> for SecretVisitor {
+            type Value = Secret;
+
+            fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
+                f.write_str("a string")
+            }
+
+            fn visit_str<E: Error>(self, v: &str) -> Result<Self::Value, E> {
+                Ok(Secret(v.to_string()))
+            }
+
+            fn visit_i64<E: Error>(self, v: i64) -> Result<Self::Value, E> {
+                Ok(Secret(v.to_string()))
+            }
+
+            fn visit_u64<E: Error>(self, v: u64) -> Result<Self::Value, E> {
+                Ok(Secret(v.to_string()))
+            }
+
+            fn visit_bool<E: Error>(self, v: bool) -> Result<Self::Value, E> {
+                Ok(Secret(v.to_string()))
+            }
+        }
+
+        d.deserialize_any(SecretVisitor)
+    }
+}
+
 #[derive(Deserialize)]
 struct PluginBody {
     base_url: String,
@@ -60,6 +110,10 @@ pub struct Config {
     /// Database settings.
     /// The URL of the ClickHouse database.
     pub clickhouse_url: String,
+    /// The ClickHouse user. Defaults to the ClickHouse `default` user.
+    pub clickhouse_user: Option<String>,
+    /// The ClickHouse password. Defaults to no password.
+    pub clickhouse_password: Option<Secret>,
     /// The maximum execution time for ClickHouse queries. Defaults to 0 (no limit).
     #[serde(default, with = "jiff::fmt::serde::unsigned_duration::required")]
     pub clickhouse_max_execution_time: Duration,
@@ -199,6 +253,38 @@ mod tests {
         Figment::from(Toml::string(&toml))
             .extract()
             .map_err(Box::new)
+    }
+
+    #[test]
+    fn clickhouse_credentials_are_optional() {
+        let config = config_with_timeouts("").unwrap();
+        assert_eq!(config.clickhouse_user, None);
+        assert_eq!(config.clickhouse_password, None);
+    }
+
+    #[test]
+    fn clickhouse_password_is_redacted_in_debug_output() {
+        let config = config_with_timeouts(
+            "clickhouse_user = \"reader\"\nclickhouse_password = \"hunter2\"",
+        )
+        .unwrap();
+        assert_eq!(config.clickhouse_user.as_deref(), Some("reader"));
+        assert_eq!(
+            config.clickhouse_password.as_ref().map(Secret::expose),
+            Some("hunter2")
+        );
+        let debug = format!("{config:#?}");
+        assert!(!debug.contains("hunter2"), "{debug}");
+        assert!(debug.contains("<redacted>"), "{debug}");
+    }
+
+    #[test]
+    fn clickhouse_password_accepts_numbers() {
+        let config = config_with_timeouts("clickhouse_password = 1234").unwrap();
+        assert_eq!(
+            config.clickhouse_password.as_ref().map(Secret::expose),
+            Some("1234")
+        );
     }
 
     #[test]

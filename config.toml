@@ -5,6 +5,8 @@ bind_address = "0.0.0.0:8080"
 # key_file = ""
 
 clickhouse_url = "http://localhost:8123"
+# clickhouse_user = "default"
+# clickhouse_password = ""  # prefer PLATFORM_API_CLICKHOUSE_PASSWORD to keep it out of files
 clickhouse_max_execution_time = "30s"
 opensearch_url = "http://localhost:9200"
 opensearch_timeout = "10s"
