@@ -6,9 +6,16 @@ that lead to no shared publications, as described in
 records suggestions, checks how many publications mention each suggestion
 together with every selected entity, and measures request times.
 
-The saved [26.12 baseline](26.12-before/summary.txt) covers 19 scenarios on API
-26.12.0 and dataset 26.12. It includes targets, a disease, drugs, date ranges, and
-successive PCSK9 selections. Start with that summary to read the results.
+## Review the 26.12 results
+
+Both reports include ranked tables, shared-paper counts and request times.
+They compare the [26.12.0 baseline](26.12-before/summary.txt) with the local
+26.12.1-dev build on the same dataset.
+
+- [19 fixed selections at 0.5](26.12-after/comparison.md) compares the same
+  inputs, including date filters and the original five PCSK9 selections.
+- [Fresh PCSK9 chain at 0.3](26.12-pcsk9-0.3/comparison.md) follows the first
+  selectable suggestion five times and shows where the two paths diverge.
 
 ## Requirements
 
@@ -89,9 +96,9 @@ before treating an output directory as a complete capture. Its `script_sha256`
 identifies the script contents at capture time, and its Git revision identifies
 the local checkout. The deployed source revision is not reported by the API.
 
-The saved baseline also contains [validation.json](26.12-before/validation.json),
-which records checks performed separately on that capture. The script does not
-generate this file.
+The saved runs include `validation.json` for checks performed after capture.
+The two local runs also include `comparison.md` and `comparison.json`.
+These three files are separate from the capture script's output.
 
 ## Read the results
 
