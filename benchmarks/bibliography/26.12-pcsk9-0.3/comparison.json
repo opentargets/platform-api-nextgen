@@ -1,0 +1,648 @@
+{
+  "baseline": "26.12-before",
+  "run": "26.12-pcsk9-0.3",
+  "mode": "follow_first_selectable",
+  "before_threshold": 0.5,
+  "after_threshold": 0.3,
+  "page_size": 15,
+  "before": {
+    "cases": 6,
+    "returned": 90,
+    "hidden": 21,
+    "selectable": 69,
+    "zero": 8,
+    "cases_with_zero": 2,
+    "positive": 61,
+    "under_ten": 19,
+    "median_shared_papers": 67,
+    "min_shared_papers": 0,
+    "median_fresh_ms": 102.53450000000001,
+    "median_repeated_ms": 51.4465
+  },
+  "after": {
+    "cases": 6,
+    "returned": 90,
+    "hidden": 0,
+    "selectable": 90,
+    "zero": 0,
+    "cases_with_zero": 0,
+    "positive": 90,
+    "under_ten": 0,
+    "median_shared_papers": 387.0,
+    "min_shared_papers": 59,
+    "median_fresh_ms": 157.9255,
+    "median_repeated_ms": 2.8565
+  },
+  "cases": [
+    {
+      "case_id": "pcsk9_all",
+      "same_selection_and_filters": true,
+      "before": {
+        "selection": "PCSK9",
+        "additional_ids": [],
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "date_filters": {},
+        "selection_papers": 17544,
+        "suggestion_count": 243,
+        "added": null,
+        "first_selectable": "EVOLOCUMAB",
+        "api_order": [
+          "ENSG00000169174",
+          "CHEMBL2364655",
+          "ENSG00000015520",
+          "CHEMBL2109540",
+          "CHEMBL3990033",
+          "CHEMBL354541",
+          "CHEMBL3545313",
+          "MONDO_0018328",
+          "CHEMBL3545191",
+          "CHEMBL4650405",
+          "ENSG00000135775",
+          "CHEMBL5095052",
+          "ENSG00000100979",
+          "CHEMBL5095381",
+          "CHEMBL1138"
+        ],
+        "cases": 1,
+        "returned": 15,
+        "hidden": 1,
+        "selectable": 14,
+        "zero": 0,
+        "cases_with_zero": 0,
+        "positive": 14,
+        "under_ten": 0,
+        "median_shared_papers": 504.0,
+        "min_shared_papers": 20,
+        "median_fresh_ms": 106.165,
+        "median_repeated_ms": 55.521
+      },
+      "after": {
+        "selection": "PCSK9",
+        "additional_ids": [],
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "date_filters": {},
+        "selection_papers": 17544,
+        "suggestion_count": 265,
+        "added": null,
+        "first_selectable": "EVOLOCUMAB",
+        "api_order": [
+          "CHEMBL2364655",
+          "MONDO_0005439",
+          "CHEMBL2109540",
+          "CHEMBL1138",
+          "ENSG00000084674",
+          "CHEMBL3990033",
+          "ENSG00000130164",
+          "HP_0003124",
+          "ENSG00000015520",
+          "CHEMBL3545313",
+          "CHEMBL112570",
+          "ENSG00000198670",
+          "ENSG00000087237",
+          "MONDO_0005311",
+          "CHEMBL1487"
+        ],
+        "cases": 1,
+        "returned": 15,
+        "hidden": 0,
+        "selectable": 15,
+        "zero": 0,
+        "cases_with_zero": 0,
+        "positive": 15,
+        "under_ten": 0,
+        "median_shared_papers": 2894,
+        "min_shared_papers": 822,
+        "median_fresh_ms": 155.71,
+        "median_repeated_ms": 2.682
+      }
+    },
+    {
+      "case_id": "pcsk9_chain_1",
+      "same_selection_and_filters": true,
+      "before": {
+        "selection": "PCSK9 + evolocumab",
+        "additional_ids": [
+          "CHEMBL2364655"
+        ],
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "date_filters": {},
+        "selection_papers": 2894,
+        "suggestion_count": 280,
+        "added": {
+          "id": "CHEMBL2364655",
+          "label": "EVOLOCUMAB"
+        },
+        "first_selectable": "INCLISIRAN",
+        "api_order": [
+          "CHEMBL2364655",
+          "ENSG00000169174",
+          "CHEMBL3990033",
+          "CHEMBL2109540",
+          "CHEMBL354541",
+          "CHEMBL3545313",
+          "CHEMBL3545191",
+          "MONDO_0018328",
+          "CHEMBL4650405",
+          "CHEMBL5095052",
+          "CHEMBL1138",
+          "CHEMBL5095381",
+          "CHEMBL4594566",
+          "ENSG00000015520",
+          "CHEMBL4298016"
+        ],
+        "cases": 1,
+        "returned": 15,
+        "hidden": 2,
+        "selectable": 13,
+        "zero": 0,
+        "cases_with_zero": 0,
+        "positive": 13,
+        "under_ten": 2,
+        "median_shared_papers": 208,
+        "min_shared_papers": 9,
+        "median_fresh_ms": 99.605,
+        "median_repeated_ms": 48.728
+      },
+      "after": {
+        "selection": "PCSK9 + evolocumab",
+        "additional_ids": [
+          "CHEMBL2364655"
+        ],
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "date_filters": {},
+        "selection_papers": 2894,
+        "suggestion_count": 224,
+        "added": {
+          "id": "CHEMBL2364655",
+          "label": "EVOLOCUMAB"
+        },
+        "first_selectable": "ALIROCUMAB",
+        "api_order": [
+          "CHEMBL2109540",
+          "CHEMBL1138",
+          "CHEMBL3990033",
+          "MONDO_0005439",
+          "CHEMBL3545313",
+          "ENSG00000084674",
+          "ENSG00000130164",
+          "CHEMBL1487",
+          "HP_0003124",
+          "CHEMBL112570",
+          "CHEMBL354541",
+          "CHEMBL3545191",
+          "MONDO_0018328",
+          "CHEMBL1496",
+          "ENSG00000198670"
+        ],
+        "cases": 1,
+        "returned": 15,
+        "hidden": 0,
+        "selectable": 15,
+        "zero": 0,
+        "cases_with_zero": 0,
+        "positive": 15,
+        "under_ten": 0,
+        "median_shared_papers": 1002,
+        "min_shared_papers": 202,
+        "median_fresh_ms": 152.074,
+        "median_repeated_ms": 3.097
+      }
+    },
+    {
+      "case_id": "pcsk9_chain_2",
+      "same_selection_and_filters": false,
+      "before": {
+        "selection": "PCSK9 + evolocumab + inclisiran",
+        "additional_ids": [
+          "CHEMBL2364655",
+          "CHEMBL3990033"
+        ],
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "date_filters": {},
+        "selection_papers": 817,
+        "suggestion_count": 305,
+        "added": {
+          "id": "CHEMBL3990033",
+          "label": "INCLISIRAN"
+        },
+        "first_selectable": "ALIROCUMAB",
+        "api_order": [
+          "CHEMBL2364655",
+          "CHEMBL3990033",
+          "CHEMBL2109540",
+          "ENSG00000169174",
+          "CHEMBL354541",
+          "CHEMBL3545191",
+          "CHEMBL3545313",
+          "MONDO_0018328",
+          "CHEMBL4650405",
+          "CHEMBL5095052",
+          "CHEMBL5095381",
+          "CHEMBL1138",
+          "CHEMBL4297703",
+          "CHEMBL4298016",
+          "CHEMBL4594566"
+        ],
+        "cases": 1,
+        "returned": 15,
+        "hidden": 3,
+        "selectable": 12,
+        "zero": 0,
+        "cases_with_zero": 0,
+        "positive": 12,
+        "under_ten": 3,
+        "median_shared_papers": 71.5,
+        "min_shared_papers": 5,
+        "median_fresh_ms": 102.897,
+        "median_repeated_ms": 51.07
+      },
+      "after": {
+        "selection": "PCSK9 + evolocumab + alirocumab",
+        "additional_ids": [
+          "CHEMBL2364655",
+          "CHEMBL2109540"
+        ],
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "date_filters": {},
+        "selection_papers": 2039,
+        "suggestion_count": 220,
+        "added": {
+          "id": "CHEMBL2109540",
+          "label": "ALIROCUMAB"
+        },
+        "first_selectable": "INCLISIRAN",
+        "api_order": [
+          "CHEMBL3990033",
+          "CHEMBL1138",
+          "MONDO_0005439",
+          "CHEMBL3545313",
+          "ENSG00000084674",
+          "CHEMBL1487",
+          "ENSG00000130164",
+          "HP_0003124",
+          "CHEMBL354541",
+          "CHEMBL112570",
+          "CHEMBL3545191",
+          "CHEMBL1496",
+          "MONDO_0018328",
+          "CHEMBL1144",
+          "ENSG00000198670"
+        ],
+        "cases": 1,
+        "returned": 15,
+        "hidden": 0,
+        "selectable": 15,
+        "zero": 0,
+        "cases_with_zero": 0,
+        "positive": 15,
+        "under_ten": 0,
+        "median_shared_papers": 742,
+        "min_shared_papers": 164,
+        "median_fresh_ms": 160.141,
+        "median_repeated_ms": 2.641
+      }
+    },
+    {
+      "case_id": "pcsk9_chain_3",
+      "same_selection_and_filters": true,
+      "before": {
+        "selection": "PCSK9 + evolocumab + inclisiran + alirocumab",
+        "additional_ids": [
+          "CHEMBL2364655",
+          "CHEMBL3990033",
+          "CHEMBL2109540"
+        ],
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "date_filters": {},
+        "selection_papers": 742,
+        "suggestion_count": 309,
+        "added": {
+          "id": "CHEMBL2109540",
+          "label": "ALIROCUMAB"
+        },
+        "first_selectable": "LOMITAPIDE",
+        "api_order": [
+          "CHEMBL3990033",
+          "CHEMBL2364655",
+          "CHEMBL2109540",
+          "CHEMBL354541",
+          "ENSG00000169174",
+          "CHEMBL3545191",
+          "CHEMBL3545313",
+          "MONDO_0018328",
+          "CHEMBL4650405",
+          "CHEMBL5095052",
+          "CHEMBL1138",
+          "CHEMBL4297703",
+          "CHEMBL4298016",
+          "CHEMBL5095381",
+          "CHEMBL4594566"
+        ],
+        "cases": 1,
+        "returned": 15,
+        "hidden": 4,
+        "selectable": 11,
+        "zero": 0,
+        "cases_with_zero": 0,
+        "positive": 11,
+        "under_ten": 3,
+        "median_shared_papers": 36,
+        "min_shared_papers": 5,
+        "median_fresh_ms": 101.463,
+        "median_repeated_ms": 50.29
+      },
+      "after": {
+        "selection": "PCSK9 + evolocumab + alirocumab + inclisiran",
+        "additional_ids": [
+          "CHEMBL2364655",
+          "CHEMBL2109540",
+          "CHEMBL3990033"
+        ],
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "date_filters": {},
+        "selection_papers": 742,
+        "suggestion_count": 198,
+        "added": {
+          "id": "CHEMBL3990033",
+          "label": "INCLISIRAN"
+        },
+        "first_selectable": "EZETIMIBE",
+        "api_order": [
+          "CHEMBL1138",
+          "CHEMBL3545313",
+          "MONDO_0005439",
+          "ENSG00000084674",
+          "CHEMBL3545191",
+          "ENSG00000130164",
+          "CHEMBL354541",
+          "CHEMBL1487",
+          "HP_0003124",
+          "CHEMBL112570",
+          "MONDO_0018328",
+          "ENSG00000198670",
+          "ENSG00000015520",
+          "ENSG00000132855",
+          "ENSG00000135775"
+        ],
+        "cases": 1,
+        "returned": 15,
+        "hidden": 0,
+        "selectable": 15,
+        "zero": 0,
+        "cases_with_zero": 0,
+        "positive": 15,
+        "under_ten": 0,
+        "median_shared_papers": 312,
+        "min_shared_papers": 101,
+        "median_fresh_ms": 151.076,
+        "median_repeated_ms": 3.058
+      }
+    },
+    {
+      "case_id": "pcsk9_chain_4",
+      "same_selection_and_filters": false,
+      "before": {
+        "selection": "PCSK9 + evolocumab + inclisiran + alirocumab + lomitapide",
+        "additional_ids": [
+          "CHEMBL2364655",
+          "CHEMBL3990033",
+          "CHEMBL2109540",
+          "CHEMBL354541"
+        ],
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "date_filters": {},
+        "selection_papers": 120,
+        "suggestion_count": 342,
+        "added": {
+          "id": "CHEMBL354541",
+          "label": "LOMITAPIDE"
+        },
+        "first_selectable": "EVINACUMAB",
+        "api_order": [
+          "CHEMBL3990033",
+          "CHEMBL2364655",
+          "CHEMBL2109540",
+          "CHEMBL354541",
+          "CHEMBL3545191",
+          "CHEMBL3545313",
+          "MONDO_0018328",
+          "ENSG00000169174",
+          "CHEMBL4650405",
+          "CHEMBL5095052",
+          "CHEMBL4297703",
+          "CHEMBL5095381",
+          "CHEMBL1138",
+          "CHEMBL4298016",
+          "CHEMBL4594566"
+        ],
+        "cases": 1,
+        "returned": 15,
+        "hidden": 5,
+        "selectable": 10,
+        "zero": 4,
+        "cases_with_zero": 1,
+        "positive": 6,
+        "under_ten": 5,
+        "median_shared_papers": 8.5,
+        "min_shared_papers": 0,
+        "median_fresh_ms": 103.64,
+        "median_repeated_ms": 52.2
+      },
+      "after": {
+        "selection": "PCSK9 + evolocumab + alirocumab + inclisiran + ezetimibe",
+        "additional_ids": [
+          "CHEMBL2364655",
+          "CHEMBL2109540",
+          "CHEMBL3990033",
+          "CHEMBL1138"
+        ],
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "date_filters": {},
+        "selection_papers": 548,
+        "suggestion_count": 194,
+        "added": {
+          "id": "CHEMBL1138",
+          "label": "EZETIMIBE"
+        },
+        "first_selectable": "BEMPEDOIC ACID",
+        "api_order": [
+          "CHEMBL3545313",
+          "MONDO_0005439",
+          "ENSG00000084674",
+          "ENSG00000130164",
+          "CHEMBL3545191",
+          "CHEMBL354541",
+          "CHEMBL1487",
+          "CHEMBL112570",
+          "MONDO_0018328",
+          "CHEMBL1496",
+          "HP_0003124",
+          "ENSG00000132855",
+          "ENSG00000015520",
+          "CHEMBL1144",
+          "ENSG00000135775"
+        ],
+        "cases": 1,
+        "returned": 15,
+        "hidden": 0,
+        "selectable": 15,
+        "zero": 0,
+        "cases_with_zero": 0,
+        "positive": 15,
+        "under_ten": 0,
+        "median_shared_papers": 249,
+        "min_shared_papers": 95,
+        "median_fresh_ms": 161.439,
+        "median_repeated_ms": 2.779
+      }
+    },
+    {
+      "case_id": "pcsk9_chain_5",
+      "same_selection_and_filters": false,
+      "before": {
+        "selection": "PCSK9 + evolocumab + inclisiran + alirocumab + lomitapide + evinacumab",
+        "additional_ids": [
+          "CHEMBL2364655",
+          "CHEMBL3990033",
+          "CHEMBL2109540",
+          "CHEMBL354541",
+          "CHEMBL3545191"
+        ],
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "date_filters": {},
+        "selection_papers": 87,
+        "suggestion_count": 378,
+        "added": {
+          "id": "CHEMBL3545191",
+          "label": "EVINACUMAB"
+        },
+        "first_selectable": "homozygous familial hypercholesterolemia",
+        "api_order": [
+          "CHEMBL3990033",
+          "CHEMBL2364655",
+          "CHEMBL2109540",
+          "CHEMBL354541",
+          "CHEMBL3545191",
+          "MONDO_0018328",
+          "CHEMBL3545313",
+          "CHEMBL4650405",
+          "CHEMBL5095052",
+          "ENSG00000169174",
+          "CHEMBL4297703",
+          "CHEMBL5095381",
+          "CHEMBL4298016",
+          "CHEMBL1138",
+          "CHEMBL4594566"
+        ],
+        "cases": 1,
+        "returned": 15,
+        "hidden": 6,
+        "selectable": 9,
+        "zero": 4,
+        "cases_with_zero": 1,
+        "positive": 5,
+        "under_ten": 6,
+        "median_shared_papers": 5,
+        "min_shared_papers": 0,
+        "median_fresh_ms": 102.172,
+        "median_repeated_ms": 51.823
+      },
+      "after": {
+        "selection": "PCSK9 + evolocumab + alirocumab + inclisiran + ezetimibe + bempedoic acid",
+        "additional_ids": [
+          "CHEMBL2364655",
+          "CHEMBL2109540",
+          "CHEMBL3990033",
+          "CHEMBL1138",
+          "CHEMBL3545313"
+        ],
+        "categories": [
+          "disease",
+          "drug",
+          "target"
+        ],
+        "date_filters": {},
+        "selection_papers": 315,
+        "suggestion_count": 180,
+        "added": {
+          "id": "CHEMBL3545313",
+          "label": "BEMPEDOIC ACID"
+        },
+        "first_selectable": "familial hypercholesterolemia",
+        "api_order": [
+          "MONDO_0005439",
+          "CHEMBL3545191",
+          "ENSG00000084674",
+          "CHEMBL354541",
+          "CHEMBL1487",
+          "ENSG00000130164",
+          "CHEMBL112570",
+          "CHEMBL1496",
+          "ENSG00000132855",
+          "ENSG00000015520",
+          "HP_0003124",
+          "MONDO_0018328",
+          "CHEMBL1144",
+          "ENSG00000113161",
+          "ENSG00000198670"
+        ],
+        "cases": 1,
+        "returned": 15,
+        "hidden": 0,
+        "selectable": 15,
+        "zero": 0,
+        "cases_with_zero": 0,
+        "positive": 15,
+        "under_ten": 0,
+        "median_shared_papers": 139,
+        "min_shared_papers": 59,
+        "median_fresh_ms": 256.843,
+        "median_repeated_ms": 2.934
+      }
+    }
+  ]
+}

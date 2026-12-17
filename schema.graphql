@@ -2028,7 +2028,11 @@ type Disease {
 		page: Page! = {index: 0, size: 10}
 	): PublicationPage!
 	"""
-	Semantically similar diseases based on a PubMed word embedding model.
+	Related entities ranked by cosine similarity times log(1 + shared publication count).
+	The top 300 unselected similarity matches form the candidate pool. Only candidates sharing
+	publications with this entity and every `additionalIds` entry in the requested date range
+	are returned. Ranking precedes pagination; `count` is the number of surviving candidates.
+	Each row's `score` remains its original cosine similarity.
 	"""
 	similarEntities(
 		"""
@@ -2043,6 +2047,22 @@ type Disease {
 		Threshold similarity between 0 and 1
 		"""
 		threshold: Float,
+		"""
+		Year at the lower end of the publication date filter.
+		"""
+		startYear: Int,
+		"""
+		Month at the lower end of the filter (1–12). Defaults to 1. Ignored if `startYear` is not set.
+		"""
+		startMonth: Int,
+		"""
+		Year at the higher end of the publication date filter.
+		"""
+		endYear: Int,
+		"""
+		Month at the higher end of the filter (1–12). Defaults to 12. Ignored if `endYear` is not set.
+		"""
+		endMonth: Int,
 		"""
 		Pagination for similar entities.
 		"""
@@ -2506,7 +2526,11 @@ type Drug {
 		page: Page! = {index: 0, size: 10}
 	): PharmacogenomicsPage!
 	"""
-	Semantically similar drugs based on a PubMed word embedding model.
+	Related entities ranked by cosine similarity times log(1 + shared publication count).
+	The top 300 unselected similarity matches form the candidate pool. Only candidates sharing
+	publications with this entity and every `additionalIds` entry in the requested date range
+	are returned. Ranking precedes pagination; `count` is the number of surviving candidates.
+	Each row's `score` remains its original cosine similarity.
 	"""
 	similarEntities(
 		"""
@@ -2521,6 +2545,22 @@ type Drug {
 		Threshold similarity between 0 and 1
 		"""
 		threshold: Float,
+		"""
+		Year at the lower end of the publication date filter.
+		"""
+		startYear: Int,
+		"""
+		Month at the lower end of the filter (1–12). Defaults to 1. Ignored if `startYear` is not set.
+		"""
+		startMonth: Int,
+		"""
+		Year at the higher end of the publication date filter.
+		"""
+		endYear: Int,
+		"""
+		Month at the higher end of the filter (1–12). Defaults to 12. Ignored if `endYear` is not set.
+		"""
+		endMonth: Int,
 		"""
 		Pagination for Similar Entities.
 		"""
@@ -8318,6 +8358,11 @@ type Similarity {
 	"""
 	score: Float!
 	"""
+	Distinct publications mentioning this entity and every selected entity within the
+	requested date range. Returned suggestions always have at least one shared publication.
+	"""
+	sharedPublicationCount: Int!
+	"""
 	Resolved Platform entity corresponding to this similar label.
 	"""
 	object: SimilarityUnion
@@ -9203,7 +9248,11 @@ type Target {
 		page: Page! = {index: 0, size: 10}
 	): PharmacogenomicsPage!
 	"""
-	Return similar labels using a model Word2CVec trained with PubMed.
+	Related entities ranked by cosine similarity times log(1 + shared publication count).
+	The top 300 unselected similarity matches form the candidate pool. Only candidates sharing
+	publications with this entity and every `additionalIds` entry in the requested date range
+	are returned. Ranking precedes pagination; `count` is the number of surviving candidates.
+	Each row's `score` remains its original cosine similarity.
 	"""
 	similarEntities(
 		"""
@@ -9218,6 +9267,22 @@ type Target {
 		Threshold similarity between 0 and 1
 		"""
 		threshold: Float,
+		"""
+		Year at the lower end of the publication date filter.
+		"""
+		startYear: Int,
+		"""
+		Month at the lower end of the filter (1–12). Defaults to 1. Ignored if `startYear` is not set.
+		"""
+		startMonth: Int,
+		"""
+		Year at the higher end of the publication date filter.
+		"""
+		endYear: Int,
+		"""
+		Month at the higher end of the filter (1–12). Defaults to 12. Ignored if `endYear` is not set.
+		"""
+		endMonth: Int,
 		"""
 		Pagination for Similar Entities.
 		"""

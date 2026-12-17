@@ -1,0 +1,130 @@
+[
+  {
+    "case_id": "pcsk9_all",
+    "entity_type": "target",
+    "entity_id": "ENSG00000169174",
+    "label": "PCSK9",
+    "categories": [
+      "disease",
+      "drug",
+      "target"
+    ],
+    "additional_ids": [],
+    "date_filters": {}
+  },
+  {
+    "case_id": "pcsk9_chain_1",
+    "entity_type": "target",
+    "entity_id": "ENSG00000169174",
+    "label": "PCSK9",
+    "categories": [
+      "disease",
+      "drug",
+      "target"
+    ],
+    "additional_ids": [
+      "CHEMBL2364655"
+    ],
+    "date_filters": {},
+    "chain_step": 1,
+    "selected_chip": {
+      "id": "CHEMBL2364655",
+      "label": "EVOLOCUMAB"
+    },
+    "previous_case_id": "pcsk9_all"
+  },
+  {
+    "case_id": "pcsk9_chain_2",
+    "entity_type": "target",
+    "entity_id": "ENSG00000169174",
+    "label": "PCSK9",
+    "categories": [
+      "disease",
+      "drug",
+      "target"
+    ],
+    "additional_ids": [
+      "CHEMBL2364655",
+      "CHEMBL2109540"
+    ],
+    "date_filters": {},
+    "chain_step": 2,
+    "selected_chip": {
+      "id": "CHEMBL2109540",
+      "label": "ALIROCUMAB"
+    },
+    "previous_case_id": "pcsk9_chain_1"
+  },
+  {
+    "case_id": "pcsk9_chain_3",
+    "entity_type": "target",
+    "entity_id": "ENSG00000169174",
+    "label": "PCSK9",
+    "categories": [
+      "disease",
+      "drug",
+      "target"
+    ],
+    "additional_ids": [
+      "CHEMBL2364655",
+      "CHEMBL2109540",
+      "CHEMBL3990033"
+    ],
+    "date_filters": {},
+    "chain_step": 3,
+    "selected_chip": {
+      "id": "CHEMBL3990033",
+      "label": "INCLISIRAN"
+    },
+    "previous_case_id": "pcsk9_chain_2"
+  },
+  {
+    "case_id": "pcsk9_chain_4",
+    "entity_type": "target",
+    "entity_id": "ENSG00000169174",
+    "label": "PCSK9",
+    "categories": [
+      "disease",
+      "drug",
+      "target"
+    ],
+    "additional_ids": [
+      "CHEMBL2364655",
+      "CHEMBL2109540",
+      "CHEMBL3990033",
+      "CHEMBL1138"
+    ],
+    "date_filters": {},
+    "chain_step": 4,
+    "selected_chip": {
+      "id": "CHEMBL1138",
+      "label": "EZETIMIBE"
+    },
+    "previous_case_id": "pcsk9_chain_3"
+  },
+  {
+    "case_id": "pcsk9_chain_5",
+    "entity_type": "target",
+    "entity_id": "ENSG00000169174",
+    "label": "PCSK9",
+    "categories": [
+      "disease",
+      "drug",
+      "target"
+    ],
+    "additional_ids": [
+      "CHEMBL2364655",
+      "CHEMBL2109540",
+      "CHEMBL3990033",
+      "CHEMBL1138",
+      "CHEMBL3545313"
+    ],
+    "date_filters": {},
+    "chain_step": 5,
+    "selected_chip": {
+      "id": "CHEMBL3545313",
+      "label": "BEMPEDOIC ACID"
+    },
+    "previous_case_id": "pcsk9_chain_4"
+  }
+]

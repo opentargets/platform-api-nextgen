@@ -1,0 +1,223 @@
+PCSK9 bibliography suggestions after five selections  |  14 December 2026
+BEFORE  Public Platform API 26.12.0 (26.12-before)  |  cutoff 0.5
+AFTER   Local Platform API 26.12.1-dev              |  cutoff 0.3
+Dataset 26.12 (platform2612)  |  First page of up to 15 suggestions
+
+Both runs started with PCSK9 and followed the first selectable suggestion
+five times. The original path ended with 87 papers and the new one with 315.
+The selections differ at steps 2, 4 and 5. Compare these by step only.
+The two runs also used different thresholds. See ../26.12-after/summary.txt
+for a comparison that keeps the threshold and all selections fixed.
+
+Step  Added before       Papers  |  Added after       Papers
+----  ---------------------------+--------------------------
+   0  PCSK9 only         17,544  |  PCSK9 only        17,544
+   1  EVOLOCUMAB          2,894  |  EVOLOCUMAB         2,894
+   2  INCLISIRAN            817  |  ALIROCUMAB         2,039
+   3  ALIROCUMAB            742  |  INCLISIRAN           742
+   4  LOMITAPIDE            120  |  EZETIMIBE            548
+   5  EVINACUMAB             87  |  BEMPEDOIC ACID       315
+
+Each selection left exactly the number of papers predicted on the preceding page.
+All 90 new API counts were positive and matched independent publication checks.
+Every returned page followed the expected ranking.
+
+Ranked results
+==============
+
+Each row compares the same API rank. An asterisk marks a page entity or an
+earlier selection hidden by the widget. A dash means no row at that rank.
+
+Score is cosine similarity. Papers is the independent literatureOcurrences
+count for the selection and suggestion together. API is sharedPublicationCount.
+Rank value is Score × ln(1 + API), calculated before rounding.
+
+
+Step 0. PCSK9 → all categories  |  all years  |  pcsk9_all
+----------------------------------------------------------
+Before at 0.5   PCSK9   |   17,544 papers
+After at 0.3    PCSK9   |   17,544 papers
+Selectable suggestions 14 → 15   |   With zero papers 0 → 0   |   Under ten 0 → 0
+
+      BEFORE                                            |  AFTER
+Rank  Suggestion                         Score  Papers  |  Suggestion                      Score    API  Papers  Rank value
+----  --------------------------------------------------+------------------------------------------------------------------
+   1  PCSK9*                            1.0000  17,544  |  EVOLOCUMAB                     0.8684  2,894   2,894      6.9214
+   2  EVOLOCUMAB                        0.8684   2,894  |  familial hypercholesterolemia  0.7740  6,852   6,852      6.8359
+   3  NPC1L1                            0.8631     822  |  ALIROCUMAB                     0.8614  2,605   2,605      6.7751
+   4  ALIROCUMAB                        0.8614   2,605  |  EZETIMIBE                      0.7852  4,662   4,662      6.6327
+   5  INCLISIRAN                        0.8611   1,454  |  APOB                           0.7495  5,161   5,161      6.4076
+   6  LOMITAPIDE                        0.8404     483  |  INCLISIRAN                     0.8611  1,454   1,454      6.2710
+   7  BEMPEDOIC ACID                    0.8339   1,018  |  LDLR                           0.6886  7,535   7,535      6.1477
+   8  homozygous familial               0.8157     477  |  Hypercholesterolemia           0.7078  5,368   5,368      6.0790
+      hypercholesterolemia                              |
+   9  EVINACUMAB                        0.8149     379  |  NPC1L1                         0.8631    822     822      5.7937
+  10  LERODALCIBEP                      0.7998      50  |  BEMPEDOIC ACID                 0.8339  1,018   1,018      5.7761
+  11  COG2                              0.7958     525  |  CHOLESTEROL                    0.6024  13,624  13,624      5.7347
+  12  INCLISIRAN SODIUM                 0.7925      42  |  LPA                            0.7709  1,164   1,164      5.4430
+  13  PLTP                              0.7891     157  |  CETP                           0.7538  1,278   1,278      5.3926
+  14  RECATICIMAB                       0.7868      20  |  atherosclerosis                0.5944  8,127   8,127      5.3512
+  15  EZETIMIBE                         0.7852   4,662  |  ATORVASTATIN                   0.6719  2,466   2,466      5.2481
+
+
+Step 1. PCSK9 → all categories  |  all years  |  pcsk9_chain_1
+--------------------------------------------------------------
+Before at 0.5   PCSK9 + evolocumab   |   2,894 papers
+After at 0.3    PCSK9 + evolocumab   |   2,894 papers
+Selectable suggestions 13 → 15   |   With zero papers 0 → 0   |   Under ten 2 → 0
+
+      BEFORE                                            |  AFTER
+Rank  Suggestion                         Score  Papers  |  Suggestion                         Score    API  Papers  Rank value
+----  --------------------------------------------------+---------------------------------------------------------------------
+   1  EVOLOCUMAB*                       0.9702   2,894  |  ALIROCUMAB                        0.9401  2,039   2,039      7.1644
+   2  PCSK9*                            0.9626   2,894  |  EZETIMIBE                         0.8644  1,625   1,625      6.3914
+   3  INCLISIRAN                        0.9511     817  |  INCLISIRAN                        0.9511    817     817      6.3789
+   4  ALIROCUMAB                        0.9401   2,039  |  familial hypercholesterolemia     0.8006  1,707   1,707      5.9588
+   5  LOMITAPIDE                        0.9154     237  |  BEMPEDOIC ACID                    0.8994    470     470      5.5356
+   6  BEMPEDOIC ACID                    0.8994     470  |  APOB                              0.7780  1,156   1,156      5.4873
+   7  EVINACUMAB                        0.8936     202  |  LDLR                              0.7168  1,494   1,494      5.2395
+   8  homozygous familial               0.8876     208  |  ATORVASTATIN                      0.7502  1,002   1,002      5.1842
+      hypercholesterolemia                              |
+   9  LERODALCIBEP                      0.8758      41  |  Hypercholesterolemia              0.7096  1,360   1,360      5.1202
+  10  INCLISIRAN SODIUM                 0.8753      26  |  CHOLESTEROL                       0.6372  2,658   2,658      5.0246
+  11  EZETIMIBE                         0.8644   1,625  |  LOMITAPIDE                        0.9154    237     237      5.0096
+  12  RECATICIMAB                       0.8625       9  |  EVINACUMAB                        0.8936    202     202      4.7479
+  13  ONGERICIMAB                       0.8555       9  |  homozygous familial               0.8876    208     208      4.7421
+                                                        |  hypercholesterolemia
+  14  NPC1L1                            0.8545     230  |  ROSUVASTATIN                      0.7011    831     831      4.7143
+  15  FROVOCIMAB                        0.8525      22  |  LPA                               0.7914    377     377      4.6972
+
+
+Step 2. PCSK9 → all categories  |  all years  |  pcsk9_chain_2
+--------------------------------------------------------------
+Before at 0.5   PCSK9 + evolocumab + inclisiran   |   817 papers
+After at 0.3    PCSK9 + evolocumab + alirocumab   |   2,039 papers
+Selectable suggestions 12 → 15   |   With zero papers 0 → 0   |   Under ten 3 → 0
+
+      BEFORE                                            |  AFTER
+Rank  Suggestion                         Score  Papers  |  Suggestion                         Score    API  Papers  Rank value
+----  --------------------------------------------------+---------------------------------------------------------------------
+   1  EVOLOCUMAB*                       0.9808     817  |  INCLISIRAN                        0.9713    742     742      6.4208
+   2  INCLISIRAN*                       0.9761     817  |  EZETIMIBE                         0.8813  1,281   1,281      6.3070
+   3  ALIROCUMAB                        0.9593     742  |  familial hypercholesterolemia     0.8012  1,356   1,356      5.7793
+   4  PCSK9*                            0.9416     817  |  BEMPEDOIC ACID                    0.9128    415     415      5.5045
+   5  LOMITAPIDE                        0.9355     126  |  APOB                              0.7852    933     933      5.3703
+   6  EVINACUMAB                        0.9175     155  |  ATORVASTATIN                      0.7647    792     792      5.1047
+   7  BEMPEDOIC ACID                    0.9120     341  |  LDLR                              0.7202  1,196   1,196      5.1046
+   8  homozygous familial               0.9064     107  |  Hypercholesterolemia              0.7077  1,100   1,100      4.9566
+      hypercholesterolemia                              |
+   9  LERODALCIBEP                      0.8965      36  |  LOMITAPIDE                        0.9296    196     196      4.9112
+  10  INCLISIRAN SODIUM                 0.8914      26  |  CHOLESTEROL                       0.6422  1,917   1,917      4.8543
+  11  RECATICIMAB                       0.8800       7  |  EVINACUMAB                        0.9121    174     174      4.7108
+  12  EZETIMIBE                         0.8794     592  |  ROSUVASTATIN                      0.7191    651     651      4.6599
+  13  BMS-962476                        0.8778       9  |  homozygous familial               0.9042    164     164      4.6168
+                                                        |  hypercholesterolemia
+  14  FROVOCIMAB                        0.8761      10  |  PRAVASTATIN                       0.7892    331     331      4.5817
+  15  ONGERICIMAB                       0.8739       5  |  LPA                               0.7931    312     312      4.5575
+
+
+Step 3. PCSK9 → all categories  |  all years  |  pcsk9_chain_3
+--------------------------------------------------------------
+Before at 0.5   PCSK9 + evolocumab + inclisiran + alirocumab   |   742 papers
+After at 0.3    PCSK9 + evolocumab + alirocumab + inclisiran   |   742 papers
+Selectable suggestions 11 → 15   |   With zero papers 0 → 0   |   Under ten 3 → 0
+
+      BEFORE                                            |  AFTER
+Rank  Suggestion                         Score  Papers  |  Suggestion                         Score    API  Papers  Rank value
+----  --------------------------------------------------+---------------------------------------------------------------------
+   1  INCLISIRAN*                       0.9826     742  |  EZETIMIBE                         0.8863    548     548      5.5906
+   2  EVOLOCUMAB*                       0.9806     742  |  BEMPEDOIC ACID                    0.9166    323     323      5.2988
+   3  ALIROCUMAB*                       0.9785     742  |  familial hypercholesterolemia     0.7980    580     580      5.0791
+   4  LOMITAPIDE                        0.9387     120  |  APOB                              0.7842    444     444      4.7824
+   5  PCSK9*                            0.9271     742  |  EVINACUMAB                        0.9231    145     145      4.6004
+   6  EVINACUMAB                        0.9231     145  |  LDLR                              0.7253    522     522      4.5402
+   7  BEMPEDOIC ACID                    0.9166     323  |  LOMITAPIDE                        0.9387    120     120      4.5020
+   8  homozygous familial               0.9120     101  |  ATORVASTATIN                      0.7573    312     312      4.3515
+      hypercholesterolemia                              |
+   9  LERODALCIBEP                      0.9004      36  |  Hypercholesterolemia              0.7023    483     483      4.3415
+  10  INCLISIRAN SODIUM                 0.8964      23  |  CHOLESTEROL                       0.6484    722     722      4.2688
+  11  EZETIMIBE                         0.8863     548  |  homozygous familial               0.9120    101     101      4.2178
+                                                        |  hypercholesterolemia
+  12  BMS-962476                        0.8838       9  |  LPA                               0.7908    166     166      4.0474
+  13  FROVOCIMAB                        0.8828      10  |  NPC1L1                            0.8408    122     122      4.0460
+  14  RECATICIMAB                       0.8826       7  |  ANGPTL3                           0.7763    178     178      4.0271
+  15  ONGERICIMAB                       0.8780       5  |  COG2                              0.8437    116     116      4.0179
+
+
+Step 4. PCSK9 → all categories  |  all years  |  pcsk9_chain_4
+--------------------------------------------------------------
+Before at 0.5   PCSK9 + evolocumab + inclisiran + alirocumab + lomitapide   |   120 papers
+After at 0.3    PCSK9 + evolocumab + alirocumab + inclisiran + ezetimibe   |   548 papers
+Selectable suggestions 10 → 15   |   With zero papers 4 → 0   |   Under ten 5 → 0
+
+      BEFORE                                            |  AFTER
+Rank  Suggestion                         Score  Papers  |  Suggestion                         Score    API  Papers  Rank value
+----  --------------------------------------------------+---------------------------------------------------------------------
+   1  INCLISIRAN*                       0.9852     120  |  BEMPEDOIC ACID                    0.9270    315     315      5.3357
+   2  EVOLOCUMAB*                       0.9801     120  |  familial hypercholesterolemia     0.7959    448     448      4.8607
+   3  ALIROCUMAB*                       0.9775     120  |  APOB                              0.7921    361     361      4.6667
+   4  LOMITAPIDE*                       0.9539     120  |  LDLR                              0.7686    393     393      4.5934
+   5  EVINACUMAB                        0.9377      87  |  EVINACUMAB                        0.9338    134     134      4.5807
+   6  BEMPEDOIC ACID                    0.9251      82  |  LOMITAPIDE                        0.9491    116     116      4.5199
+   7  homozygous familial               0.9247      67  |  ATORVASTATIN                      0.7833    279     279      4.4135
+      hypercholesterolemia                              |
+   8  PCSK9*                            0.9219     120  |  CHOLESTEROL                       0.6924    542     542      4.3603
+   9  LERODALCIBEP                      0.9111      12  |  homozygous familial               0.9253     95      95      4.2232
+                                                        |  hypercholesterolemia
+  10  INCLISIRAN SODIUM                 0.9067       5  |  ROSUVASTATIN                      0.7647    249     249      4.2220
+  11  BMS-962476                        0.8960       0  |  Hypercholesterolemia              0.6975    381     381      4.1470
+  12  RECATICIMAB                       0.8951       0  |  ANGPTL3                           0.8111    155     155      4.0961
+  13  EZETIMIBE                         0.8945     116  |  NPC1L1                            0.8387    119     119      4.0154
+  14  FROVOCIMAB                        0.8938       0  |  PRAVASTATIN                       0.8063    141     141      3.9958
+  15  ONGERICIMAB                       0.8891       0  |  COG2                              0.8509     95      95      3.8838
+
+
+Step 5. PCSK9 → all categories  |  all years  |  pcsk9_chain_5
+--------------------------------------------------------------
+Before at 0.5   PCSK9 + evolocumab + inclisiran + alirocumab + lomitapide + evinacumab   |   87 papers
+After at 0.3    PCSK9 + evolocumab + alirocumab + inclisiran + ezetimibe + bempedoic acid   |   315 papers
+Selectable suggestions 9 → 15   |   With zero papers 4 → 0   |   Under ten 6 → 0
+
+      BEFORE                                            |  AFTER
+Rank  Suggestion                         Score  Papers  |  Suggestion                         Score    API  Papers  Rank value
+----  --------------------------------------------------+---------------------------------------------------------------------
+   1  INCLISIRAN*                       0.9864      87  |  familial hypercholesterolemia     0.7988    249     249      4.4104
+   2  EVOLOCUMAB*                       0.9777      87  |  EVINACUMAB                        0.9413    101     101      4.3534
+   3  ALIROCUMAB*                       0.9758      87  |  APOB                              0.8000    206     206      4.2664
+   4  LOMITAPIDE*                       0.9640      87  |  LOMITAPIDE                        0.9548     81      81      4.2073
+   5  EVINACUMAB*                       0.9522      87  |  ATORVASTATIN                      0.7906    174     174      4.0832
+   6  homozygous familial               0.9357      60  |  LDLR                              0.7634    209     209      4.0822
+      hypercholesterolemia                              |
+   7  BEMPEDOIC ACID                    0.9321      63  |  CHOLESTEROL                       0.6999    311     311      4.0194
+   8  LERODALCIBEP                      0.9223       8  |  ROSUVASTATIN                      0.7701    166     166      3.9414
+   9  INCLISIRAN SODIUM                 0.9166       5  |  ANGPTL3                           0.8118    114     114      3.8521
+  10  PCSK9*                            0.9147      87  |  NPC1L1                            0.8469     91      91      3.8293
+  11  BMS-962476                        0.9077       0  |  Hypercholesterolemia              0.7123    213     213      3.8224
+  12  RECATICIMAB                       0.9063       0  |  homozygous familial               0.9333     59      59      3.8214
+                                                        |  hypercholesterolemia
+  13  FROVOCIMAB                        0.9055       0  |  PRAVASTATIN                       0.8115    103     103      3.7689
+  14  EZETIMIBE                         0.8998      83  |  HMGCR                             0.7305    139     139      3.6101
+  15  ONGERICIMAB                       0.8983       0  |  LPA                               0.8030     78      78      3.5085
+
+
+Request times
+=============
+
+Median of five requests per group in milliseconds. Fresh requests change
+the GraphQL alias. Identical requests can reuse cached responses. The public
+API and localhost used different network paths, so these times include more
+than the cost of ranking. Publication lookups were measured separately.
+
+                                Fresh requests     |    Identical requests
+Case                          Before       After   |     Before       After
+-------------------------  ------------------------+-----------------------
+pcsk9_all                    106.165     155.710   |     55.521       2.682
+pcsk9_chain_1                 99.605     152.074   |     48.728       3.097
+pcsk9_chain_2                102.897     160.141   |     51.070       2.641
+pcsk9_chain_3                101.463     151.076   |     50.290       3.058
+pcsk9_chain_4                103.640     161.439   |     52.200       2.779
+pcsk9_chain_5                102.172     256.843   |     51.823       2.934
+
+See results.json for entity IDs, visible ranks and full-precision scores.
+See ../26.12-before/results.json for the original rows and validation.json
+for the checks on this run.

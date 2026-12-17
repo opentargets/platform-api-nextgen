@@ -1,0 +1,81 @@
+{
+  "similarity": {
+    "name": "Similarity",
+    "fields": [
+      {
+        "name": "category",
+        "description": "Entity category this similarity refers to (`Target`, `Disease` or `Drug`).",
+        "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "kind": "ENUM",
+            "name": "Category"
+          }
+        }
+      },
+      {
+        "name": "id",
+        "description": "Identifier of the similar entity (e.g., Ensembl, EFO, ChEMBL ID).",
+        "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "kind": "SCALAR",
+            "name": "String"
+          }
+        }
+      },
+      {
+        "name": "score",
+        "description": "Similarity score between this entity and the query label. Scores are normalised between 0\nand 1; higher scores indicate more similar entities.",
+        "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "kind": "SCALAR",
+            "name": "Float"
+          }
+        }
+      },
+      {
+        "name": "object",
+        "description": "Resolved Platform entity corresponding to this similar label.",
+        "type": {
+          "kind": "UNION",
+          "name": "SimilarityUnion",
+          "ofType": null
+        }
+      }
+    ]
+  },
+  "page": {
+    "name": "SimilarEntityPage",
+    "fields": [
+      {
+        "name": "count",
+        "description": null,
+        "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "kind": "SCALAR",
+            "name": "Int"
+          }
+        }
+      },
+      {
+        "name": "rows",
+        "description": null,
+        "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+            "kind": "LIST",
+            "name": null
+          }
+        }
+      }
+    ]
+  }
+}

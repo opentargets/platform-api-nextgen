@@ -1,0 +1,20 @@
+{
+  "completed_cases": 19,
+  "requests_succeeded": 269,
+  "schema_unchanged_after_capture": true,
+  "all_timing_summaries_verified": true,
+  "all_repeated_responses_identical": true,
+  "maximum_score_difference_from_baseline": 0,
+  "baseline_sha256": {
+    "cases.json": "b7fa59cadaf4c61e1b60d5eaac134613f02c319c0288f62676379c783befe318",
+    "manifest.json": "95db63f07366e63e29abef6d52ccc2f1b34393c8137d8d1eede77a120fd67dba",
+    "requests.jsonl": "fe83c9d56a0175bd0925dfe69aceb1f88a956666648e3ec966c9bd1469663bf8",
+    "results.json": "95171fd92116ea722d1d7a26606ec9425a0d8057db30bcc23cef283c54e2f324",
+    "schema.json": "80ba493dc1a2a91f596dd744bf29112f843cf9632f2e2a955c694d2a2d781b73",
+    "summary.txt": "88d279ba149f01ab4221198dd8690b0242d94cf0bd4fc9fed41435516113cb2f",
+    "validation.json": "b1e3b738f6edf341d8aff586d4a48715eac55ade47cfd63178aa2bda26cff6de"
+  },
+  "started_at_utc": "2026-12-11T14:12:08.258179+00:00",
+  "finished_at_utc": "2026-12-11T14:13:31.858728+00:00",
+  "baseline_unchanged": true
+}

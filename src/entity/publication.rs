@@ -70,6 +70,28 @@ pub struct PublicationArguments {
     pub page: Page,
 }
 
+/// Inclusive publication month bounds shared by publications and suggestions.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub(super) struct PublicationDateRange {
+    pub start: (u32, u32),
+    pub end: (u32, u32),
+}
+
+impl PublicationDateRange {
+    /// Omitted years leave that boundary unrestricted; months alone are ignored.
+    pub fn new(
+        start_year: Option<u32>,
+        start_month: Option<u32>,
+        end_year: Option<u32>,
+        end_month: Option<u32>,
+    ) -> Self {
+        Self {
+            start: start_year.map_or((0, 1), |year| (year, start_month.unwrap_or(1))),
+            end: end_year.map_or((9999, 12), |year| (year, end_month.unwrap_or(12))),
+        }
+    }
+}
+
 /// A key used to uniquely identify a set of literature results.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct LiteratureKey {
@@ -192,14 +214,46 @@ pub async fn load_publications(
     ids.sort_unstable();
     ids.dedup();
 
+    let dates = PublicationDateRange::new(
+        args.start_year,
+        args.start_month,
+        args.end_year,
+        args.end_month,
+    );
     let key = LiteratureKey {
         ids,
-        start: (args.start_year.unwrap_or(0), args.start_month.unwrap_or(1)),
-        end: (args.end_year.unwrap_or(9999), args.end_month.unwrap_or(12)),
+        start: dates.start,
+        end: dates.end,
         page: args.page,
     };
 
     ctx.data_unchecked::<DataLoader<PublicationLoader>>()
         .load_one(key)
         .await
+}
+
+#[cfg(test)]
+mod tests {
+    use super::PublicationDateRange;
+
+    #[test]
+    fn publication_month_bounds_follow_supplied_years() {
+        for (arguments, start, end) in [
+            ((None, None, None, None), (0, 1), (9999, 12)),
+            ((None, Some(8), None, Some(2)), (0, 1), (9999, 12)),
+            ((Some(2020), None, Some(2021), None), (2020, 1), (2021, 12)),
+            (
+                (Some(2020), Some(2), Some(2020), Some(3)),
+                (2020, 2),
+                (2020, 3),
+            ),
+            ((Some(2020), None, None, Some(5)), (2020, 1), (9999, 12)),
+            ((None, Some(7), Some(2020), None), (0, 1), (2020, 12)),
+        ] {
+            let range =
+                PublicationDateRange::new(arguments.0, arguments.1, arguments.2, arguments.3);
+            assert_eq!(range.start, start);
+            assert_eq!(range.end, end);
+        }
+    }
 }
