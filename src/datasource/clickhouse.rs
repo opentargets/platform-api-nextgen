@@ -15,7 +15,14 @@ pub struct ClickHouse(Client);
 impl ClickHouse {
     /// Creates a new ClickHouse client from the given config.
     pub fn new(config: &Config) -> Self {
-        let client = Client::default()
+        let mut client = Client::default();
+        if let Some(user) = &config.clickhouse_user {
+            client = client.with_user(user);
+        }
+        if let Some(password) = &config.clickhouse_password {
+            client = client.with_password(password.expose());
+        }
+        let client = client
             .with_url(&config.clickhouse_url)
             .with_database(config.data_namespace())
             // We have to disable validation until clickhouse-rs adds named tuple support,
