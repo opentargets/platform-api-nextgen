@@ -3,14 +3,16 @@ use std::{collections::HashMap, hash::Hash};
 use async_graphql::Error;
 use moka::future::Cache;
 
-use crate::config::CACHE_ENTITY_CAPACITY;
+use crate::config::cache_entity_capacity;
 
 #[must_use]
 pub fn entity_cache<
     V: Clone + Send + Sync + 'static,
     K: Clone + Eq + Hash + Send + Sync + 'static,
 >() -> Cache<K, Option<V>> {
-    Cache::builder().max_capacity(CACHE_ENTITY_CAPACITY).build()
+    Cache::builder()
+        .max_capacity(cache_entity_capacity())
+        .build()
 }
 
 pub trait CachedLoader {
@@ -37,6 +39,16 @@ pub trait CachedLoader {
         &self,
         keys: &[Self::Key],
     ) -> Result<HashMap<Self::Key, Self::Value>, Error> {
+        // cache disabled: fetch everything directly
+        if cache_entity_capacity() == 0 {
+            return Ok(self
+                .fetch(keys)
+                .await?
+                .into_iter()
+                .map(|v| (Self::key_of(&v), v))
+                .collect());
+        }
+
         let mut result = HashMap::new();
         let mut misses = Vec::new();
 
