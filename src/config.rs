@@ -141,26 +141,34 @@ fn default_cache_entity_capacity() -> u64 { 100_000 }
 /// config. When unset (e.g. in tests), the defaults apply.
 static CACHE_SIZES: OnceLock<(u64, u64)> = OnceLock::new();
 
-/// Records the configured cache sizes. Must be called before any cache is first used.
+/// The cache sizes in use. Reading them before [`init_cache_sizes`] locks in the defaults, so that
+/// a late init fails instead of being ignored by the caches that already exist.
+fn cache_sizes() -> &'static (u64, u64) {
+    CACHE_SIZES.get_or_init(|| {
+        (
+            default_cache_request_size(),
+            default_cache_entity_capacity(),
+        )
+    })
+}
+
+/// Records the configured cache sizes. Must be called once, before any cache is first used.
+///
+/// # Panics
+/// Panics if the sizes were already initialised, or already read by a cache.
 pub fn init_cache_sizes(config: &Config) {
-    let _ = CACHE_SIZES.set((config.cache_request_size, config.cache_entity_capacity));
+    CACHE_SIZES
+        .set((config.cache_request_size, config.cache_entity_capacity))
+        .expect("cache sizes already initialised or already in use");
 }
 
 /// The maximum size in bytes of the GraphQL response cache. 0 means disabled.
 #[must_use]
-pub fn cache_request_size() -> u64 {
-    CACHE_SIZES
-        .get()
-        .map_or_else(default_cache_request_size, |s| s.0)
-}
+pub fn cache_request_size() -> u64 { cache_sizes().0 }
 
 /// The maximum number of entries in each entity cache. 0 means disabled.
 #[must_use]
-pub fn cache_entity_capacity() -> u64 {
-    CACHE_SIZES
-        .get()
-        .map_or_else(default_cache_entity_capacity, |s| s.1)
-}
+pub fn cache_entity_capacity() -> u64 { cache_sizes().1 }
 
 fn is_num(s: &str) -> bool { s.chars().all(|c| c.is_ascii_digit()) }
 fn is_year(yy: &str) -> bool { is_num(yy) && yy.len() == 2 }
