@@ -3,6 +3,7 @@
 use std::{
     fmt,
     path::{Path, PathBuf},
+    sync::OnceLock,
     time::Duration,
 };
 
@@ -22,8 +23,6 @@ use crate::{
 };
 
 const DEFAULT_CONFIG_FILE: &str = "config.toml";
-pub const CACHE_REQUEST_SIZE: u64 = 2 * 1024 * 1024 * 1024; // 2GB
-pub const CACHE_ENTITY_CAPACITY: u64 = 100_000;
 pub const DEFAULT_CLICKHOUSE_FETCH_CHUNK: usize = 10_000;
 
 #[derive(Parser)]
@@ -77,6 +76,12 @@ pub struct Config {
     /// The maximum complexity of the GraphQL schema. Defaults to 100000.
     #[serde(default = "default_max_complexity")]
     pub max_complexity: usize,
+    /// The maximum size in bytes of the GraphQL response cache. 0 disables it. Defaults to 2 GiB.
+    #[serde(default = "default_cache_request_size")]
+    pub cache_request_size: u64,
+    /// The maximum number of entries in each entity cache. 0 disables them. Defaults to 100000.
+    #[serde(default = "default_cache_entity_capacity")]
+    pub cache_entity_capacity: u64,
 
     /// The plugin list in the form `name=base_url,name=base_url`.
     #[serde(default, deserialize_with = "plugins")]
@@ -127,6 +132,43 @@ fn default_metrics_bind_address() -> String { "0.0.0.0:9000".to_string() }
 fn default_opensearch_timeout() -> Duration { Duration::from_secs(10) }
 fn default_max_depth() -> usize { 15 }
 fn default_max_complexity() -> usize { 100_000 }
+fn default_cache_request_size() -> u64 { 2 * 1024 * 1024 * 1024 }
+fn default_cache_entity_capacity() -> u64 { 100_000 }
+
+/// Cache sizes `(request, entity)`, set once at startup from the config.
+///
+/// The caches are process-wide statics, so they read their sizes from here rather than from the
+/// config. When unset (e.g. in tests), the defaults apply.
+static CACHE_SIZES: OnceLock<(u64, u64)> = OnceLock::new();
+
+/// The cache sizes in use. Reading them before [`init_cache_sizes`] locks in the defaults, so that
+/// a late init fails instead of being ignored by the caches that already exist.
+fn cache_sizes() -> &'static (u64, u64) {
+    CACHE_SIZES.get_or_init(|| {
+        (
+            default_cache_request_size(),
+            default_cache_entity_capacity(),
+        )
+    })
+}
+
+/// Records the configured cache sizes. Must be called once, before any cache is first used.
+///
+/// # Panics
+/// Panics if the sizes were already initialised, or already read by a cache.
+pub fn init_cache_sizes(config: &Config) {
+    CACHE_SIZES
+        .set((config.cache_request_size, config.cache_entity_capacity))
+        .expect("cache sizes already initialised or already in use");
+}
+
+/// The maximum size in bytes of the GraphQL response cache. 0 means disabled.
+#[must_use]
+pub fn cache_request_size() -> u64 { cache_sizes().0 }
+
+/// The maximum number of entries in each entity cache. 0 means disabled.
+#[must_use]
+pub fn cache_entity_capacity() -> u64 { cache_sizes().1 }
 
 fn is_num(s: &str) -> bool { s.chars().all(|c| c.is_ascii_digit()) }
 fn is_year(yy: &str) -> bool { is_num(yy) && yy.len() == 2 }
@@ -199,6 +241,18 @@ mod tests {
         Figment::from(Toml::string(&toml))
             .extract()
             .map_err(Box::new)
+    }
+
+    #[test]
+    fn cache_sizes_default_and_override() {
+        let config = config_with_timeouts("").unwrap();
+        assert_eq!(config.cache_request_size, 2 * 1024 * 1024 * 1024);
+        assert_eq!(config.cache_entity_capacity, 100_000);
+
+        let config =
+            config_with_timeouts("cache_request_size = 0\ncache_entity_capacity = 0").unwrap();
+        assert_eq!(config.cache_request_size, 0);
+        assert_eq!(config.cache_entity_capacity, 0);
     }
 
     #[test]
